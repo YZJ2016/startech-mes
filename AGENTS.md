@@ -65,7 +65,7 @@
 4. **复杂情况与多路径交用户决策**（同「多选项必须交用户决策」）：一次给齐场景、选项、推荐与理由，由用户选定后继续。
 5. **验证与台账**：每批摘取后做相关域验证（语法+相关 pytest+触及文件 tsc+契约扫描）；全量 `pytest`/`tsc`/`npm run build` 降为批收尾里程碑一次，dist 单独 `chore: build-web sync` 提交；台账（水位提交、取/适配/跳过映射）随每批同步更新 `kuaigeyun-mes/docs/上游同步台账.md`。
 6. **文件级台账**：`kuaigeyun-mes/riveredge-backend/scripts/sync_upstream_audit.py` 维护 `docs/上游同步-文件级台账.tsv`（文件→上游 blob sha→判定）。
-   - **唯一待办入口**：每轮必须以 `audit --from <上轮清零水位> --to gitee/develop` 输出的 `NEW`/`REEVAL`/`DELETED` 为清单，**禁止直接按 TSV 存量行逐行扫**（TSV 只是去重缓存，看不见上游新增文件，也看不见已标 `applied` 文件的二次变更）。仅当 `audit` 输出 `需评估 0` 才推进主台账水位；未清零区间内不插队跳摘（紧急热摘不提前把未完整比对文件的 TSV sha 推到更高 tip）。
+   - **唯一待办入口**：每轮必须以 `audit --from <上轮清零水位> --to gitee/develop` 输出的 `NEW`/`REEVAL`/`DELETED` 为清单（`SKIP` sha 未变沿用既有判定不复评），**禁止直接按 TSV 存量行逐行扫**（TSV 只是去重缓存，看不见上游新增文件，也看不见已标 `applied` 文件的二次变更）。**禁止只手刷 `sha_at_eval` 列冒充对齐**：sha 刷新必须经 audit 重建文件清单，上游新增路径在既有台账无行，不跑 `NEW` 分类永远漏评（已发生过一次：43 个新增文件漏登记）；每轮第一步先跑 `NEW` 差集，输出非空即先登记再判定。仅当 `audit` 输出 `需评估 0` 才推进主台账水位；未清零区间内不插队跳摘（紧急热摘不提前把未完整比对文件的 TSV sha 推到更高 tip）。
    - **局部摘取禁记 `applied`**：每文件评完用 `record --to <tip> --verdict <v> <path>` 落账；仅当相对 `<tip>` 的全部 diff 均已明确处置才记 `applied`，局部手术摘取必须记 `deferred --note <剩余项>`，防止 `sha_at_eval` 锁死成 `SKIP` 盲区。
    - **`ported` 与 `domain-out` 分离**：架构异位移植（如上游 `apps/kuaizhizao/finance/**` / `finance-management/**` 移植至本地 `apps/kuaicaiwu/**`，或迁移重编号）记 `ported`；`domain-out` 仅限客户专属或不维护域（如 `haoligo`/`chenao`/`lianzhi`/`fast-deploy`），禁止将通用 `core/`、`infra/` 文件随域误标 `domain-out`。
 7. **只读预审可并行**：文件级超集/适配判定是纯只读比对，可派只读子代理按文件包并行预审（要求逐文件给出 verdict+证据行号），主线程只做落地与写操作。
@@ -91,6 +91,7 @@
 
 - 路由只编排；规则在对应领域服务。新表结构走上文 aerich 迁移，不另起一套迁移目录。
 - 前端新接口沿用 `riveredge-frontend` 现有请求方式。不要为局部需求升级 React / Vite / Ant Design。
+- 后端测试统一放 `riveredge-backend/tests/`（可新建，随仓库 git 管理），不放仓库外目录（旧约定的仓库外目录 `C:\pytest` / `D:\pytest` 作废）。
 
 验证（先进入 `kuaigeyun-mes/`）：
 
