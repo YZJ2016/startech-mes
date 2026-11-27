@@ -48,6 +48,7 @@
 - **源与对照仓**：源码权威为 `gitee/develop`（`git@gitee.com:kuaigeyun/kuaigeyun.git`）；外层只读克隆 `kuaigeyun-aoci/`、`kuaigeyun-dist/`（`develop`，push `DISABLED`）仅作评估参考，禁止合入 `kuaigeyun-mes/`、禁止覆盖本地 `.aoci/`、禁止替代本机构建（`riveredge-frontend/dist/` 不入库）。
 - **唯一真源与脚本**：现行水位与台账统一维护在外层 `docs/06.upstream-sync/台账.md` 与 `docs/06.upstream-sync/文件级台账.tsv`（历史归档见 `archive/`），审计脚本统一放外层 `scripts/sync_upstream_audit.py`；主仓不再维护并行同步目录或脚本。
 - **核心红线**：先评估后动手，不得删除/破坏/劣化现有功能；每轮必须以 `python scripts/sync_upstream_audit.py audit` 输出的 `NEW`/`REEVAL`/`DELETED` 为唯一待办入口，`需评估 0` 才推进水位；局部摘取禁记 `applied`、异位移植记 `ported`。
+- **上游私仓 PRO 逆向复刻**：上游 9 个 PRO 应用中（本地 4 PRO `kuaireport`/`kuaiiot`/`kuaivision`/`kuaiai` + 本地免费 base `kuaiplm`/`kuaipd`/`kuaioa`/`kuaicaiwu` + 尚未迁私仓的 `kuaiconnect`），凡上游在私仓不可见源码的更新，须综合测试代码、迁移脚本、`kuaigeyun-aoci/`（AOCI/记忆/Skill）、`kuaigeyun-dist/`、文案/更新日志及本地代码逆向推理功能增量并在本地复刻（财务唯一落点 `kuaicaiwu`）；细则与六源证据链见 [docs/06.upstream-sync/SOP.md](docs/06.upstream-sync/SOP.md) §5。
 
 ## 文档
 

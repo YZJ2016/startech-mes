@@ -341,6 +341,10 @@ def check_upstream_sync_ssot(rep: Reporter) -> None:
     ledger_tsv = sync_dir / "文件级台账.tsv"
     if not sop_md.is_file():
         rep.err(sec, "缺失上游同步规程 docs/06.upstream-sync/SOP.md")
+    else:
+        sop_txt = read_text(sop_md)
+        if "上游私仓 PRO 应用逆向推理" not in sop_txt:
+            rep.err(sec, "docs/06.upstream-sync/SOP.md 缺少「上游私仓 PRO 应用逆向推理与本地复刻规范」章节")
     if not ledger_md.is_file():
         rep.err(sec, "缺失唯一现行提交级台账 docs/06.upstream-sync/台账.md")
     if not ledger_tsv.is_file():
