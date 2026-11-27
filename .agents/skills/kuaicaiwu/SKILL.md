@@ -1,3 +1,14 @@
+---
+name: kuaicaiwu
+description: >-
+  RiverEdge PC 快财务 (kuaicaiwu) 轻管理会计建设契约：往来、票据、核销、账龄、税务。
+  Use when creating or editing kuaicaiwu pages (应收/应付/票据台账/核销/成本/总账/税务管理),
+  fixing 关联单据详情跳转 / 账龄钻取 query / 票据状态机 / 收付款退款 / 票据关联 / 进项认证,
+  or changing FinanceNoteService / NOTE_PAYMENT_METHOD / settlement_type refund /
+  require_kuaicaiwu_module_access.
+disable-model-invocation: false
+---
+
 # 快财务 (kuaicaiwu) 建设契约
 
 轻管理会计 PC 端：往来、票据、核销、成本、总账。试点参照财务工作台 + 应收列表 + 票据台账。

@@ -1,3 +1,13 @@
+---
+name: permission-governance
+description: >-
+  RiverEdge 权限治理契约：改 RBAC / 复合页 / 跨模块次要读必读。Use when editing
+  permissions / route_access / useResourcePermissions 门控 / affiliate_read_allowlist /
+  reference display（read 或 display 回显）/ manifest 权限码同步, or deciding
+  宿主页 vs 单模块页次要 list API 严格门控.
+disable-model-invocation: false
+---
+
 # 权限治理（改 RBAC / 复合页必读）
 
 真源：[`docs/core/permission-contract.md`](../../../docs/core/permission-contract.md)、[`permission-responsibility.md`](../../../docs/core/permission-responsibility.md)。
