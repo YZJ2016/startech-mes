@@ -58,6 +58,8 @@ out/
 Thumbs.db
 Desktop.ini
 
-# Session-scoped sync scratch + baseline head snapshot (reference only).
-/.sync_tmp/
+# Unified session-scoped scratch root (sync/review/merge/one-off scripts) + baseline snapshot.
+/.tmp/
 /mes-head-baseline/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,48 @@
+---
+description: 按改动类型分流推送；dist 不入库不再构建提交；按需维护本仓 AOCI
+alwaysApply: true
+---
+
+# 代码推送分流（AOCI + 何时构建）
+
+**先按改动类型选推送路径**，再决定是否维护 AOCI。
+**`riveredge-frontend/dist/` 不入库**：任何提交都不要带 `dist/`，PC Web 推送不再包含产物构建提交；本机验证构建产物留在工作区即可。
+
+判据笔记：`kuaigeyun-mes/.cursor/memory/principles/code-push-routing.md`。AOCI 细节：`.cursor/rules/aoci-git-commit.mdc`。
+
+## 1. 先分流（Agent 必做）
+
+本仓为单仓聚合结构（后端、PC 前端、`kuaigeyun-client/` 移动与工位、本仓内 4 PRO 均在 `kuaigeyun-mes/` 内，共用本仓 `.aoci/`）：
+
+| 改动落在… | 推送动作（仅推 `origin/develop`） | 要不要产物构建 |
+| --- | --- | --- |
+| 仅 `riveredge-backend/`、`migrations/`、后端测试 | 按需 AOCI → commit → `git push origin develop` | **否** |
+| 仅 `kuaigeyun-mes/.cursor/memory/**`（AOCI 已 exclude）或纯同步台账/文档 | **跳过** maintain → commit → `git push origin develop` | **否** |
+| `.cursor/rules/` | 按需 AOCI → commit → `git push origin develop` | **否** |
+| `riveredge-frontend/src`（PC 前端） | 按需 AOCI → 源码 commit → `git push origin develop`（`dist/` 不入库） | **否**（本机验证跑 `npm run build`，不提交产物） |
+| `kuaigeyun-client/riveredge-app-mobile/`（移动端） | 按需 AOCI → 源码 commit → `git push origin develop` | 仅用户明确要求发 H5 包时构建 |
+| `kuaigeyun-client/riveredge-app-station/`（工位端） | 按需 AOCI → 源码 commit → `git push origin develop` | 仅用户明确要求打安装包时打包（`release/` 不入库） |
+
+## 2. AOCI（仅托管对象变更且当前环境启用 AOCI 时）
+
+改了本仓 AOCI 托管对象且 AOCI MCP/CLI 绑定本仓时，在源码达到最终稳定状态后：
+
+1. 一次 `aoci_maintain`（勿每改一文件就调）
+2. 有候选则整批 `aoci_update_entry`（保留 `source_sha256` / `candidate_id` / `code_batch_id`）
+3. `git add` 正式 AOCI 资产 + 业务改动（仅当用户未豁免或未禁止 AOCI 写入时）
+
+若当前会话未挂载本仓 AOCI 或用户明确豁免，如实报告即可，不得伪造索引语义。
+
+## 禁止
+
+- 把 `riveredge-frontend/dist/` 提交进 git（已 gitignore）
+- 向 `gitee` / `upstream` 推送
+- 擅自跑会重写历史并 force-push 的发布脚本
+- 覆盖本仓 `.aoci/` 为外层只读仓 `kuaigeyun-aoci/.aoci/`
+
+## 关联
+
+- `AGENTS.md`
+- `.cursor/rules/git-push-sop.mdc`
+- `.cursor/rules/aoci-git-commit.mdc`
+- `kuaigeyun-mes/.cursor/memory/principles/code-push-routing.md`

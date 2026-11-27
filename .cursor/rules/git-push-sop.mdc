@@ -1,0 +1,47 @@
+---
+description: kuaigeyun-mes 私有 Fork Git 推送 SOP（仅推 origin/develop，禁止推上游 gitee）
+alwaysApply: true
+---
+
+# 私有 Fork 推送 SOP（origin / develop）
+
+本仓是 `startech-mes` 私有 Fork 业务主仓（总纲见 `AGENTS.md`）。
+
+- **推送远端**：`origin`（`ssh://git@ssh.github.com:443/YZJ2016/kuaigeyun-mes.git`），日常分支 **`develop`**。
+- **只读上游**：`gitee`（`git@gitee.com:kuaigeyun/kuaigeyun.git`）仅用于 `git fetch gitee develop --filter=blob:none`，**严禁向 `gitee` 或 `upstream` 推送**。
+- 未经用户明确要求，不要推 `main`/`master`，不要 `--force`。
+
+## 每次推送前
+
+1. 确认分支是 `develop`：`git status -sb`
+2. `git fetch origin`
+3. 只提交本次任务范围内的业务/治理改动。默认**不要**提交：
+   - `docs/报工.md`、`docs/报工思路.md`、`docs/报工新思路.md`、`docs/文件路径.md`
+   - `.logs/`、`.env`、密钥、私人令牌、`.tmp/`、`.sync*`、`.review*`、`.audit-mobile/`、`nul`
+   - 无必要的 `.idea/` 配置
+4. 语言包冲突时禁止整文件 Accept Theirs，保留本地已有 key 再合入新增文案。
+
+## 检查「要推上去的提交」
+
+```bash
+git log --oneline origin/develop..HEAD
+git rev-list --count origin/develop..HEAD
+```
+
+- 确认只有本次预期提交；若出现意外历史分叉，**禁止直接 Push**，先说明情况并由用户确认处理方式。
+
+## 前端 dist 不入库（推送不再构建）
+
+`riveredge-frontend/dist/` 已被 `.gitignore` 忽略，任何提交都不带 `dist/`。
+
+- 本机验证构建时跑 `cd riveredge-frontend && npm run build`，产物留工作区即可，不要提交。
+- 若 `git status` 出现 `dist/` 文件被跟踪，先查明原因再提交。
+
+## 推送后核对
+
+`git status -sb` 应为 `## develop...origin/develop`（无 ahead/behind）。
+
+## 安全边界
+
+- 禁止把令牌、密钥或凭据写入仓库、规则、日志或聊天记录。
+- 仅在用户明确要求推送时执行 `git push origin develop`，并说明将推哪些提交。

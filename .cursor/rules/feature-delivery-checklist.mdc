@@ -1,0 +1,54 @@
+---
+description: 新功能交付清单：14位时间戳迁移、前后端 manifest、联调配套与跨端回写
+alwaysApply: true
+---
+
+# 新功能交付清单（迁移 + 同步）
+
+加菜单/权限/新表/新模块时，**代码合入不等于可用**。交付前核对下列事项；本机环境受限未能当场执行的项（如数据库连接不可用），必须在交付说明里明确列为「未验证/未执行项」，不得隐瞒。
+
+## 1. 数据库迁移（严禁续接连续号）
+
+- 有新 model / 改表：在 `riveredge-backend/migrations/models/` 新建 aerich 迁移文件，并在 `orm_models` 注册。
+- **命名硬规则（同步外层 `AGENTS.md`）**：文件名第一段**必须为 14 位时间戳**，且大于本目录已有迁移文件名里出现过的最大时间戳（例：`20261126150000_xxx.py`）；**严禁**接上游连续序号（如 `1082_...`）续编；已在库 `aerich` 表记录过的文件名不可改。
+- 若本机 PostgreSQL 可连，Windows 下用 UTF-8 执行升级：
+
+```powershell
+$env:PYTHONUTF8='1'; $env:PYTHONIOENCODING='utf-8'; $env:AERICH_MIGRATE='1'
+cd riveredge-backend
+uv run aerich upgrade
+```
+
+- 若本机数据库拒绝连接（如 `pg_hba` 限制），须明确标注「仅写迁移文件、未执行 upgrade」，并写清迁移文件名。
+
+## 2. 菜单 / 权限同步（应用中心）
+
+改了 `src/apps/<app>/manifest.json`（菜单 path、permission、permissions 数组、`module_references`）时：
+
+1. **前后端两份 manifest 一起改**（`riveredge-backend/src/apps/...` 与 `riveredge-frontend/src/apps/...`）。
+2. 新权限码要出现在 manifest `permissions`，同步后角色侧才能勾选；引用部门等需在 `module_references`（或 `__all_modules__`）声明。
+3. 核对前端路由与菜单 path 一致，并按需执行 `scan_manifest_permissions.py` / `scan_route_manifest_alignment.py`。
+4. 环境可用时同步目标应用 manifest；未执行同步时必须在交付说明中显式提示。
+
+## 3. 前端联调配套
+
+- 路由、懒加载页、i18n（默认只改 `zh-CN`，见 `i18n-zh-cn-only.mdc`）。
+- 列表导入：传 `importHeaders` / `importExampleRow` / `importFieldMap` / `importTemplateName`，不要传无效的 `importTemplate` 整包。
+- 状态列：要传 `statusEnum`，不能只写 `field.options`。
+
+## 4. 平台更新日志（用户可见改动）
+
+工作台版本卡读 `platformUpdateLog.ts`。用户能感知的功能、修复、改进、安全项，在对应数组头部插一条并补 `zh-CN`：
+
+- 通用：`PLATFORM_UPDATE_LOG_GENERAL`（`riveredge-frontend/src/pages/system/dashboard/platformUpdateLog.ts`）
+- i18n：`pages.dashboard.updateLog.entries.{id}.title` / `.description`
+- 不写：客户专属名（见 `generic-product-no-customer-brand.mdc`）、造数工具、用户无感知的内部重构。
+
+完整约定：`kuaigeyun-mes/.cursor/memory/features/platform-update-log.md`。
+
+## 5. 跨端落点回写（多端改动时）
+
+本仓为单仓聚合结构（PC/后端 + `kuaigeyun-client/` 移动与工位 + 本仓内 4 PRO 应用）。改动若同时触及主仓 API/PC 与 `kuaigeyun-client/` 或改跨端契约：
+
+1. 更新 `kuaigeyun-mes/.cursor/memory/principles/three-repo-map.md` 对应行，或新增/更新 `kuaigeyun-mes/.cursor/memory/features/<slug>.md` 并在总表加链。
+2. 单端内部改动且无跨端契约变化：不必改总表。

@@ -1,6 +1,8 @@
 # AGENTS.md
 
-改代码或配置前先读本文件。外层仓库（本文所在 Git）管文档与本文件。长期开发的业务主仓库是独立 Git 仓库 `kuaigeyun-mes/`（父仓 `.gitignore` 排除，禁止把子仓文件提交进父仓）。细则以对应设计/缺口为准，不要在本文件展开决策表。
+改代码或配置前先读本文件。**整个项目必须从本根仓打开，禁止直接以 `kuaigeyun-mes/` 等子仓作为工作区打开**。外层根仓（本文所在 Git，`main`）统一管理项目约束、`.cursor/rules/*.mdc`（业务契约规则，按 `kuaigeyun-mes/...` 路径触发）、`.agents/skills/`（开放标准业务 Skills，Cursor / Antigravity / Codex 原生发现）、工程文档与上游同步台账/脚本；长期开发的业务主仓是独立 Git 仓库 `kuaigeyun-mes/`（父仓 `.gitignore` 排除，禁止把子仓文件提交进父仓）。细则以对应设计/缺口/规则为准，不要在本文件展开决策表。
+
+> **多工具兼容协议（Cursor / Antigravity / Codex / Devin）**：Cursor 会原生按 `globs` 自动加载 `.cursor/rules/*.mdc`；使用 **Antigravity / Codex / Devin** 修改 `kuaigeyun-mes/` 代码前，须先查阅自动生成的规则路由表 [docs/00.rules-index.md](docs/00.rules-index.md)，按目标改动目录读取命中的 `.cursor/rules/*.mdc` 原文后再动手。
 
 ## 红线
 
@@ -41,49 +43,36 @@
 
 ## 上游同步（kuaigeyun-mes 私有 fork）
 
-`kuaigeyun-mes/` 跟踪开源上游（Gitee/GitHub）。同步上游变更时适用本节约束；已评水位与取/跳过台账见 `kuaigeyun-mes/docs/上游同步台账.md`。
+执行上游同步前**必先完整阅读** [docs/06.upstream-sync/SOP.md](docs/06.upstream-sync/SOP.md)（分区处置、落地顺序、TSV 防漏硬约束、迁移避让、并行预审与分层验证均收口于该手册，不在本文件展开）。
 
-源码权威仍是 `gitee` = `git@gitee.com:kuaigeyun/kuaigeyun.git` 的 `develop`。上游另把治理索引和前端构建拆成两个仓。外层工作区的只读克隆是评估时的重要参考，不是第二套源码，也不进入 `kuaigeyun-mes` 的 remote：
-
-| 本地路径 | 上游 | 参考什么 |
-| --- | --- | --- |
-| `kuaigeyun-aoci/` | `git@gitee.com:kuaigeyun/kuaigeyun-aoci.git` | 上游 AOCI 治理索引与正式资产。对照上游认知意图。本地 fork 继续用自己的 `.aoci` |
-| `kuaigeyun-dist/` | `git@gitee.com:kuaigeyun/kuaigeyun-dist.git` | 上游已发布前端构建。对照上游界面与产物。本地继续自行构建，`riveredge-frontend/dist/` 不入库 |
-
-两仓默认分支 `develop`，`origin` 只 fetch（push 为 `DISABLED`）。更新：`git -C kuaigeyun-aoci pull --ff-only`，`git -C kuaigeyun-dist pull --ff-only`。
-
-1. **先评估，后动手**。逐个上游提交评估对本地功能的影响；**任何导致现有功能不可用、被删除或行为劣化的变更不得直接落地**。评估结果按分区直观呈现：
-
-   | 分区 | 含义 | 处置 |
-   | --- | --- | --- |
-   | 绿区 | 可直接 cherry-pick 或仅常规冲突（updateLog/locale 类）；不影响现有功能 | 评估后可摘，验证后落地 |
-   | 黄区 | 有实质冲突、依赖本地偏离、上游代码在 pro 仓缺失、或含行为变更（如停发某提醒） | 逐案列影响面交用户决策，确认后适配或重建 |
-   | 红区 | 会删除/破坏现有功能、与本地架构冲突、或造成同功能双实现并立 | 默认不取；用户明确要求才进入方案讨论 |
-
-2. **落地顺序**：优先 `git cherry-pick`；冲突按「保留本地功能 + 并入上游增量」解决。不能直接 cherry-pick（架构偏离、pro 侧缺口）时，分析上游实现思路后在本地复刻——参照其契约（迁移 DDL、前端调用、测试）实现，并保留本地硬化（租户隔离、事务语义、权限门控）。
-3. **迁移号避让**：上游占用段重映射到本地连续段，不改已入库 aerich 记录的文件名。
-4. **复杂情况与多路径交用户决策**（同「多选项必须交用户决策」）：一次给齐场景、选项、推荐与理由，由用户选定后继续。
-5. **验证与台账**：每批摘取后做相关域验证（语法+相关 pytest+触及文件 tsc+契约扫描）；全量 `pytest`/`tsc`/`npm run build` 降为批收尾里程碑一次，dist 单独 `chore: build-web sync` 提交；台账（水位提交、取/适配/跳过映射）随每批同步更新 `kuaigeyun-mes/docs/上游同步台账.md`。
-6. **文件级台账**：`kuaigeyun-mes/riveredge-backend/scripts/sync_upstream_audit.py` 维护 `docs/上游同步-文件级台账.tsv`（文件→上游 blob sha→判定）。
-   - **唯一待办入口**：每轮必须以 `audit --from <上轮清零水位> --to gitee/develop` 输出的 `NEW`/`REEVAL`/`DELETED` 为清单（`SKIP` sha 未变沿用既有判定不复评），**禁止直接按 TSV 存量行逐行扫**（TSV 只是去重缓存，看不见上游新增文件，也看不见已标 `applied` 文件的二次变更）。**禁止只手刷 `sha_at_eval` 列冒充对齐**：sha 刷新必须经 audit 重建文件清单，上游新增路径在既有台账无行，不跑 `NEW` 分类永远漏评（已发生过一次：43 个新增文件漏登记）；每轮第一步先跑 `NEW` 差集，输出非空即先登记再判定。仅当 `audit` 输出 `需评估 0` 才推进主台账水位；未清零区间内不插队跳摘（紧急热摘不提前把未完整比对文件的 TSV sha 推到更高 tip）。
-   - **局部摘取禁记 `applied`**：每文件评完用 `record --to <tip> --verdict <v> <path>` 落账；仅当相对 `<tip>` 的全部 diff 均已明确处置才记 `applied`，局部手术摘取必须记 `deferred --note <剩余项>`，防止 `sha_at_eval` 锁死成 `SKIP` 盲区。
-   - **`ported` 与 `domain-out` 分离**：架构异位移植（如上游 `apps/kuaizhizao/finance/**` / `finance-management/**` 移植至本地 `apps/kuaicaiwu/**`，或迁移重编号）记 `ported`；`domain-out` 仅限客户专属或不维护域（如 `haoligo`/`chenao`/`lianzhi`/`fast-deploy`），禁止将通用 `core/`、`infra/` 文件随域误标 `domain-out`。
-7. **只读预审可并行**：文件级超集/适配判定是纯只读比对，可派只读子代理按文件包并行预审（要求逐文件给出 verdict+证据行号），主线程只做落地与写操作。
-8. **对照仓要查**：评估治理意图、主仓已不再跟踪的 `.aoci`，或上游已发布前端行为时，先读上表 `kuaigeyun-aoci/`、`kuaigeyun-dist/`，再判定摘取或复刻。禁止把它们 cherry-pick 或合并进 `kuaigeyun-mes`，禁止覆盖本地 `.aoci`，禁止用上游 dist 代替本机构建或部署。
+- **源与对照仓**：源码权威为 `gitee/develop`（`git@gitee.com:kuaigeyun/kuaigeyun.git`）；外层只读克隆 `kuaigeyun-aoci/`、`kuaigeyun-dist/`（`develop`，push `DISABLED`）仅作评估参考，禁止合入 `kuaigeyun-mes/`、禁止覆盖本地 `.aoci/`、禁止替代本机构建（`riveredge-frontend/dist/` 不入库）。
+- **唯一真源与脚本**：现行水位与台账统一维护在外层 `docs/06.upstream-sync/台账.md` 与 `docs/06.upstream-sync/文件级台账.tsv`（历史归档见 `archive/`），审计脚本统一放外层 `scripts/sync_upstream_audit.py`；主仓不再维护并行同步目录或脚本。
+- **核心红线**：先评估后动手，不得删除/破坏/劣化现有功能；每轮必须以 `python scripts/sync_upstream_audit.py audit` 输出的 `NEW`/`REEVAL`/`DELETED` 为唯一待办入口，`需评估 0` 才推进水位；局部摘取禁记 `applied`、异位移植记 `ported`。
 
 ## 文档
 
-外层 `docs/` 只按现有编号目录写，不新建并列顶层目录，不纠正 `01.temlplates` 拼写。各层不得串写：
+跨仓文档与约束导航见 [docs/00.doc-map.md](docs/00.doc-map.md)。外层 `docs/` 只按现有编号目录写，不新建并列顶层目录，不纠正 `01.temlplates` 拼写。各层不得串写：
 
-| 目录 | 用途 | 不能写什么 |
+| 目录 / 文件 | 用途 | 不能写什么 |
 | --- | --- | --- |
+| `docs/00.doc-map.md` | 跨仓约束与文档总索引（连接外层、主仓与对照仓） | 不写长篇正文或流水台账 |
+| `docs/00.rules-index.md` | 跨工具规则与 Skills 自动路由表（供 Antigravity / Codex / Devin 检索 `.cursor/rules/*.mdc` 与 `.agents/skills/`） | 禁止手改；增删改规则或 Skill 后由 `check_governance_consistency.py --sync-rules-index` 生成 |
 | `docs/01.temlplates/` | 模板 | 不在模板里填某个需求的正文 |
 | `docs/02.requirements/` | 需求与缺口清单 | 不写实现步骤、验证记录 |
 | `docs/03.design/` | 调研与设计 | 不写可执行 task 清单 |
 | `docs/04.specs/` | 实现单元（spec / plan / task）**唯一**落点 | 不写到 `docs/superpowers/` 或其他技能默认路径 |
 | `docs/05.manuals/` | 运维与验证手册 | 不写实现计划 |
+| `docs/06.upstream-sync/` | 上游同步规程与唯一现行真源（`SOP.md`、`台账.md`、`文件级台账.tsv`、`archive/`） | 不在主仓或外层其他目录另建同步总账 |
 
-新 spec 从模板复制五章，文件名 `NN.kebab-case-topic.md`。开写前看 `docs/04.specs/` 目录，序号接该目录已有最大 `NN`（两位）。**同一序号只许一个文件**（禁止 `74.foo.md` 与 `74.bar.md` 并存）。`docs/05.manuals/` 同样按目录最大号顺延，禁止同号。spec 开放缺口须能追溯到 `02.requirements/`，不要只散落在各 spec。`docs/superpowers/` 视为历史，不再当契约、也不再往里写。
+新 spec 从模板复制五章，文件名 `NN.kebab-case-topic.md`。开写前看 `docs/04.specs/` 目录，序号接该目录已有最大 `NN`（两位）。**同一序号只许一个文件**（禁止 `74.foo.md` 与 `74.bar.md` 并存）。`docs/05.manuals/` 同样按目录最大号顺延，禁止同号。spec 开放缺口须能追溯到 `02.requirements/`，不要只散落在各 spec。`docs/superpowers/` 视为历史归档，不再当契约、也不再往里写；上游同步台账统一落外层 `docs/06.upstream-sync/`、同步与治理脚本统一落外层 `scripts/`（`scripts/sync_upstream_audit.py`、`scripts/check_governance_consistency.py`），不在主仓 `kuaigeyun-mes/` 内另建并行同步目录或脚本。
+
+**临时工作目录与一次性脚本**：所有会话级临时产物（同步预审 diff 包、三方合并中间文件、临时基线、一次性分析/批处理脚本）**一律只落外层 `.tmp/`**（如 `.tmp/sync-review/`、`.tmp/merge/`、`.tmp/scripts/`，已在 `.gitignore` 与 `.cursorignore` 双排除），并在本轮任务收口后清空；**禁止**在根仓或 `kuaigeyun-mes/` 下散建 `.sync*`、`.review*` 目录，也**禁止**把一次性脚本提交进 `scripts/` 或 `kuaigeyun-mes/riveredge-*/scripts/`（主仓既有上游历史脚本冻结不动，只卡增量）。
+
+治理一致性自检（修改约束、规则或文档结构后必跑）：
+
+```bash
+python scripts/check_governance_consistency.py
+```
 
 ## 后端 / Web
 

@@ -1,0 +1,26 @@
+---
+description: 仓库内 .cursor/memory 记忆库检索与新功能交付回写约定
+alwaysApply: true
+---
+
+# 开发记忆库（仓库内永久）
+
+位置：`kuaigeyun-mes/.cursor/memory/`。原则 `principles/`，功能 `features/`。书写与检索约定：`kuaigeyun-mes/.cursor/memory/principles/memory-note-format.md`。
+
+## 开发前（Agent）
+
+1. 先按 `.cursor/rules/ai-memory.mdc` 核对总纲与总索引（`AGENTS.md`、`docs/00.doc-map.md`）
+2. **再读** `kuaigeyun-mes/.cursor/memory/README.md` 的「关键词路由」，不要通读全部笔记
+3. 打开命中的 1～3 篇 `features/` 或 `principles/`；按其中「标准入口 / 扩展点」实现，禁止平行第二套
+4. 必要时在 `kuaigeyun-mes/.cursor/memory/` 搜组件名、权限码、`source_type`、脚本名（匹配 frontmatter `keywords`）
+5. 涉及新建 PC 页 / UniTable / 详情抽屉等规范 Skill 时，参考外层根仓 `.agents/skills/`
+
+## 新功能交付后（按需回写）
+
+新增标准入口、踩坑修复或跨端契约变化时：
+
+1. 复制 `features/_TEMPLATE.md` 为 `features/<slug>.md`（保留 YAML frontmatter）
+2. 写清：何时读/禁止另起、标准入口、仓库相对路径、扩展点、踩坑（禁止写死本机盘符绝对路径）
+3. 更新 `kuaigeyun-mes/.cursor/memory/README.md` 的路由表 + 索引表
+
+原则类约定写入 `principles/`，并与 `.cursor/rules/*.mdc` 及外层 `AGENTS.md` 保持一致。

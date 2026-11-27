@@ -1,2 +1,5 @@
 # Upstream frontend build checkout. Reference only; do not index.
 kuaigeyun-dist/
+
+# Unified session-scoped scratch root (sync/review/merge/one-off scripts). Do not index.
+.tmp/
