@@ -76,29 +76,39 @@ python scripts/sync_upstream_audit.py record --to <tip> --verdict <v> [--note ".
 
 ## 5. 上游私仓 PRO 应用逆向推理与本地复刻规范
 
-上游将 9 个应用划为 PRO，其中大部分源码位于上游私仓、在开源 `gitee/develop` 中不可见；本私有 Fork 实行单仓聚合，全部 9 个应用均在 `kuaigeyun-mes/` 本地维护：
+上游将全部 9 个 PRO 应用（自 `63c99d66b0` / 2026-11-27 起，`kuaiconnect`、`kuaivision` 与 `kuaizhizao/finance/` 总账/税务/固资/成本段亦已正式迁出开源主仓，最后开源源码快照为 `9aa77dae29`）以及全部 5 个原免费行业包移入私仓；本私有 Fork 实行单仓聚合，全部 9 个应用与 5 个行业包均在 `kuaigeyun-mes/` 本地维护：
 
 | 应用编码 | 上游状态 | 本地定位与落点 | 同步策略 |
 | --- | --- | --- | --- |
-| `kuaireport` / `kuaiiot` / `kuaivision` / `kuaiai` | 上游私仓（开源仓不可见源码） | 本仓 **PRO（4 PRO）**：`kuaigeyun-mes/riveredge-{backend,frontend}/src/apps/<app>/` | 逆向推理上游增量，在本地对应应用复刻 |
-| `kuaiplm` / `kuaipd` / `kuaioa` | 上游私仓（开源仓不可见源码） | 本仓 **免费基础（base）**：`kuaigeyun-mes/riveredge-{backend,frontend}/src/apps/<app>/` | 逆向推理上游增量，在本地对应应用复刻 |
-| `kuaicaiwu` | 上游拆入 `kuaizhizao/finance` 及私仓 | 本仓 **免费基础（base）**：唯一权威 `apps/kuaicaiwu`（**禁止**引入平行 `kuaizhizao/finance`） | 结合上游 `kuaizhizao/finance` 与逆向证据，异位移植至 `kuaicaiwu`（TSV 记 `ported`） |
-| `kuaiconnect` | 目前仍在开源主仓（尚未移入私仓） | 本仓 `apps/kuaiconnect` | 当前直接按源码同步；若上游后续移入私仓，自动转入同等逆向复刻流程 |
+| `kuaireport` / `kuaiiot` / `kuaivision` / `kuaiai` | 上游私仓（`kuaivision` 自 `63c99d66b0` 迁入私仓） | 本仓 **PRO（4 PRO）**：`kuaigeyun-mes/riveredge-{backend,frontend}/src/apps/<app>/` | `kuaiai`/`kuaireport`/`kuaiiot` 走本地自研主线并择优吸收高价值增量与缺陷修复；`kuaivision` 按六源逆向复刻 |
+| `kuaiplm` / `kuaioa` / `kuaipd` | 上游私仓（`kuaipd` 上游本身为纯菜单接管壳，业务在 `kuaizhizao`） | 本仓 **免费基础（base）**：`kuaigeyun-mes/riveredge-{backend,frontend}/src/apps/<app>/` | `kuaiplm`/`kuaioa` 按六源逆向复刻；`kuaipd` 随宿主 `kuaizhizao` 交付/物流/售后常规同步 |
+| `kuaicaiwu` | 上游拆为开源 `kuaizhizao/finance`（业财）+ 私仓 PRO（总账/税务/固资/成本，自 `63c99d66b0` 迁出） | 本仓 **免费基础（base）**：唯一权威 `apps/kuaicaiwu`（维持单应用不拆目录，后续内部做 `subledger/`+`gl/` 分层收敛） | 开源业财异位移植至 `kuaicaiwu`（TSV 记 `ported`），私仓总账/税务/固资/成本按六源证据复刻 |
+| `kuaiconnect` | 自 `63c99d66b0` 迁入上游私仓（前端真源在 `pages/system/` 连接管理） | 本仓 **免费基础（base，不入 `PRO_APP_CODES`）**：后端 `apps/kuaiconnect` + 前端 `src/pages/system/{apis,application-connections,data-sources,datasets}` | 按六源逆向复刻后端连接器增量，前端仅同步 `pages/system/` 增量（禁止拉回过时死副本 `apps/kuaiconnect/pages/`） |
+| 5 行业包（`ind_electronics` / `ind_relay` / `ind_mold` / `spoke_wheel` / `ind_foreign_trade`） | 上游全迁私仓并标 PRO（上游 `spoke-wheel` 改名 `ind-spoke-wheel`） | 本仓 **免费行业包**：`kuaigeyun-mes/riveredge-{backend,frontend}/src/apps/<pkg>/`（本地永久保留 `spoke-wheel` 免费口径） | 按实际交付价值与六源证据择优复刻 |
 
-### 5.1 强制逆向推理证据链（六源交叉核验）
+### 5.1 强制逆向推理证据链（六源交叉核验与自动化雷达）
 
-当某轮同步涉及上述闭源/私仓 PRO 应用时，**禁止因看不到源码就跳过或凭空猜测**，必须综合以下 6 类证据逆向还原上游更新了哪些功能与契约：
+每轮拉取 `gitee/develop` 与 `kuaigeyun-aoci` 后，可先运行外层只读雷达脚本自动采集私仓变更信号到 `.tmp/`：
+
+```bash
+python scripts/pro_reverse_radar.py --from <上轮水位> --to gitee/develop --aoci-from <上轮aoci提交> --aoci-to HEAD
+```
+
+当某轮同步涉及上述闭源/私仓 PRO 应用时，**禁止因看不到源码就跳过或凭空猜测**，必须综合以下 6 类证据及开源主仓中的 **`optional_pro` / `import_pro_*` / `pro_app_available` 跨应用隐性调用契约** 逆向还原上游更新了哪些功能与契约：
 
 1. **测试代码**：上游主仓 `riveredge-backend/tests/` 及前端测试中的接口路径、参数签名、响应结构、状态流转与回归断言；
 2. **数据库迁移脚本**：`riveredge-backend/migrations/models/` 中新增/修改的表、字段、约束、索引与回填 SQL（落地时统一重映射为本地 14 位时间戳）；
 3. **AOCI 与 `kuaigeyun-aoci/`**：`kuaigeyun-aoci/` 中的 `aoci*.txt` 认知条目、`.cursor/memory/` 功能踩坑笔记、`.cursor/rules/` 与 `.cursor/skills/` 契约；
-4. **已发布前端对照**：`kuaigeyun-dist/` 中的实际前端构建产物（核对路由、API 调用路径、页面交互与字段展示）；
+4. **已发布前端对照**：`kuaigeyun-dist/` 中的实际前端构建产物——**仅允许只读核对路由、API 调用路径、页面交互、枚举与字段展示；严禁对压缩 JS 做格式化反编译拷贝入源码，严禁以 dist 产物作为“上游一定存在某后端逻辑”的孤证（必须与迁移/单测/AOCI 交叉印证）**；
 5. **文案与更新日志**：上游 `zh-CN.ts` 新增/修改的 i18n key 与 `platformUpdateLog.ts` 更新日志条目（识别用户可见功能增量）；
 6. **本地现有代码底座**：对照 `kuaigeyun-mes/riveredge-{backend,frontend}/src/apps/<app>/` 现有模型、服务、页面与本地硬化（租户 `with_tenant` 隔离、权限门控、事务语义、品牌口径）。
 
 ### 5.2 复刻与落账纪律
 
-1. **先出推理清单再动手**：属黄区（PRO 源码缺失），须先列出「推理出的功能增量 + 对应证据来源（迁移/测试/AOCI/记忆/Skill/文案/dist）+ 影响面」，经用户确认后复刻；证据不足的细节必须显式标注交用户拍板，**严禁猜测补全**。
+1. **L1 / L2 / L3 可复刻性分级与先清单后动手**：
+   - **L1（高置信）**：有迁移 DDL + 后端单测（或源码快照/AOCI 精确根因文档）+ 本地有对应基线 → 输出「推理清单 + 影响面」，经用户确认后复刻实现并补齐单测；
+   - **L2（中置信）**：仅有文案/更新日志 + 部分迁移或 AOCI 摘要、缺少完整接口或算法断言 → **严禁猜测补全**（遵循 `no-fallback-patches`），将不确定细节列为多选项交用户拍板后再实现；
+   - **L3（低置信 / 本地自研轨已覆盖）**：仅更新日志一笔带过或目标应用已走本地自研超集轨 → 仅登记为需求参考入 `docs/02.requirements/`，不强行逆向复刻。
 2. **只落本地真源、保留本地硬化**：复刻实现严格落在 `kuaigeyun-mes/` 对应应用真源（财务只落 `kuaicaiwu`），保留本地租户隔离、审核/权限门控与幂等契约，并补齐对应单测与前端校验。
 3. **台账与 TSV 登记**：关联的上游迁移/测试/文案/平行财务路径按实际处置登记 `ported` 或 `applied`（局部未完必须记 `deferred --note <剩余项>`），并在 [台账.md](台账.md) 注明复刻依据与范围。
 
