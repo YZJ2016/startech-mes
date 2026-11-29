@@ -1,6 +1,6 @@
 # 上游同步操作规程（SOP · kuaigeyun-mes 私有 fork）
 
-> **归属**：本文件承载 `kuaigeyun-mes/` 同步开源上游的完整操作细则；项目级总纲见 [../../AGENTS.md](../../AGENTS.md)，唯一现行台账见 [台账.md](台账.md) 与 [文件级台账.tsv](文件级台账.tsv)，历史阶段交接归档见 [archive/](archive/)。
+> **归属**：本文件承载 `kuaigeyun-mes/` 同步开源上游的完整操作细则；项目级总纲见 [../../AGENTS.md](../../AGENTS.md)，唯一现行台账见 [台账.md](台账.md) 与 [文件级台账.tsv](文件级台账.tsv)，历史阶段交接归档见 [archive/](archive/)。例行同步的执行入口、场景分流与硬禁速查见 Skill [.agents/skills/upstream-sync/](../../.agents/skills/upstream-sync/SKILL.md)。
 
 ---
 

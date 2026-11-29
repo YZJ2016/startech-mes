@@ -43,12 +43,11 @@
 
 ## 上游同步（kuaigeyun-mes 私有 fork）
 
-执行上游同步前**必先完整阅读** [docs/06.upstream-sync/SOP.md](docs/06.upstream-sync/SOP.md)（分区处置、落地顺序、TSV 防漏硬约束、迁移避让、并行预审与分层验证均收口于该手册，不在本文件展开）。
+执行上游同步走 Skill [.agents/skills/upstream-sync/SKILL.md](.agents/skills/upstream-sync/SKILL.md) 的固定流程，并**必先完整阅读** [docs/06.upstream-sync/SOP.md](docs/06.upstream-sync/SOP.md)（分区处置、TSV 防漏硬约束、迁移避让、PRO 六源复刻、分层验证等细则均收口于该手册，为判定口径与红线的**唯一维护点**，不在本文件展开）。核心红线一句话：先评估后动手，不得删除/破坏/劣化现有功能。
 
-- **源与对照仓**：源码权威为 `gitee/develop`（`git@gitee.com:kuaigeyun/kuaigeyun.git`）；外层只读克隆 `kuaigeyun-aoci/`、`kuaigeyun-dist/`（`develop`，push `DISABLED`）仅作评估参考，禁止合入 `kuaigeyun-mes/`、禁止覆盖本地 `.aoci/`、禁止替代本机构建（`riveredge-frontend/dist/` 不入库）。
-- **唯一真源与脚本**：现行水位与台账统一维护在外层 `docs/06.upstream-sync/台账.md` 与 `docs/06.upstream-sync/文件级台账.tsv`（历史归档见 `archive/`），审计脚本统一放外层 `scripts/sync_upstream_audit.py`；主仓不再维护并行同步目录或脚本。
-- **核心红线**：先评估后动手，不得删除/破坏/劣化现有功能；每轮必须以 `python scripts/sync_upstream_audit.py audit` 输出的 `NEW`/`REEVAL`/`DELETED` 为唯一待办入口，`需评估 0` 才推进水位；局部摘取禁记 `applied`、异位移植记 `ported`。
-- **上游私仓 PRO 逆向复刻**：上游 9 个 PRO 应用（自 `63c99d66b0` 起已全部迁入上游私仓；本地定位：4 PRO `kuaireport`/`kuaiiot`/`kuaivision`/`kuaiai` + 5 免费 base `kuaiplm`/`kuaipd`/`kuaioa`/`kuaicaiwu`/`kuaiconnect`）及 5 个行业包，凡上游在私仓不可见源码的更新，须综合测试代码、迁移脚本、`kuaigeyun-aoci/`（AOCI/记忆/Skill）、`kuaigeyun-dist/`、文案/更新日志及本地代码逆向推理功能增量并在本地复刻（财务唯一落点 `kuaicaiwu`）；细则与六源证据链见 [docs/06.upstream-sync/SOP.md](docs/06.upstream-sync/SOP.md) §5。
+- **源与对照仓**：源码权威为 `gitee/develop`（`git@gitee.com:kuaigeyun/kuaigeyun.git`；`upstream` GitHub 镜像为重写链勿用）；外层只读克隆 `kuaigeyun-aoci/`、`kuaigeyun-dist/` 仅作评估参考，用法与禁令见 SOP §1。
+- **唯一真源与脚本**：水位与台账统一维护在外层 `docs/06.upstream-sync/`（[台账.md](docs/06.upstream-sync/台账.md) + `文件级台账.tsv` + `archive/`），审计脚本统一放外层 `scripts/`；主仓不维护并行同步目录或脚本。
+- **上游私仓 PRO**：9 个 PRO 应用（自 `63c99d66b0` 迁出开源主仓）与 5 个行业包均在本仓维护（4 PRO `kuaireport`/`kuaiiot`/`kuaivision`/`kuaiai` + 5 免费 base `kuaiplm`/`kuaipd`/`kuaioa`/`kuaicaiwu`/`kuaiconnect`）；私仓不可见源码的更新按 SOP §5 六源证据链逆向复刻，财务唯一落点 `kuaicaiwu`。
 
 ## 文档
 
