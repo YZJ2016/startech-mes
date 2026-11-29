@@ -698,7 +698,16 @@ riveredge-backend/tests/apps/kuaicaiwu/test_finance_list_unpaid_refund_filter.py
 riveredge-backend/tests/apps/kuaicaiwu/test_purchase_return_finance_outcome.py	096db262f2feddc949fa540f4549d39a396c9d76	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/tests/apps/kuaiconnect/services/inbound_sync/test_inventory_aux_unit_from_row.py	c9cc4be979945c6f02fbe5eb3e7f86356792e4e2	domain-out	上游测试超前:引用符号在gitee/develop src亦不存在(上游未实现),无可摘
 riveredge-backend/tests/apps/kuaiconnect/services/inbound_sync/test_settle_sync_run_outcome.py	61c4d5dbd5b0306f366895b9dc4d08ee72c7315f	domain-out	上游测试超前:引用符号在gitee/develop src亦不存在(上游未实现),无可摘
+riveredge-backend/tests/apps/kuaiplm/test_bom_collab_capabilities_l59.py	76dea5cc6385287e20d2fc4a070615a0461b57e0	ported	Spec227 批次3 kuaiplm 逆向复刻（合并态归档+工作台+下推+表单规范）
+riveredge-backend/tests/apps/kuaiplm/test_deliverable_system_archive_merge.py	d06f02efd6339d17517ec96717c828129dca4e16	ported	Spec227 批次3 kuaiplm 逆向复刻（合并态归档+工作台+下推+表单规范）
+riveredge-backend/tests/apps/kuaiplm/test_engineering_change_capabilities_l63.py	860e096e36b7ad9cf2c2a277f376e423ffce0be8	ported	Spec227 批次3 kuaiplm 逆向复刻（合并态归档+工作台+下推+表单规范）
+riveredge-backend/tests/apps/kuaiplm/test_engineering_change_capabilities_l65.py	019d4fc95f5b18e1c59d50ef6f9ee949f68bfb0f	ported	Spec227 批次3 kuaiplm 逆向复刻（合并态归档+工作台+下推+表单规范）
+riveredge-backend/tests/apps/kuaiplm/test_kuaiplm_services.py	a485382f3a400135c8de7bf2ae8079512c6c041f	ported	Spec227 批次3 kuaiplm 逆向复刻（合并态归档+工作台+下推+表单规范）
+riveredge-backend/tests/apps/kuaiplm/test_mold_sample_order_capabilities_l67.py	607b4dacc59b2a6382bf9b39a88994ff62e912fd	ported	Spec227 批次3 kuaiplm 逆向复刻（合并态归档+工作台+下推+表单规范）
+riveredge-backend/tests/apps/kuaiplm/test_project_proposal_capabilities_l62.py	28fff08eca47574afc1899b07eaf1e7dba48a1e8	ported	Spec227 批次3 kuaiplm 逆向复刻（合并态归档+工作台+下推+表单规范）
+riveredge-backend/tests/apps/kuaiplm/test_prototype_build_sheet_capabilities_l64.py	305cfe0288ff11c796da05662350eb68cce512d3	ported	Spec227 批次3 kuaiplm 逆向复刻（合并态归档+工作台+下推+表单规范）
 riveredge-backend/tests/apps/kuaiplm/test_rd_project_system_archive.py	d07ba936928e8e2858b187a6cd0bfa55e75d7041	superset	复核ok
+riveredge-backend/tests/apps/kuaiplm/test_system_archive_capabilities_l66.py	8ea48823e3fc951eeb58c6eed3b3bd540c6dfd04	ported	Spec227 批次3 kuaiplm 逆向复刻（合并态归档+工作台+下推+表单规范）
 riveredge-backend/tests/apps/kuaizhizao/api/test_kuaizhizao_document_gate.py	0bd6426cf3ee762e2a7a6581aced9efbc2345d55	superset	复核ok
 riveredge-backend/tests/apps/kuaizhizao/finance/services/test_allow_negative_balance.py	cceae78e80360206608635b22e62994e23c928df	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/tests/apps/kuaizhizao/finance/services/test_invoice_settlement_guard.py	979fae48874f2caae4889703963adf1789bbbeda	ported	2488f0680d批(A4/A5):完整移植至apps/kuaicaiwu及新时间戳迁移20261126150000/151000
