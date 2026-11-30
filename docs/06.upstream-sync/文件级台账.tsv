@@ -337,7 +337,7 @@ riveredge-backend/src/apps/kuaizhizao/services/purchase_cost_service.py	e997067f
 riveredge-backend/src/apps/kuaizhizao/services/purchase_order_sync_service.py	375d694d8cbfe9cae2d5baebe7fbab3a8f5a9118	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/purchase_order_terms_service.py	7f6f9e760f171857fd6e599c62133333b8d6df74	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/purchase_receipt_sync_service.py	29a9e262f638fd9d665865fcdd33cafb2c9ddf3f	superset	复核ok
-riveredge-backend/src/apps/kuaizhizao/services/purchase_requisition_service.py	356ad801e514ee8acd6e2ecc96d53fcff2d69dd1	deferred	本轮已摘占用判转单增量（compute_requisition_conversion_status_from_occupancy）；Spec224 客商价目/联系人预填/规格型号列等同提交其它特性仍未摘
+riveredge-backend/src/apps/kuaizhizao/services/purchase_requisition_service.py	356ad801e514ee8acd6e2ecc96d53fcff2d69dd1	deferred	剩余 ~250 行为上游设计分叉交织：order_type 入参重构、规格型号列 resolved_line_material_spec/model 体系、上游用 date.today() 违反本地时区契约不可直接摘；需专项逐 hunk 手术，非简单漏摘
 riveredge-backend/src/apps/kuaizhizao/services/quality_cost_service.py	9d24e1baf39a00a9d50255b4713d44fb3b2083bf	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/report_enhancements.py	8e5e25685dd91a4440fc202f43fa61ac45817863	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
 riveredge-backend/src/apps/kuaizhizao/services/reporting_sync_service.py	d68c324e5d710e93e243e4e1cd92b45d2efac1ad	superset	复核ok
@@ -760,7 +760,7 @@ riveredge-frontend/src/apps/master-data/types/partner-price-book.ts	936a939223be
 riveredge-frontend/src/apps/master-data/types/process.ts	271ae05b6da125678a28c37645a2626712ff9f30	superset	复核ok
 riveredge-frontend/src/apps/master-data/utils/materialImportResolve.ts	84ea620e1a47578529634b6502060f5b9843e4bf	superset	复核ok
 riveredge-frontend/src/apps/master-data/utils/plmDeepLinks.ts	ed8bd10d5c11ad85dc7d22d2906f00aa72cf30fc	superset	复核ok
-riveredge-frontend/src/apps/master-data/utils/resolve-partner-material-price.ts	1939144a27a0b32208ebfa72bb517297af58ad3b	deferred	本轮已摘 0% 税率保留增量（overwriteLineTaxRate/readExplicitPurchaseLineTaxPercent）；Spec224 客商价目 resolution 等其余特性仍未摘
+riveredge-frontend/src/apps/master-data/utils/resolve-partner-material-price.ts	1939144a27a0b32208ebfa72bb517297af58ad3b	deferred	剩余仅 2 处语义差异：fromPartnerPriceBook 由 priceSource 推导（本地现硬编 true）、preserveSpecOnReprice 触发口径（quantity|partner vs !=material）；客商价目 resolution 大特性已随 R10 清理，剩量极小
 riveredge-frontend/src/apps/menu-entry-shell/index.tsx	55e3e8871f9e31b5e8cbf90143384f0fef41201a	superset	复核ok
 riveredge-frontend/src/components/QuickActions/index.tsx	92a3350331448c65c6fa2754af53fe82abce49ef	superset	复核ok
 riveredge-frontend/src/components/ai-assistant/index.less	4d9295b05f36b1d0edb8bceafe6f2730e22aee39	superset	复核ok
@@ -860,7 +860,7 @@ riveredge-frontend/src/utils/menuTranslation.ts	94154e7f5168369f9d50799b1de44aae
 riveredge-frontend/src/utils/modalEventIsolation.ts	cc76e8cf3f279bf5ee40ec796fae6b599a3621a2	superset	复核ok
 riveredge-frontend/src/utils/partnerFormPrefillHydration.ts	5feeea5c7df35f3df4cd2048795f10e7c56dba4b	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
 riveredge-frontend/src/utils/permissionContract.ts	e2f7bd19a73f8217eff8e19af3d35c34eaab4651	superset	复核ok
-riveredge-frontend/src/utils/referenceDisplay.ts	1f26de2feb622fbdbd312f70f01a97117e955cdf	deferred	本轮已摘 formatReferenceDisplayLabel 类型加固；Spec224 reference_display 体系其余特性仍未摘
+riveredge-frontend/src/utils/referenceDisplay.ts	1f26de2feb622fbdbd312f70f01a97117e955cdf	applied	电汇/承兑比例字段解析已对齐上游 tip（本轮清零收口）
 riveredge-frontend/src/utils/sessionCurrentUser.ts	0badbfb33f2981f418b55b4d20802fa6f90a0afb	superset	复核ok
 riveredge-frontend/src/utils/systemUniTableListFilters.ts	37c2169cb6eb0fdf701f399581bd8fc861e0feb2	superset	复核ok
 riveredge-frontend/src/utils/tenantHomePath.ts	61c26e034fff27761b3de5daa6d00e9f08529ef1	superset	复核ok
