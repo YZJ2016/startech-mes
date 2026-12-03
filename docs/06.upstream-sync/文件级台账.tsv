@@ -99,7 +99,7 @@ riveredge-backend/src/apps/kuaizhizao/api/other_incomes/__init__.py	e69de29bb2d1
 riveredge-backend/src/apps/kuaizhizao/api/other_incomes/other_incomes.py	054ae2ba7190a31289b330d2ba311e6d3af6c2cf	ported	ported→apps/kuaicaiwu/api/finance/other_incomes.py（Spec225）
 riveredge-backend/src/apps/kuaizhizao/api/payment_applications/payment_applications.py	2bd7c731036cfee789ac95dd9cd491e179747c00	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/api/purchase_arrival/purchase_arrival.py	8d462ae4155341d70780a50e8eaf2533d857942c	superset	复核ok
-riveredge-backend/src/apps/kuaizhizao/api/purchases/purchases.py	6dc6850f7ba83091d8ae1d4fbf8f87948d9dfae1	superset	上游通用 mask_kuaizhizao 助手未采纳，本地 mask_purchase_order_read_payload 覆盖同等脱敏行为，刻意保持本仓口径
+riveredge-backend/src/apps/kuaizhizao/api/purchases/purchases.py	6dc6850f7ba83091d8ae1d4fbf8f87948d9dfae1	superset	已采纳上游通用 mask 助手并扩展至 statistics 端点脱敏（上游仅列表）；sync 绑定为本地直连 import 口径，上游 inbound_sync_service lazy-gate 未采纳
 riveredge-backend/src/apps/kuaizhizao/api/router.py	5286262af71078a6ee0aed9d77e18995d7042701	superset	保留本地：财务路由在kuaicaiwu(拆分架构)
 riveredge-backend/src/apps/kuaizhizao/api/sales_order_changes/sales_order_changes.py	685694f08f21f1d2f3e00d849cd55ebc5464d01a	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/api/station/station.py	64369ce5385bc2b485ee047753fd8a9e11f4555a	superset	复核ok
@@ -275,7 +275,7 @@ riveredge-backend/src/apps/kuaizhizao/schemas/equipment_oee.py	744b3a49512c54494
 riveredge-backend/src/apps/kuaizhizao/schemas/mold_ops.py	ad8c6173f0211316b42ff519b0a64dbaa5cb547b	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/schemas/other_expense_application.py	69ebf0332cc5654ec6a60b78c4aed806a4a23be8	ported	ported→apps/kuaicaiwu/schemas/other_expense_application.py（Spec225）
 riveredge-backend/src/apps/kuaizhizao/schemas/other_voucher.py	a7803a56ae22dcc282cd01fa7700c0b7143fe914	ported	ported→apps/kuaicaiwu/schemas/other_voucher.py（Spec225）
-riveredge-backend/src/apps/kuaizhizao/schemas/purchase.py	52d3c5f6bf740673dc255e18265769dbefc41f70	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
+riveredge-backend/src/apps/kuaizhizao/schemas/purchase.py	52d3c5f6bf740673dc255e18265769dbefc41f70	deferred	Spec224收尾：documentFlowSalesOrderIds多SO合并写回/skipPostCreateLifecycle已摘(f573824e37)；余量本地两段式审核与财务异位路径刻意分歧
 riveredge-backend/src/apps/kuaizhizao/schemas/quality.py	29d3857ae8d4a44996b3638a87be338987be209a	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/schemas/station.py	c2db0545d34cbfec034841248334a5f3328dc6fc	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/schemas/warehouse.py	480474b1989498954b6765d7cd08c6da31e809ac	superset	2488f0680d批:通用增量已落地且本地保留硬化/kuaicaiwu超集
@@ -342,11 +342,12 @@ riveredge-backend/src/apps/kuaizhizao/services/purchase_order_sync_service.py	37
 riveredge-backend/src/apps/kuaizhizao/services/purchase_order_terms_service.py	7f6f9e760f171857fd6e599c62133333b8d6df74	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/purchase_receipt_sync_service.py	29a9e262f638fd9d665865fcdd33cafb2c9ddf3f	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/purchase_requisition_service.py	356ad801e514ee8acd6e2ecc96d53fcff2d69dd1	deferred	剩余 ~250 行为上游设计分叉交织：order_type 入参重构、规格型号列 resolved_line_material_spec/model 体系、上游用 date.today() 违反本地时区契约不可直接摘；需专项逐 hunk 手术，非简单漏摘
+riveredge-backend/src/apps/kuaizhizao/services/purchase_service.py	a6a7f8c5390b8ee0635a123bf4b783a7bf10e1f6	deferred	Spec224收尾：documentFlowSalesOrderIds多SO合并写回/skipPostCreateLifecycle已摘(f573824e37)；余量本地两段式审核与财务异位路径刻意分歧
 riveredge-backend/src/apps/kuaizhizao/services/quality_cost_service.py	9d24e1baf39a00a9d50255b4713d44fb3b2083bf	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/report_enhancements.py	8e5e25685dd91a4440fc202f43fa61ac45817863	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
 riveredge-backend/src/apps/kuaizhizao/services/reporting_sync_service.py	d68c324e5d710e93e243e4e1cd92b45d2efac1ad	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/sales_order_purchase_push.py	09de6d20d4ca0764c4df9261707bf7179da9a83c	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
-riveredge-backend/src/apps/kuaizhizao/services/sales_order_service.py	006aed0b5aadf5a6eb2baf162a576f042d9cd01e	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
+riveredge-backend/src/apps/kuaizhizao/services/sales_order_service.py	006aed0b5aadf5a6eb2baf162a576f042d9cd01e	deferred	Spec224收尾：work-order/mrp开口行拉取两端点已补齐(f573824e37，修复运行期500)；余量本地两段式审核/提交语义刻意分歧
 riveredge-backend/src/apps/kuaizhizao/services/sales_order_sync_service.py	62495c7a7959206039ced3056883969bbb3636df	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/scheduling_ai_service.py	49fbcabc6257d074412f567ae0961812f032ec49	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/traceability/report_service.py	786937b2c386dfee4047f90a7fdb122058fddf39	superset	复核ok
@@ -356,6 +357,7 @@ riveredge-backend/src/apps/kuaizhizao/services/work_order_tracking_service.py	47
 riveredge-backend/src/apps/kuaizhizao/utils/bom_helper.py	e8cd29b50f57bb1dad200609c75413c3171bd07f	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/utils/document_line_material_snapshot.py	a6c13f9ff693ef021694e31034cdf3684eaf4975	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
 riveredge-backend/src/apps/kuaizhizao/utils/material_source_helper.py	1ea792d1ac3a3438c6d98042cdfebaba601c3aa5	superset	复核ok
+riveredge-backend/src/apps/kuaizhizao/utils/mrp_bom_snapshot.py	072666042b0083bcbefd2d1ae89812e89ec42a23	superset	strict_version fail-fast 与 bom_id 快照锚点为本地 628fb5456b 刻意硬化（上游无此语义静默回退），测试已对齐
 riveredge-backend/src/apps/kuaizhizao/utils/stock_posting.py	1410a6cc88c65a9a048ff5a4bb8f95b764c5ffb8	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/utils/work_order_group_bom_tree.py	772444da5fe2fce003b4f7234e8dadcbd040a83a	superset	复核ok
 riveredge-backend/src/apps/master_data/api/_performance_route_access.py	4edfcdcf22a6ef68025a1988a6fa7feb839bdcdb	domain-out	海尔物联客户域不摘：apps/haoligo 被 gitignore 且本地无该包，摘迁移/测试/权限旁路/超时/列序会断引用或写入客户名
@@ -363,7 +365,7 @@ riveredge-backend/src/apps/master_data/api/router.py	470bac8b547409c55db858622e6
 riveredge-backend/src/apps/master_data/manifest.json	40a455d410c4bbb8bbb2dd234b7486bb3ff3b156	superset	复核ok
 riveredge-backend/src/apps/master_data/models/factory.py	81dd169224727e463803ce6bafcfdb72d0c2a69d	superset	复核ok
 riveredge-backend/src/apps/master_data/reference_display/setup.py	593747f218f62a11b118fb3aaf96bd3ef0632fcc	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
-riveredge-backend/src/apps/master_data/schemas/partner_price_book_schemas.py	687187e4742c41ae6cace03a56b1e87d6898ad06	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-backend/src/apps/master_data/schemas/partner_price_book_schemas.py	687187e4742c41ae6cace03a56b1e87d6898ad06	applied	物料维度批量登记已整取上游超集版（R12 后续收口）
 riveredge-backend/src/apps/master_data/services/bom_change_service.py	bed0136556a4a8fdda91b315e48b53dac7522723	superset	复核ok
 riveredge-backend/src/apps/master_data/services/drawing_change_service.py	50196de2136da9e516623138f19a3d4cc05e9bdf	superset	复核ok
 riveredge-backend/src/apps/master_data/services/engineering_bom_sync_service.py	d1be9d61bf18178a77ffb74f29aa2e053bde83f0	superset	复核ok
@@ -373,7 +375,7 @@ riveredge-backend/src/apps/master_data/services/material_serial_service.py	7ffd8
 riveredge-backend/src/apps/master_data/services/operation_sync_service.py	e0380ffef7bfcbd60b85b47b5c5a19979815f3de	superset	复核ok
 riveredge-backend/src/apps/master_data/services/partner_material_price_defaults.py	33da71b97bc8f46e5cace54d6d144790caa1562d	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
 riveredge-backend/src/apps/master_data/services/partner_material_price_resolver.py	f584a1788617d3d7d9909a26c8b4f71f9b50457a	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
-riveredge-backend/src/apps/master_data/services/partner_price_book_service.py	eb05ce563c150797f02208b2f284ac75913143ca	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-backend/src/apps/master_data/services/partner_price_book_service.py	eb05ce563c150797f02208b2f284ac75913143ca	applied	物料维度批量登记已整取上游超集版（R12 后续收口）
 riveredge-backend/src/apps/master_data/services/partner_price_resolution_config.py	017d08a128b18a74edb22913342393d2b02bfa28	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
 riveredge-backend/src/apps/master_data/services/process_route_change_service.py	28702c9cec926e1b6d2955b82cece17c745c47fa	superset	复核ok
 riveredge-backend/src/apps/master_data/services/sop_control_service.py	082db573bfde67a8bc4a82b8e3fbd8e6acc0c4c3	superset	复核ok
@@ -552,7 +554,7 @@ riveredge-backend/tests/core/services/test_menu_hierarchy_manifest_contract.py	d
 riveredge-backend/tests/core/services/test_user_administrator_management.py	1ecaad806e58f567cf153fd6ce3ef7cd48b70443	superset	复核ok
 riveredge-backend/tests/infra/services/test_finance_recognition_coerce.py	5789ce4570067e194a120eecf0453e903ae8c777	ported	Spec224：kuaizhizao→kuaicaiwu 改写/增量合并
 riveredge-backend/tests/unit/kuaizhizao/test_payment_method_supplier_payee.py	7df24972bda4b3637afd3397565eb03b303d5a11	domain-out	2488f0680d批:客户专属(haoligo/chenao/lianzhi/print002)/fast-deploy/.gitignore
-riveredge-backend/uv.lock	0bb0dba525bcdbd12d803b52dfa2280bea53db0e	deferred	上游锁文件增量未合并：本仓依赖集独立维护（私有 fork 额外依赖），待评估上游新增依赖是否需补入 pyproject
+riveredge-backend/uv.lock	0bb0dba525bcdbd12d803b52dfa2280bea53db0e	applied	区间内上游增量仅锁格式 revision 3→5 与 override marker 语法修正，本地 uv.lock 已具备同等状态；包内容差异为本地刻意维护的私有依赖集（pyproject 分叉），非漏摘
 riveredge-frontend/e2e/cleanup-mrp.py	a5182cfb915c188e2fddce44aae408ab2463b72e	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/e2e/kz-purchase-finance-chain.spec.ts	e663d622df89af14fcc0565a24f8e7d6e2a2ebde	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/e2e/playwright.finance-chain.config.ts	aa4052c954106b22164f22d3c1f5e96fdfc6f595	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
@@ -764,7 +766,7 @@ riveredge-frontend/src/apps/master-data/pages/process/operations/operationSyncFi
 riveredge-frontend/src/apps/master-data/pages/process/routes/index.tsx	0f2c90d34834a6a4feb63a92f361b89ce84a5da2	superset	复核ok
 riveredge-frontend/src/apps/master-data/pages/process/sop/execution.tsx	4dadad8dd3b23a5c80b45fde8b619a31c6295567	superset	复核ok
 riveredge-frontend/src/apps/master-data/pages/supply-chain/partner-price-books/PartnerPriceBookBatchRegisterModal.tsx	997dc64326291a68023ce33acb030f4da465117c	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
-riveredge-frontend/src/apps/master-data/types/partner-price-book.ts	7e9abe12276f1b7fc731161215254921fd095d08	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-frontend/src/apps/master-data/types/partner-price-book.ts	7e9abe12276f1b7fc731161215254921fd095d08	applied	物料维度批量登记已整取上游超集版（R12 后续收口）
 riveredge-frontend/src/apps/master-data/types/process.ts	271ae05b6da125678a28c37645a2626712ff9f30	superset	复核ok
 riveredge-frontend/src/apps/master-data/utils/materialImportResolve.ts	84ea620e1a47578529634b6502060f5b9843e4bf	superset	复核ok
 riveredge-frontend/src/apps/master-data/utils/plmDeepLinks.ts	ed8bd10d5c11ad85dc7d22d2906f00aa72cf30fc	superset	复核ok
