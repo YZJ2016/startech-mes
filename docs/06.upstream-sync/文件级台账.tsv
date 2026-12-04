@@ -3,7 +3,6 @@
 # verdict: tracked|applied|ported|superset|deferred|domain-out
 .cursor/memory/features/purchase-inquiry-demand-party.md	b0880ffd6409cb20b35743365052ab8b18a9c2a0	superset	复核ok
 .cursor/memory/features/purchase-inquiry-vendor-system-pdf.md	f8a634feec24c9f3af7a05546202698d295be06e	superset	复核ok
-.gitignore	4b3995f981bc810a8ab96a87949a212d751cba88	domain-out	上游仓库结构治理（pro拆分/gitignore/快连接快视觉删除/fast-deploy），非业务代码
 README.md	d8a6cbeaf17ad976172b89f300a5127d7afdf7f6	domain-out	仅路径引用/注释/spoke-wheel改名或非zh-CN locale(i18n-zh-cn-only)：本地不取上游docs路径与改名
 docs/media/kuaige.png	39fe63dc82f084ea3671ff90c0952b6a6a051c4d	superset	复核ok
 docs/media/wechat.png	0c0b18d69d8751bcdf3cc80946bbfe13d09f0ed1	superset	复核ok
@@ -35,6 +34,9 @@ riveredge-backend/migrations/models/1098_20261202140000_login_decoration_lottie_
 riveredge-backend/migrations/models/1098_20261202143000_seed_production_inbound_notice_code_rule.py	90c42cea25ac23283b878b7f260b0bbd3215eeb9	ported	迁移重映射 14 位时间戳 20261202130000/140000/143000 落地，DDL 语义照上游
 riveredge-backend/migrations/models/1099_20261203090000_quotation_salesman_backfill.py	daa8b05fedbe65bbf0d9c07bad2ed07fa12f62fc	ported	上游迁移重映射 14 位时间戳落地（1099→20261203090000、1100→20261203093000）
 riveredge-backend/migrations/models/1100_20261203093000_production_inbound_notice_partner_material_columns.py	be425f36dd46cf8405d06c0ed727d25ea2eb862c	ported	上游迁移重映射 14 位时间戳落地（1099→20261203090000、1100→20261203093000）
+riveredge-backend/migrations/models/1101_20261203150000_defect_record_product_line_code.py	9450f4d84ccd002de2b1165f4387e6ef59061d0a	ported	上游迁移已按本仓规则重映射为 14 位时间戳号段：20261203150000/20261203160000/20261204100000
+riveredge-backend/migrations/models/1102_20261203160000_cache_entries_unlogged.py	7f6db2bc06e839ba3ed1f494c02d5a9c2c954385	ported	上游迁移已按本仓规则重映射为 14 位时间戳号段：20261203150000/20261203160000/20261204100000
+riveredge-backend/migrations/models/1103_20261204100000_sync_settled_misc_vouchers.py	5cbb81b45798c34e2e0d8ff0a8464fdb6a123d1c	ported	上游迁移已按本仓规则重映射为 14 位时间戳号段：20261203150000/20261203160000/20261204100000
 riveredge-backend/migrations/models/896_20261018210000_product_firmware_software_description.py	1eedd266fac939be4f2b2bcf56998cb567582a9f	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/migrations/models/897_20261019100000_trial_flow_project_id_nullable.py	3b3009039855ad0c7df69fd009b24b53199f2cf3	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/migrations/models/898_20261019110000_kuaiplm_optional_project_id_docs.py	3bf694a41a7e7616ac8302f6af48cd11746107a6	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
@@ -194,11 +196,11 @@ riveredge-backend/src/apps/kuaizhizao/finance/services/finance_note_service.py	8
 riveredge-backend/src/apps/kuaizhizao/finance/services/finance_payment_method.py	b481d66c7641991ee05f6ddc123aa06f1be5aea3	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/finance/services/finance_payment_terms.py	e77555246aece39304bbfff53a86f768aec50b47	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/src/apps/kuaizhizao/finance/services/finance_refund_utils.py	96b56d9ebbb1908143fc4c7f99768da6ed3fcddb	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
-riveredge-backend/src/apps/kuaizhizao/finance/services/finance_service.py	08c16bf89c578f643176605088c3d39cf397bafa	ported	财务列表汇总异位移植 apps/kuaicaiwu：聚合 SQL+共享查询构建器；保留权限掩码/审计 enrichment/租户隔离；测试补 with_tenant
+riveredge-backend/src/apps/kuaizhizao/finance/services/finance_service.py	0b2ab6d22f9b8bee1e6e3ac265d850a351abee93	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-backend/src/apps/kuaizhizao/finance/services/finance_settlement_hierarchy.py	7c25a9ad71d93d56d115124c4e54a5c4975fedde	ported	移植至 kuaicaiwu.finance_settlement_hierarchy(三方合并无冲突)
 riveredge-backend/src/apps/kuaizhizao/finance/services/finance_tax.py	715d092f53863a77614b247a2753a57f2a00c5b5	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/src/apps/kuaizhizao/finance/services/finance_voucher_codes.py	6ded704bd2f0d37c41abc62d74e07d621870c6f6	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
-riveredge-backend/src/apps/kuaizhizao/finance/services/finance_voucher_correction.py	4cc77d2173d1672e35b0792a59a1c4df7c82a13d	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
+riveredge-backend/src/apps/kuaizhizao/finance/services/finance_voucher_correction.py	719fdde640aba953b2635e4e7a73ad68ce0075aa	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-backend/src/apps/kuaizhizao/finance/services/finance_voucher_enrichment.py	337e7217b496fca900b3dd5215ccdfbaba13806e	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/src/apps/kuaizhizao/finance/services/finance_voucher_posting_service.py	c8d952a73351c44c77e221c92a5533fa4f31da53	ported	ported→apps/kuaicaiwu（Spec226 CW-S5~S10+CW-P6 三段审核/预收冲销/成本规则）
 riveredge-backend/src/apps/kuaizhizao/finance/services/fund_transfer_audit_service.py	aa6a83839f8192e54f0b3775eed17cb02be3558b	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
@@ -315,7 +317,8 @@ riveredge-backend/src/apps/kuaizhizao/services/kingdee_production_report_push_se
 riveredge-backend/src/apps/kuaizhizao/services/kingdee_purchase_order_push_service.py	565bc81d913adff4f529659d28fb6fe8ad9e8890	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/kingdee_sales_order_push_service.py	b1a639cfbb69bf20438edfe036b1f44fe6d9a9ed	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/menu_badge_counts_extended.py	557495987ce2aea1d9be1c37dd52a21367c28aa6	superset	复核ok
-riveredge-backend/src/apps/kuaizhizao/services/misc_voucher_posting_service.py	26a1c6eb714b015375667a128144cb0fbca7a22b	ported	ported→apps/kuaicaiwu/services/misc_voucher_posting_service.py（Spec225）
+riveredge-backend/src/apps/kuaizhizao/services/misc_voucher_finance_bridge.py	3fbefc2f86a976e8f898e522542efdf9238a7a8b	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
+riveredge-backend/src/apps/kuaizhizao/services/misc_voucher_posting_service.py	75d4a9df6b386715279369321f8859af6694df8a	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-backend/src/apps/kuaizhizao/services/mold_ops_service.py	c3a028f4683c0d6cca9c5a7c97de65599d97b31f	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/oa_document_push_service.py	d955ad8a79227395ee576e27073ac63578c321a3	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/operation_transfer_service.py	cd5ead49b0103808c1ce119dd30955e8d5fe19e2	superset	复核ok
@@ -345,7 +348,7 @@ riveredge-backend/src/apps/kuaizhizao/services/purchase_cost_service.py	e997067f
 riveredge-backend/src/apps/kuaizhizao/services/purchase_order_sync_service.py	375d694d8cbfe9cae2d5baebe7fbab3a8f5a9118	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/purchase_order_terms_service.py	7f6f9e760f171857fd6e599c62133333b8d6df74	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/purchase_receipt_sync_service.py	29a9e262f638fd9d665865fcdd33cafb2c9ddf3f	superset	复核ok
-riveredge-backend/src/apps/kuaizhizao/services/purchase_requisition_service.py	356ad801e514ee8acd6e2ecc96d53fcff2d69dd1	deferred	剩余 ~250 行为上游设计分叉交织：order_type 入参重构、规格型号列 resolved_line_material_spec/model 体系、上游用 date.today() 违反本地时区契约不可直接摘；需专项逐 hunk 手术，非简单漏摘
+riveredge-backend/src/apps/kuaizhizao/services/purchase_requisition_service.py	74ad4d98de6cdff49177a2018569eb2fdb464d55	deferred	本轮 review 幂等/ skip_post_create_lifecycle /付款申请来源等增量已适配落地；仍剩余上游 order_type 入参重构、resolved_line_material_spec/model 体系与本地两段式/时区契约交织的历史分叉，需专项逐 hunk 手术，非本轮新增漏摘
 riveredge-backend/src/apps/kuaizhizao/services/purchase_service.py	a6a7f8c5390b8ee0635a123bf4b783a7bf10e1f6	deferred	Spec224收尾：documentFlowSalesOrderIds多SO合并写回/skipPostCreateLifecycle已摘(f573824e37)；余量本地两段式审核与财务异位路径刻意分歧
 riveredge-backend/src/apps/kuaizhizao/services/quality_cost_service.py	9d24e1baf39a00a9d50255b4713d44fb3b2083bf	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/report_enhancements.py	8e5e25685dd91a4440fc202f43fa61ac45817863	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
@@ -355,7 +358,7 @@ riveredge-backend/src/apps/kuaizhizao/services/sales_order_service.py	006aed0b5a
 riveredge-backend/src/apps/kuaizhizao/services/sales_order_sync_service.py	62495c7a7959206039ced3056883969bbb3636df	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/scheduling_ai_service.py	49fbcabc6257d074412f567ae0961812f032ec49	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/traceability/report_service.py	786937b2c386dfee4047f90a7fdb122058fddf39	superset	复核ok
-riveredge-backend/src/apps/kuaizhizao/services/warehouse_service.py	43ba8cabba8f96d7d2380c49fdce37dc3dc19d43	superset	库位必填校验本地刻意 no-op（库位能力仅主数据/UI/库存维度，不强制业务单据）；其余 diff（成品入库制单日期修复等）已全摘
+riveredge-backend/src/apps/kuaizhizao/services/warehouse_service.py	736dff0d712023c554ef3f01149042b3fc877e22	superset	销售退货库位回退/报错透出等本轮增量已手术并入；库位必填校验仍保持本地刻意 no-op（库位能力仅主数据/UI/库存维度，不强制业务单据）
 riveredge-backend/src/apps/kuaizhizao/services/work_order_service.py	06e980047aa67965ad4ca484af4f27abaccff0ac	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
 riveredge-backend/src/apps/kuaizhizao/services/work_order_sync_service.py	3d91631c613e6d1c87eec14f5f797bb2734e7ec9	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/work_order_tracking_service.py	4754df5f45983fc15c3a7eb52217083673cb7913	superset	复核ok
@@ -416,7 +419,7 @@ riveredge-backend/src/core/config/permission_action_spec.py	22bd53bcf82e8eec3b7b
 riveredge-backend/src/core/config/rework_order_funide_profile.py	3dcb60c3052a1be56d76c4cc6b2faaac645330cf	domain-out	客户品牌行业种子(funide)，通用产品规则不入产品源码；form_profile 回退段已剔除，通用行业配置经 IndustryExtensionRuntimeService 解析
 riveredge-backend/src/core/middleware/docs_auth_middleware.py	fe0ad5ee118bf72f8b06bb566c7f33dbed25f2f3	superset	复核ok
 riveredge-backend/src/core/middleware/exception_handler_middleware.py	a3e163ff55e63a55e64e0d62870730dbb446d873	superset	复核ok
-riveredge-backend/src/core/middleware/operation_log_middleware.py	eba310c6b35703d8ea2fdd759da759b64a0415a8	superset	复核ok
+riveredge-backend/src/core/middleware/operation_log_middleware.py	71d33e1fff367b3a980301d8e4b59df1674968f8	superset	上游内存清扫增量已并入；本地仍保留既有增强口径，复核为超集
 riveredge-backend/src/core/models/base.py	5a62decb1046869c9f23f574dc8d5bc9a811fc1f	superset	复核ok
 riveredge-backend/src/core/models/cache_entry.py	19a297795085ffb80ffaef81b38e74103b8c6798	superset	复核ok
 riveredge-backend/src/core/models/message_log.py	4fc6bb641a23c738be81a37a413450d38905c27d	superset	复核ok
@@ -566,7 +569,7 @@ riveredge-frontend/src/apps/kuaizhizao/components/FinanceAgingPanel.tsx	a662431e
 riveredge-frontend/src/apps/kuaizhizao/components/FinanceVoucherDetailProvider.tsx	560c78cbff49a1fa999b02694fd556cf11985379	domain-out	上游kuaizhizao平行财务域：kuaicaiwu为本地权威财务实现，不引入并行体系（应收/应付/结算/发票/往来对账/utils/types/misc-category/other-voucher）
 riveredge-frontend/src/apps/kuaizhizao/components/InspectionPlanStepEditor.tsx	31058554ed84aa7ab92fc961f1b1af6630f7f5bd	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/components/InstallExecutionFormModal.tsx	66c96176f41f3430fb68cc89032d981dc57431ec	superset	复核ok
-riveredge-frontend/src/apps/kuaizhizao/components/MergeFinanceDocsModal.tsx	cbae0209734741e9da2d79419e0db775da2d4aa7	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
+riveredge-frontend/src/apps/kuaizhizao/components/MergeFinanceDocsModal.tsx	8c325a727a5aca1888694e1fcff8373e5de1a63e	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/components/PartnerStatementInboundDetail.tsx	6cb2c22ebd874ad22e8dbc207ce00c65142676dd	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
 riveredge-frontend/src/apps/kuaizhizao/components/ReportingWorkTimeFields.tsx	17406777acf93dee17476dd4084889b99ef5bd8b	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/components/document-detail-table/documentDetailTable.tsx	9640dba2c4e81119577d2df261f7b2ac09ec51ec	superset	复核ok
@@ -605,32 +608,33 @@ riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/other-incomes/Ot
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/other-incomes/index.tsx	c42bb15a768acb82b85fbd6986c63d5fd92356c6	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/partner-statements/PartnerStatementPeriodQuickSelect.tsx	55d7c231b3fd6141cbdc4c78c589c3b058d7c8b9	ported	移植至 kuaicaiwu 同名组件
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/partner-statements/PartnerStatementSettingsBar.tsx	bad8f3a79bcfd078800cfbcaeb892170f5bb18b1	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/partner-statements/detail.tsx	33ef2f71d3291fe2968f651ebf253e7ab81400c9	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/partner-statements/index.tsx	81e696932595e9f5f285d3a23d39758d044767ce	ported	移植至 apps/kuaicaiwu 权威命名空间（对账排除行/客商远程搜/票勾选增量已落地）
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/partner-statements/detail.tsx	a2caafa8492d30f2290ea79ea405279f4ab29e29	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/partner-statements/index.tsx	47c7fb13d15faa2e57f9a0b018f0fc12d3da6a81	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/partner-statements/partner-statement-scroll.less	f04bbcbacaa495f56237d1eb7b12ebe940a7b3ca	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/payables/detail.tsx	ee4abfb912b445b1640909249bd503e965cf03b4	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/payables/index.tsx	ea9912844b0182f825c094c105b5a68220030fb0	ported	财务列表汇总前端异位移植 apps/kuaicaiwu（summary 接口/页脚聚合/pull 候选参数类型）
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/payment-refunds/index.tsx	b9187cec7c12a88838a6429ca4507fd929ae0762	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/payments/PaymentFormPage.tsx	39b15d7da0b6ab104c2dae76a696fa9c499a0490	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/payments/index.tsx	562a40c47c07501e8cbd952e175b1831151414ef	ported	财务列表汇总前端异位移植 apps/kuaicaiwu（summary 接口/页脚聚合/pull 候选参数类型）
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/payments/index.tsx	475ab3fda5126bc2ccad1fd168e2565410c94315	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/payments/paymentPaths.ts	7370c0c5c899aaec3662134a560f95773e342f32	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/prepayments/index.tsx	231b0201ab25d7dc26cd1e3858147d328c18de37	domain-out	上游kuaizhizao平行财务域：kuaicaiwu为本地权威财务实现，不引入并行体系（应收/应付/结算/发票/往来对账/utils/types/misc-category/other-voucher）
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/price-settlement/index.tsx	b10ee258558a6470dd13cfc975005379f7f7136d	domain-out	上游kuaizhizao平行财务域：kuaicaiwu为本地权威财务实现，不引入并行体系（应收/应付/结算/发票/往来对账/utils/types/misc-category/other-voucher）
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/purchase-detail-invoices/PurchaseDetailInvoicePullSuite.tsx	92420222bb3c3dbe6bc41023e90a2f94da29c73d	ported	财务异位移植至 apps/kuaicaiwu 命名空间
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/purchase-detail-invoices/index.tsx	ccae4ad76babb4bcfa820a2e0e54d18d5d0cc386	ported	移植至 apps/kuaicaiwu 权威命名空间（对账排除行/客商远程搜/票勾选增量已落地）
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/purchase-invoices/PurchaseInvoicePullSuite.tsx	608f230a8a0745fc8cb7b36f0076cc75b3d3cd18	ported	财务异位移植至 apps/kuaicaiwu 命名空间
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/purchase-invoices/detail.tsx	da258ccb651c9071a9eb8998cd20d532caa57891	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/purchase-invoices/index.tsx	82ac0e3b0a87d087e9e2269a714a7384caef41fb	ported	移植至 apps/kuaicaiwu 权威命名空间（对账排除行/客商远程搜/票勾选增量已落地）
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/purchase-detail-invoices/PurchaseDetailInvoicePullSuite.tsx	1bfca8b2467b5f517f9869b79f6d3cd45d2ed372	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/purchase-detail-invoices/index.tsx	7a754e7c5deab07bd8df1bad229262b18be316c0	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/purchase-invoices/PurchaseInvoicePullSuite.tsx	7fdac2fa0277e78e6e76cb477b01be1d22e73662	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/purchase-invoices/detail.tsx	d9d950cf1a927a2135e6bbd71b802ac292d976cf	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/purchase-invoices/index.tsx	74da7537163263b16ff3e473639700d3a1d5ab1d	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/receipt-refunds/index.tsx	85789dddf0d645aed38ce39cdde0f0bfe1631f06	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/receipts/ReceiptFormPage.tsx	21e71d3131f7721b82715fe95e2bb14c62d7f1f5	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/receipts/index.tsx	40fc998dcc1db643178476504bf75568acffec99	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/receipts/receiptPaths.ts	24a05749a61ebd153251dae2d090a681080ecfbf	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/receivables/detail.tsx	7e4a892fc754a79089df026a34bf13415835c976	domain-out	上游kuaizhizao平行财务域：kuaicaiwu为本地权威财务实现，不引入并行体系（应收/应付/结算/发票/往来对账/utils/types/misc-category/other-voucher）
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/receivables/index.tsx	6f15cc69c8b66df50f46d620981bfe324d6c9387	ported	财务列表汇总前端异位移植 apps/kuaicaiwu（summary 接口/页脚聚合/pull 候选参数类型）
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/sales-detail-invoices/SalesDetailInvoicePullSuite.tsx	0b16aac67c999acba2711ab5880be24d78e096ac	ported	财务异位移植至 apps/kuaicaiwu 命名空间
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/sales-detail-invoices/index.tsx	e14286552c892ccbdc74e6e50771246a7c6a5dcc	ported	移植至 apps/kuaicaiwu 权威命名空间（对账排除行/客商远程搜/票勾选增量已落地）
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/sales-detail-invoices/SalesDetailInvoicePullSuite.tsx	2ccb65e603b1ac44c24c5b9571a82b5a4d8abfad	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/sales-detail-invoices/index.tsx	5fc9a6cea834658172860135e4a555a5401a6b8b	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/sales-invoices/SalesInvoicePullSuite.tsx	0e13232b4dc7239e108a11e3f5b0210655cff8fc	ported	财务异位移植至 apps/kuaicaiwu 命名空间
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/sales-invoices/detail.tsx	56d9831e6845a9db97e5f52cf33a74ae1094d60a	ported	Spec224：kuaizhizao→kuaicaiwu 改写/增量合并
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/sales-invoices/index.tsx	acb2217463ef881b5dfb2381c2990a225c48bdf7	ported	移植至 apps/kuaicaiwu 权威命名空间（对账排除行/客商远程搜/票勾选增量已落地）
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/sales-invoices/detail.tsx	5f5e306ea7567b187f80b929bd0085553608fb5b	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/sales-invoices/index.tsx	b73cbcdf2e7bdb78239ad9af498addd47ac2f5b8	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/settlement/index.tsx	520c18624128b17aef32a2c6d4694cd91e2a6e2e	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/FinanceFormFieldGroup.tsx	ebbece34d10b8de8063d7dd6766ecea4d97b021a	domain-out	决策:上游finance并入pro包(finance包+finance-management页+对账pull链)，本地kuaicaiwu权威不摘，随架构决策整体排除
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/FinanceInvoiceSettlementModeAlert.tsx	7bfaf837f82c8ca90ed9c42ad9a31012e9117256	ported	Spec224：kuaizhizao→kuaicaiwu 改写/增量合并
@@ -644,7 +648,8 @@ riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/PartnerSu
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/PaymentAdvancePayeeField.tsx	97549ab06aed26f7df88cd43860371537d7a0f2e	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/PaymentCounterpartyFormSection.tsx	55fcf11622901dfd8bbbb19f183a5fc0c78276be	domain-out	决策:上游finance并入pro包(finance包+finance-management页+对账pull链)，本地kuaicaiwu权威不摘，随架构决策整体排除
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/PaymentOutAccountFormSection.tsx	710a5cf523e3d61abb72245cb17b83bbcde62f3f	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/PaymentVoucherFormBody.tsx	9c10eb1494979411d0c2cde81da04733be55aa2a	ported	D适配kuaicaiwu：expected_payment_date及supplier_id、非预付款账户必填与前移；不摘save-and-audit缺失uni-audit大簇
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/PaymentVoucherFormBody.tsx	a28e10679554aa91b6f3ab9f49c978c932ed22fa	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/PurchaseInvoiceFaceEditModal.tsx	468ddcd2aa95598fc0279b71f16891ffaf783da5	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/ReceiptCounterpartyPayerFormSection.tsx	e76ac681f80cc4b4058d1f627010b77cb909665d	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/ReceiptVoucherFormBody.tsx	d3d33f79a86238374a8cff2f19d6860219ac638a	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/SalesInvoicePartnerBankInfoField.tsx	11ec55e9f7484b711eecc699b3a186e7137107e0	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
@@ -664,7 +669,7 @@ riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/purchaseI
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/salesDetailInvoicePullLineColumns.tsx	2e5e5c2eccddd16f87cf33525c4c2fd62e994c2b	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/salesInvoicePullPreviewKernel.ts	e5c5349f7509db57f8d2983f3c3ab69f6044ce45	ported	Spec224：kuaizhizao→kuaicaiwu 改写/增量合并
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/usePaymentVoucherFormLinePull.tsx	79bebef82d57316131eea49cfdcba42c18625bb4	ported	合并至 kuaicaiwu 同名(无冲突)
-riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/usePaymentVoucherFormPrepaymentOffsetLines.tsx	48061e51dda134fd272c1e59e8e4b38dd34cece9	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
+riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/usePaymentVoucherFormPrepaymentOffsetLines.tsx	6035690c73facc1fd15a99ec569d304117377141	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/pages/finance-management/shared/useReceiptVoucherFormLinePull.tsx	4dda09fe61d2be2576e5d4ced933a151a6e102a9	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/pages/performance/employee-configs/index.tsx	05704e3d164bfe2c481adc710f859891363d16b4	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/performance/holidays/index.tsx	49522650d04d40a62a3f98a42e5b63fec49f2e20	superset	复核ok
@@ -709,7 +714,7 @@ riveredge-frontend/src/apps/kuaizhizao/services/finance/payment-refund.ts	960b6e
 riveredge-frontend/src/apps/kuaizhizao/services/finance/payment.ts	24b9af95ebe971d2353ddc82e78fb3ea2e60c71f	ported	财务列表汇总前端异位移植 apps/kuaicaiwu（summary 接口/页脚聚合/pull 候选参数类型）
 riveredge-frontend/src/apps/kuaizhizao/services/finance/prepayment.ts	9bde8ed37355e0b7d8954177ca6a893a29430ee8	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/services/finance/priceSettlement.ts	54ed41b371a1f5150f620763239e569a0802c52a	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
-riveredge-frontend/src/apps/kuaizhizao/services/finance/purchase-invoice.ts	517c3c8e980234a099018f659f7d85127ecd310f	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
+riveredge-frontend/src/apps/kuaizhizao/services/finance/purchase-invoice.ts	1a86fd4f340e49503653137fe28a280e86709ed1	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/services/finance/receipt-refund.ts	60aeaf2dad3438eeb29d72a0fb6af4eb61924f0a	ported	簇5审核链：uni-audit五方法+review_status/audit接口字段移植至kuaicaiwu服务层；页面级toolbar/UniWorkflowActions接线随页面merge专项
 riveredge-frontend/src/apps/kuaizhizao/services/finance/receipt.ts	f3b72dbfed9538aea11ca237ee818c170d4a2215	ported	簇5审核链：uni-audit五方法+review_status/audit接口字段移植至kuaicaiwu服务层；页面级toolbar/UniWorkflowActions接线随页面merge专项
 riveredge-frontend/src/apps/kuaizhizao/services/finance/receivable.ts	018a89db649832c64be464f137d1478b317233cf	ported	财务列表汇总前端异位移植 apps/kuaicaiwu（summary 接口/页脚聚合/pull 候选参数类型）
@@ -745,7 +750,7 @@ riveredge-frontend/src/apps/kuaizhizao/utils/payableLifecycle.ts	5bc8197b9152421
 riveredge-frontend/src/apps/kuaizhizao/utils/payableOffset.ts	ca58b3548c9944af7dd6a6d64e00b769f56758a2	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/utils/payableSourceDiagnosis.ts	1d2491b9b9f725ec669546cf3d6904ce93d7f0b2	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/utils/paymentCapabilityMessages.ts	fa0cb7552368c5e2a3b93b0560805b6bf1ac4730	domain-out	上游kuaizhizao平行财务域：kuaicaiwu为本地权威财务实现，不引入并行体系（应收/应付/结算/发票/往来对账/utils/types/misc-category/other-voucher）
-riveredge-frontend/src/apps/kuaizhizao/utils/purchaseInvoiceUi.ts	838af18496fad837607c1cc089195cfeca2c34f4	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
+riveredge-frontend/src/apps/kuaizhizao/utils/purchaseInvoiceUi.ts	cd780f9af86a69b5c93badb16b3f8e24512da023	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/utils/receiptCapabilityMessages.ts	c102641638c217bc5ae4091704a9629c5a6a16a6	domain-out	上游kuaizhizao平行财务域：kuaicaiwu为本地权威财务实现，不引入并行体系（应收/应付/结算/发票/往来对账/utils/types/misc-category/other-voucher）
 riveredge-frontend/src/apps/kuaizhizao/utils/receivableCapabilityMessages.ts	84bcbdd7909189f9460deca1db44bea3e2b8435f	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/utils/receivableLifecycle.ts	f17ef36464d90f293bcfd4982687ab2af030111f	domain-out	上游kuaizhizao平行财务域：kuaicaiwu为本地权威财务实现，不引入并行体系（应收/应付/结算/发票/往来对账/utils/types/misc-category/other-voucher）
@@ -753,7 +758,7 @@ riveredge-frontend/src/apps/kuaizhizao/utils/receivableOffset.ts	ef51028ff0eee9e
 riveredge-frontend/src/apps/kuaizhizao/utils/reportDocTypeMarker.tsx	a597d274fc5b88922d5c3e2bd82c3b6e443d1f7b	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/utils/reportingWorkTime.test.ts	276988e47d9954635754ff4213254faac48a03f4	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/utils/reportingWorkTime.ts	ac506d964526437a0ebfe9831bc4e6e0a9f43696	superset	复核ok
-riveredge-frontend/src/apps/kuaizhizao/utils/salesInvoiceUi.ts	ae29cc24ca962c989eb32ebfb0d01dd6d4f1389f	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
+riveredge-frontend/src/apps/kuaizhizao/utils/salesInvoiceUi.ts	592128d7fc5825def9f0878629a9976089e1e774	ported	上游财务域变更已异位移植至 apps/kuaicaiwu；未回建 kuaizhizao/finance 死路径
 riveredge-frontend/src/apps/kuaizhizao/utils/settlementCapabilityMessages.ts	8908cbef40269e692f9f8b44df1dd3b79d0c1bce	domain-out	上游kuaizhizao平行财务域：kuaicaiwu为本地权威财务实现，不引入并行体系（应收/应付/结算/发票/往来对账/utils/types/misc-category/other-voucher）
 riveredge-frontend/src/apps/master-data/components/CustomerSelectDropdown.tsx	598418d2201704ecec57776f2730d38f26d26a20	superset	复核ok
 riveredge-frontend/src/apps/master-data/pages/materials/bomSyncFields.ts	4245fcdac3b835150b6c6910b3f229ad57e7afdd	superset	复核ok
@@ -777,7 +782,7 @@ riveredge-frontend/src/components/custom-fields/customFieldFormLayout.ts	4b4a9df
 riveredge-frontend/src/components/document-tracking-panel/DocumentTrackingPanel.tsx	cb7628126a29c7a18543c444789bc9c5755f66ae	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
 riveredge-frontend/src/components/document-tracking-panel/DocumentTrackingTimelineBody.tsx	8c41adfd259338a91c0a0b6a7e522468b53a4a9e	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
 riveredge-frontend/src/components/document-tracking-panel/TraceLinkedDocumentBrief.tsx	ed8733bb8300267909c463e64769f1c5481a8987	superset	复核ok
-riveredge-frontend/src/components/layout-templates/DocumentFormPageLayout.tsx	1ddc246b6b001f101711be9ccc68e7ea4d77b2ef	superset	复核ok
+riveredge-frontend/src/components/layout-templates/DocumentFormPageLayout.tsx	45b90cdf9612d80f210e6cfa94b50dbbaba674fe	superset	上游布局增量已并入；本地表单页布局契约与既有增强保持本仓口径
 riveredge-frontend/src/components/layout-templates/multiTabListPageTemplate.less	0f082c0af19bfe4f0d00b79073e1f3b1d34a305a	superset	本地已删 multiTabListPageTemplate.less 为刻意分叉（样式并入常量/内联），上游增量不适用
 riveredge-frontend/src/components/long-press-verify/index.tsx	ee947cd898735085e51263353b4c7cd0ca2e530e	superset	复核ok
 riveredge-frontend/src/components/sync-push-hub/DocumentPushUnavailablePanel.tsx	0e6cef9c96f8373661ca395e060f3cc2af515491	superset	复核ok
