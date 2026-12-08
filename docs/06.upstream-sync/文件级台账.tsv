@@ -362,7 +362,7 @@ riveredge-backend/src/apps/kuaizhizao/services/warehouse_service.py	3c36ed2b66d8
 riveredge-backend/src/apps/kuaizhizao/services/work_order_service.py	72af5d3c5bfbfce6fe4af6d998383ffbb4dd3c21	deferred	字段贯穿增量已落地；剩余：bom_lines 特性单元（建单BOM子件明细）未摘，属特性级 deferred
 riveredge-backend/src/apps/kuaizhizao/services/work_order_sync_service.py	3d91631c613e6d1c87eec14f5f797bb2734e7ec9	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/utils/bom_helper.py	e8cd29b50f57bb1dad200609c75413c3171bd07f	superset	复核ok
-riveredge-backend/src/apps/kuaizhizao/utils/document_line_material_snapshot.py	a6c13f9ff693ef021694e31034cdf3684eaf4975	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-backend/src/apps/kuaizhizao/utils/document_line_material_snapshot.py	a6c13f9ff693ef021694e31034cdf3684eaf4975	superset	复评收口：本地保留无物料行不被清空规格型号、别名确定性排序及行快照兜底解析，较上游为防数据丢失超集
 riveredge-backend/src/apps/kuaizhizao/utils/document_staff_snapshot.py	dc62d11b1345e871baf71281a008c7eb79c718e0	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-backend/src/apps/kuaizhizao/utils/material_source_helper.py	1ea792d1ac3a3438c6d98042cdfebaba601c3aa5	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/utils/mrp_bom_snapshot.py	072666042b0083bcbefd2d1ae89812e89ec42a23	superset	strict_version fail-fast 与 bom_id 快照锚点为本地 628fb5456b 刻意硬化（上游无此语义静默回退），测试已对齐
@@ -721,7 +721,7 @@ riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/batching-cente
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/OtherInboundEditModal.tsx	a5858bdd87d3d3e0123343ac85c864700ff0a21f	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/PurchaseReceiptCreateModal.tsx	83dccb147a261f662e0387238fb282852c7ff723	ported	已补采购入库行备注承接与行备注列 import，当前与上游 tip 一致
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/components/InboundDetailDrawer.tsx	f0c774cac0daa865f8b7bfd017ccd62a33cd5c77	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
-riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/inboundPoReceiptEntryUtils.ts	9f5d10fbb5405438e94e7d61ef8181837b4a9108	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/inboundPoReceiptEntryUtils.ts	9f5d10fbb5405438e94e7d61ef8181837b4a9108	superset	已统一规格型号解析到共享 documentLineMaterialSpecModel 真源；剩余差异为本地库位 storageAreaId 兼容字符串引用展示，属安全超集
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/other-inbound/index.tsx	240a695886b15cd2c2ddcf4c9bc357a48e9b1bb3	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/other-outbound/index.tsx	29df5c633e1dcb350bcbeb8ac009762c23fb881e	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/outbound/OutboundWorkOrderPullEntryPage.tsx	5cda1e34dfaaa70d1157b9b3f2b6d2ae0b9bb79b	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
@@ -823,7 +823,7 @@ riveredge-frontend/src/components/long-press-verify/index.tsx	ee947cd898735085e5
 riveredge-frontend/src/components/sync-push-hub/DocumentPushUnavailablePanel.tsx	0e6cef9c96f8373661ca395e060f3cc2af515491	superset	复核ok
 riveredge-frontend/src/components/touch-terminal/touchChip.tsx	aafe782ebf78efbec426662f8e69ecaf00b4b1ac	superset	复核ok
 riveredge-frontend/src/components/touch-terminal/touchListItem.tsx	bf23ef5b569e19dfdfc91e78292b10e21a1a76f6	superset	复核ok
-riveredge-frontend/src/components/uni-action/normalize.tsx	04457a18abbf6c690fe9b7b34571b9004329a0c6	deferred	本轮上游增量已随 cherry-pick 并入；Spec224 残留的本地两段式审核等刻意分歧仍未逐项核对，沿用 deferred
+riveredge-frontend/src/components/uni-action/normalize.tsx	04457a18abbf6c690fe9b7b34571b9004329a0c6	superset	复评收口：本地保留 Dropdown/Popconfirm/Tooltip 多子节点单子元素包装与 Dropdown children 防 React.Children.only 硬化，较上游为稳定性超集
 riveredge-frontend/src/components/uni-batch/auditDetailMenuBridge.ts	07192603f3ad0bc254baeff5d4edc1e0612365dc	superset	复核ok
 riveredge-frontend/src/components/uni-input-number/roundInputNumberPrecision.ts	d97cf7c61c09410bb423fe25ca9bd54ae6414048	superset	复核ok
 riveredge-frontend/src/components/uni-material-select/index.tsx	364fcaba3ba70d1969185f770dfcdda2fd5c08a6	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
@@ -883,7 +883,7 @@ riveredge-frontend/src/utils/documentLineMaterialSpecModel.ts	cd27940a3d736bfa60
 riveredge-frontend/src/utils/initSpinIndicator.tsx	60f37490ada5c68c747e9afdcfbe570dae768f35	superset	复核ok
 riveredge-frontend/src/utils/menuTranslation.ts	2d08f340d2ac0fe35271d8cd2cfe9e15f2d9a881	superset	复核ok
 riveredge-frontend/src/utils/modalEventIsolation.ts	cc76e8cf3f279bf5ee40ec796fae6b599a3621a2	superset	复核ok
-riveredge-frontend/src/utils/partnerFormPrefillHydration.ts	5feeea5c7df35f3df4cd2048795f10e7c56dba4b	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
+riveredge-frontend/src/utils/partnerFormPrefillHydration.ts	5feeea5c7df35f3df4cd2048795f10e7c56dba4b	ported	已恢复上游供应商预填二次补全：列表行无联系人明细时按选中供应商加载完整资料，当前与上游 tip 一致
 riveredge-frontend/src/utils/permissionContract.ts	e2f7bd19a73f8217eff8e19af3d35c34eaab4651	superset	复核ok
 riveredge-frontend/src/utils/sessionCurrentUser.ts	0badbfb33f2981f418b55b4d20802fa6f90a0afb	superset	复核ok
 riveredge-frontend/src/utils/systemUniTableListFilters.ts	37c2169cb6eb0fdf701f399581bd8fc861e0feb2	superset	复核ok
