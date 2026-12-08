@@ -291,7 +291,7 @@ riveredge-backend/src/apps/kuaizhizao/schemas/warehouse.py	039f03f77cca564938ca5
 riveredge-backend/src/apps/kuaizhizao/schemas/work_order.py	2de4736d7e0ad596c3e97cfef86a8a8256f5ec22	deferred	字段贯穿增量已落地（WorkOrderBase/Update/ListResponse）；剩余：bom_lines 响应字段与 allow_operation_jump 工序跳转特性未摘
 riveredge-backend/src/apps/kuaizhizao/services/contract_milestone_billing_service.py	75772026f951e0e91eee25f4e0d496b777ca4675	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/cost_report_service.py	1be787608d8a9cc0888e7ef3546f3fc2e5e11133	superset	复核ok
-riveredge-backend/src/apps/kuaizhizao/services/customer_material_registration_service.py	497bf02bf9db9a02012639db2c3ee8d2269489d0	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-backend/src/apps/kuaizhizao/services/customer_material_registration_service.py	497bf02bf9db9a02012639db2c3ee8d2269489d0	superset	复评收口：本地已包含库存单据并发护栏、行级幂等键与撤回序列号回冲等上游后续硬化，较上游 tip 为安全超集
 riveredge-backend/src/apps/kuaizhizao/services/dashboard_todo_permission.py	766f950c6f9b11907d000207b7fd84f80c1e2975	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/data_compensation_service.py	29cef85f82499c85371d8155b33c43dc651ed8d6	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/demand_computation_service.py	10f9e68f3c7dc6206f7e8c2833b720ff4ba3e144	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
@@ -383,7 +383,7 @@ riveredge-backend/src/apps/master_data/services/material_serial_service.py	7ffd8
 riveredge-backend/src/apps/master_data/services/operation_sync_service.py	e0380ffef7bfcbd60b85b47b5c5a19979815f3de	superset	复核ok
 riveredge-backend/src/apps/master_data/services/partner_material_price_defaults.py	33da71b97bc8f46e5cace54d6d144790caa1562d	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
 riveredge-backend/src/apps/master_data/services/partner_material_price_resolver.py	f584a1788617d3d7d9909a26c8b4f71f9b50457a	superset	复评收口：与上游差异仅为价格剥税口径注释表述，本地语义注释保留；无未移植运行时代码
-riveredge-backend/src/apps/master_data/services/partner_price_resolution_config.py	017d08a128b18a74edb22913342393d2b02bfa28	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-backend/src/apps/master_data/services/partner_price_resolution_config.py	017d08a128b18a74edb22913342393d2b02bfa28	ported	已移植上游客商取价来源两段优先级配置：支持 recent/price_book 顺序组合、旧三档折叠与价本展开，当前与上游 tip 一致
 riveredge-backend/src/apps/master_data/services/process_route_change_service.py	28702c9cec926e1b6d2955b82cece17c745c47fa	superset	复核ok
 riveredge-backend/src/apps/master_data/services/sop_control_service.py	082db573bfde67a8bc4a82b8e3fbd8e6acc0c4c3	superset	复核ok
 riveredge-backend/src/apps/master_data/services/storage_location_sync_service.py	68bab227c7143fde460e3a6ce49de634ca990bd5	superset	复核ok
@@ -536,7 +536,7 @@ riveredge-backend/tests/apps/kuaizhizao/services/test_demand_computation_push_e2
 riveredge-backend/tests/apps/kuaizhizao/services/test_document_push_service.py	0d50786d66ae292d0fa8d68a24d01b3641d93399	superset	复核ok
 riveredge-backend/tests/apps/kuaizhizao/services/test_fqc_inbound_quality_contract.py	35be87fc9c571643f766e7f7d9e899bd238dfbb3	superset	复核ok
 riveredge-backend/tests/apps/kuaizhizao/services/test_mode_a_lifecycle.py	39f89d3ab61e094e626578b412f64d5c2b40b308	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
-riveredge-backend/tests/apps/kuaizhizao/services/test_other_inbound_outbound_field_carry.py	46a360a895005a7ff5b8ab63c29ef27cde0deb33	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-backend/tests/apps/kuaizhizao/services/test_other_inbound_outbound_field_carry.py	46a360a895005a7ff5b8ab63c29ef27cde0deb33	superset	复评收口：差异为本地库存护栏与财务域迁移所需测试打桩，属测试适配超集
 riveredge-backend/tests/apps/kuaizhizao/services/test_payment_application_line_materials.py	df3755b781901526f5edc58727374dbf4efc3f6d	superset	复核ok
 riveredge-backend/tests/apps/kuaizhizao/services/test_payment_application_pull_batch.py	3cb2a98db77704a322e16a5548a4c694ee15b2d9	superset	复核ok
 riveredge-backend/tests/apps/kuaizhizao/services/test_purchase_chain_field_carry.py	e97248da653f3d5480aa4460fdf983e7b5dc7659	ported	复评收口：与上游差异仅为财务服务异位移植至 apps.kuaicaiwu 的 import 适配
@@ -548,7 +548,7 @@ riveredge-backend/tests/apps/kuaizhizao/services/test_stock_serial_validation.py
 riveredge-backend/tests/apps/kuaizhizao/services/test_trial_balance_leaf_totals.py	690659f8ad3029a1f102e1cfc0ada0132eeed0ba	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/tests/apps/kuaizhizao/utils/test_mrp_bom_snapshot.py	6ad9a487b0b9fadfc85be574cd22ed6e033422bc	superset	复核ok
 riveredge-backend/tests/apps/master_data/services/test_partner_material_price_defaults.py	f40bd626b0c7e0fae93f548c42421ad7ea2dcb51	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
-riveredge-backend/tests/apps/master_data/services/test_partner_price_resolution_config.py	04593eb690b3fd3ae2815fd0f560d52e924110ab	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-backend/tests/apps/master_data/services/test_partner_price_resolution_config.py	04593eb690b3fd3ae2815fd0f560d52e924110ab	ported	上游配置归一化单测已按 tip 补齐并通过 14 项测试
 riveredge-backend/tests/core/config/test_app_code_renames.py	dbec30df5b6d5d2538063f01ddd1dc0d222b5788	domain-out	用户决策：本地保持spoke-wheel免费行业应用口径，不取上游ind-spoke-wheel改名（涉manifest/包名/权限码/前端路由/license语义与迁移1053，永久分叉）
 riveredge-backend/tests/core/services/application/test_api_library_catalog.py	5975328ccbbaded3092981b2c5e16e276148456c	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
 riveredge-backend/tests/core/services/approval/test_audit_flow_four_scenarios.py	a280910df6d6c7f152f622eca69e06ab256a0883	superset	复核ok
@@ -565,7 +565,7 @@ riveredge-backend/tests/perf/test_list_count_endpoints.py	b1f52f65a04ddc68e8581d
 riveredge-backend/tests/perf/test_operation_log_retention.py	5978e6ecdc5405fb6d1346589e9744bffad8d524	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-backend/tests/perf/test_packing_task_pool.py	31d0abea9cde6d13415f650cd065762c89496bcd	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-backend/tests/perf/test_perf_gate_scanners.py	d76485c1db67ea407c0777e1650f1e3e119f104f	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
-riveredge-backend/tests/perf/test_purchase_order_finance_lifecycle.py	60adfb1c5b15530d6bf1a952500f29ace64be466	deferred	上游 perf 测试与本地租户隔离失败关闭不兼容：with_tenant 钉死破坏跨组织断言、unscoped 破坏 sqlite 重初始化与无上下文用例；harness 口径待用户决策
+riveredge-backend/tests/perf/test_purchase_order_finance_lifecycle.py	60adfb1c5b15530d6bf1a952500f29ace64be466	ported	复评收口：差异为财务域迁移后的 kuaicaiwu 测试 import 适配，测试语义与上游一致
 riveredge-backend/tests/perf/test_purchase_order_statistics.py	e85423929a25db924db7363d4d6e89aef5800d26	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-backend/tests/perf/test_request_query_dedup.py	cd4272ee125972a6a86695383eee310b2ac6cbed	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-backend/tests/perf/test_sales_order_statistics.py	94a9f4b6c4d58a760eab0e292329f2181ccc8d68	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
@@ -857,8 +857,8 @@ riveredge-frontend/src/pages/personal/profile/ProfileNotionistsAvatar.tsx	7aeed3
 riveredge-frontend/src/pages/personal/tasks/index.tsx	638e6c340102ecb2a372e8902d01b22d776f062c	superset	复核ok
 riveredge-frontend/src/pages/system/apis/ApiFormModal.tsx	320d31e511d54603e632166f2851fd55e4d07da3	superset	复核ok
 riveredge-frontend/src/pages/system/applications/industryAppCatalog.ts	44ab6023fd934c04d2128e2bb71d3e5db9168cfa	domain-out	用户决策：本地保持spoke-wheel免费行业应用口径，不取上游ind-spoke-wheel改名（涉manifest/包名/权限码/前端路由/license语义与迁移1053，永久分叉）
-riveredge-frontend/src/pages/system/config-center/OrderedMultiselectParamControl.tsx	c24b1e5cfd70092332fffcec9410ddc9325c3612	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
-riveredge-frontend/src/pages/system/config-center/index.tsx	0f38e2fab6ffb684b48053dc0a277abb811866be	deferred	本轮上游增量已随 cherry-pick 并入；Spec224 残留的本地两段式审核等刻意分歧仍未逐项核对，沿用 deferred
+riveredge-frontend/src/pages/system/config-center/OrderedMultiselectParamControl.tsx	c24b1e5cfd70092332fffcec9410ddc9325c3612	ported	上游配置中心有序多选控件已按 tip 补齐，支持勾选来源与上下调整优先级
+riveredge-frontend/src/pages/system/config-center/index.tsx	0f38e2fab6ffb684b48053dc0a277abb811866be	superset	已接入上游有序多选控件与 partner_price_source 表单归一化；剩余差异为本地额外失效财务发票结算配置缓存
 riveredge-frontend/src/pages/system/dashboard/ToolkitComponents.tsx	f61f553f5fef28eadda6386002ac9c253633a503	superset	复核ok
 riveredge-frontend/src/pages/system/dashboard/platformUpdateLog.test.ts	8f12f2b83566a4166b99934464c0e188e9ac32d2	superset	复核ok
 riveredge-frontend/src/pages/system/dashboard/platformUpdateLog.ts	d74f66d06b324e932e3a6cdeebcc212256339913	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
