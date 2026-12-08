@@ -216,7 +216,7 @@ riveredge-backend/src/apps/kuaizhizao/finance/services/invoice_merge_allocation_
 riveredge-backend/src/apps/kuaizhizao/finance/services/invoice_service.py	12fcf88225da77e008370325cc9ab928cc5f5e90	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/src/apps/kuaizhizao/finance/services/invoice_settlement_guard.py	126021eeef96b2d403157ceca5fe544f780d7202	ported	2488f0680d批(A4/A5):完整移植至apps/kuaicaiwu及新时间戳迁移20261126150000/151000
 riveredge-backend/src/apps/kuaizhizao/finance/services/invoice_settlement_mode_migration_service.py	a4eab19ea7bfc52f274607cef1a3610d2eef806e	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
-riveredge-backend/src/apps/kuaizhizao/finance/services/invoice_settlement_policy.py	8015e86d5708e2f90d12f36fc60042c0d196bb4d	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
+riveredge-backend/src/apps/kuaizhizao/finance/services/invoice_settlement_policy.py	8015e86d5708e2f90d12f36fc60042c0d196bb4d	ported	上游发票结算粒度策略已随财务域迁移异位落地为 apps/kuaicaiwu/services/invoice_settlement_policy.py，语义一致仅 import 路径适配
 riveredge-backend/src/apps/kuaizhizao/finance/services/invoice_source_allocation.py	b8a3720958ddcc6f9927638545330304cd8704ec	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/src/apps/kuaizhizao/finance/services/merge_settlement_service.py	693cc9022957560e28e700d6af5f19ac39ee2387	ported	ported→apps/kuaicaiwu（Spec226 CW-S5~S10+CW-P6 三段审核/预收冲销/成本规则）
 riveredge-backend/src/apps/kuaizhizao/finance/services/notes_payable_audit_service.py	9313c012c83757c222152dcd17d0f8585b9bded3	ported	簇5审核链：7个审核服务逐字摘入kuaicaiwu/services（commit/submit_review/withdraw/approve/revoke+editable门禁）
@@ -826,7 +826,7 @@ riveredge-frontend/src/components/touch-terminal/touchListItem.tsx	bf23ef5b569e1
 riveredge-frontend/src/components/uni-action/normalize.tsx	04457a18abbf6c690fe9b7b34571b9004329a0c6	superset	复评收口：本地保留 Dropdown/Popconfirm/Tooltip 多子节点单子元素包装与 Dropdown children 防 React.Children.only 硬化，较上游为稳定性超集
 riveredge-frontend/src/components/uni-batch/auditDetailMenuBridge.ts	07192603f3ad0bc254baeff5d4edc1e0612365dc	superset	复核ok
 riveredge-frontend/src/components/uni-input-number/roundInputNumberPrecision.ts	d97cf7c61c09410bb423fe25ca9bd54ae6414048	superset	复核ok
-riveredge-frontend/src/components/uni-material-select/index.tsx	364fcaba3ba70d1969185f770dfcdda2fd5c08a6	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-frontend/src/components/uni-material-select/index.tsx	364fcaba3ba70d1969185f770dfcdda2fd5c08a6	superset	已移植上游编辑回填规格型号能力；剩余差异仅为本地 AntD6 尺寸命名 medium 适配，属平台适配超集
 riveredge-frontend/src/components/uni-pull-query/UniPullQueryFilterBar.tsx	c5710b700ee8102f4d23260c0ff3dcc57f82618b	superset	复核ok
 riveredge-frontend/src/components/uni-pull-query/pullRowKey.ts	17ecb0acd3343644a6c30453e7b1567415614cae	superset	复核ok
 riveredge-frontend/src/components/uni-push/UniPushToolbarButton.tsx	27d9906201dd1d37cd4c78488cc4d82b6dae2f1e	superset	复核ok
