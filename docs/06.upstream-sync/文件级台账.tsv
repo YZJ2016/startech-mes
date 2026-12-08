@@ -339,7 +339,7 @@ riveredge-backend/src/apps/kuaizhizao/services/other_voucher_codes.py	95273e7aa5
 riveredge-backend/src/apps/kuaizhizao/services/outsource_order_receipt_finance.py	6c3b63c7b416e261892e297d5ffef8dda0392c55	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/outsource_settlement_finance_bridge.py	1a982c856a06673512bf5db7ffe1ccf544104909	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/outsource_settlement_service.py	f5d17ea26923bc5cb939b4fac4d6bbd29281e8bb	superset	复核ok
-riveredge-backend/src/apps/kuaizhizao/services/partner_material_price_trend_service.py	4a98bd0f33845b43247a836ac1e117e1976ec5fe	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-backend/src/apps/kuaizhizao/services/partner_material_price_trend_service.py	4a98bd0f33845b43247a836ac1e117e1976ec5fe	superset	复评收口：销售/采购最近价核心剥税口径与上游一致；本地额外兼容 unit_price 缺失但 display_unit_price 为正的成交行，属安全超集
 riveredge-backend/src/apps/kuaizhizao/services/plan_source_line_fulfillment.py	14799a96d0585b30a49cb81a1cbd230b84d41ead	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/process_inspection_service.py	69012e2c892ceab57af2d41832c3d9a87033da57	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/production_cost_service.py	ceb5db90705a6b2c08df379f593ff8842bec8484	superset	复核ok
@@ -381,7 +381,7 @@ riveredge-backend/src/apps/master_data/services/engineering_change_audit.py	640b
 riveredge-backend/src/apps/master_data/services/material_group_sync_service.py	59273dedeec546f80e105ce376b2f2124a32ef86	superset	复核ok
 riveredge-backend/src/apps/master_data/services/material_serial_service.py	7ffd81289113d50d38abc0fb2c4db61e31b66222	superset	复核ok
 riveredge-backend/src/apps/master_data/services/operation_sync_service.py	e0380ffef7bfcbd60b85b47b5c5a19979815f3de	superset	复核ok
-riveredge-backend/src/apps/master_data/services/partner_material_price_defaults.py	33da71b97bc8f46e5cace54d6d144790caa1562d	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-backend/src/apps/master_data/services/partner_material_price_defaults.py	33da71b97bc8f46e5cace54d6d144790caa1562d	ported	已补上游 partner_resolve_exclusive_from_order_line 契约及测试，当前与上游 tip 一致
 riveredge-backend/src/apps/master_data/services/partner_material_price_resolver.py	f584a1788617d3d7d9909a26c8b4f71f9b50457a	superset	复评收口：与上游差异仅为价格剥税口径注释表述，本地语义注释保留；无未移植运行时代码
 riveredge-backend/src/apps/master_data/services/partner_price_resolution_config.py	017d08a128b18a74edb22913342393d2b02bfa28	ported	已移植上游客商取价来源两段优先级配置：支持 recent/price_book 顺序组合、旧三档折叠与价本展开，当前与上游 tip 一致
 riveredge-backend/src/apps/master_data/services/process_route_change_service.py	28702c9cec926e1b6d2955b82cece17c745c47fa	superset	复核ok
@@ -543,11 +543,11 @@ riveredge-backend/tests/apps/kuaizhizao/services/test_purchase_chain_field_carry
 riveredge-backend/tests/apps/kuaizhizao/services/test_purchase_receipt_zero_tax.py	ea9cc07cc29f1feb8bf2d4c392fbcefed96203c0	superset	2488f0680d批:通用增量已落地且本地保留硬化/kuaicaiwu超集
 riveredge-backend/tests/apps/kuaizhizao/services/test_sales_delivery_lianzhi_print.py	9d6c77bf845c45d0d08b2382884cfc9ed6676058	domain-out	2488f0680d批:客户专属(haoligo/chenao/lianzhi/print002)/fast-deploy/.gitignore
 riveredge-backend/tests/apps/kuaizhizao/services/test_sales_delivery_print_002_delivery.py	97b9d6c01b69e90bcc4f2f35c23c7d53dd3999ed	domain-out	2488f0680d批:客户专属(haoligo/chenao/lianzhi/print002)/fast-deploy/.gitignore
-riveredge-backend/tests/apps/kuaizhizao/services/test_sales_recent_exclusive_unit_price.py	510933554cf094ce002e13f91430b659e9639bae	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-backend/tests/apps/kuaizhizao/services/test_sales_recent_exclusive_unit_price.py	510933554cf094ce002e13f91430b659e9639bae	ported	上游销售最近成交价含税剥税回归测试已按 tip 补齐并通过
 riveredge-backend/tests/apps/kuaizhizao/services/test_stock_serial_validation.py	350b6b07675ce267224dc9959964b99ec0564ffe	superset	复核ok
 riveredge-backend/tests/apps/kuaizhizao/services/test_trial_balance_leaf_totals.py	690659f8ad3029a1f102e1cfc0ada0132eeed0ba	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-backend/tests/apps/kuaizhizao/utils/test_mrp_bom_snapshot.py	6ad9a487b0b9fadfc85be574cd22ed6e033422bc	superset	复核ok
-riveredge-backend/tests/apps/master_data/services/test_partner_material_price_defaults.py	f40bd626b0c7e0fae93f548c42421ad7ea2dcb51	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-backend/tests/apps/master_data/services/test_partner_material_price_defaults.py	f40bd626b0c7e0fae93f548c42421ad7ea2dcb51	ported	上游物料默认价与订单行成交价归一化测试已按 tip 补齐并通过
 riveredge-backend/tests/apps/master_data/services/test_partner_price_resolution_config.py	04593eb690b3fd3ae2815fd0f560d52e924110ab	ported	上游配置归一化单测已按 tip 补齐并通过 14 项测试
 riveredge-backend/tests/core/config/test_app_code_renames.py	dbec30df5b6d5d2538063f01ddd1dc0d222b5788	domain-out	用户决策：本地保持spoke-wheel免费行业应用口径，不取上游ind-spoke-wheel改名（涉manifest/包名/权限码/前端路由/license语义与迁移1053，永久分叉）
 riveredge-backend/tests/core/services/application/test_api_library_catalog.py	5975328ccbbaded3092981b2c5e16e276148456c	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
