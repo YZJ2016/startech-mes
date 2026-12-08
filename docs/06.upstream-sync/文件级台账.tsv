@@ -352,7 +352,7 @@ riveredge-backend/src/apps/kuaizhizao/services/receipt_notice_service.py	a4b02ca
 riveredge-backend/src/apps/kuaizhizao/services/report_enhancements.py	ea36ca0380f509cfe4f45e3f88eb1e7f279faaf9	ported	增量已适配落地；差异仅上游 optional-PRO 门禁（finance_orm_ready/import_pro_attr），本地 kuaicaiwu 直引口径不适用
 riveredge-backend/src/apps/kuaizhizao/services/reporting_sync_service.py	d68c324e5d710e93e243e4e1cd92b45d2efac1ad	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/sales_contract_service.py	d6344b71753212a86d5d31037d627dcdea1adf94	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
-riveredge-backend/src/apps/kuaizhizao/services/sales_order_purchase_push.py	243e4a37a8234dfed2f54158f63eb0c9b05b4719	deferred	Spec224其余特性刻意分歧未摘；f874 aux数量透传已并入，本地按供应商拆单保留
+riveredge-backend/src/apps/kuaizhizao/services/sales_order_purchase_push.py	243e4a37a8234dfed2f54158f63eb0c9b05b4719	superset	已补上游规格型号快照、业务单位规范化、请购型号承接与销售明细级 source_id 占用口径；剩余差异为本地刻意的按供应商拆单、部门继承及 order_name 非表列适配
 riveredge-backend/src/apps/kuaizhizao/services/sales_order_service.py	214a1b551b71508d30cbdf3d798470d59ae0eb36	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
 riveredge-backend/src/apps/kuaizhizao/services/sales_order_sync_service.py	62495c7a7959206039ced3056883969bbb3636df	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/scheduling_ai_service.py	49fbcabc6257d074412f567ae0961812f032ec49	superset	复核ok
