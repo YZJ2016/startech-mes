@@ -862,7 +862,7 @@ riveredge-frontend/src/pages/system/config-center/index.tsx	0f38e2fab6ffb684b480
 riveredge-frontend/src/pages/system/dashboard/ToolkitComponents.tsx	f61f553f5fef28eadda6386002ac9c253633a503	superset	复核ok
 riveredge-frontend/src/pages/system/dashboard/platformUpdateLog.test.ts	8f12f2b83566a4166b99934464c0e188e9ac32d2	superset	复核ok
 riveredge-frontend/src/pages/system/dashboard/platformUpdateLog.ts	d74f66d06b324e932e3a6cdeebcc212256339913	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
-riveredge-frontend/src/pages/system/dashboard/platformUpdateLogDedicated.ts	a39e8e127ef3524d3d6dac5ed98df8eaaacd9748	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-frontend/src/pages/system/dashboard/platformUpdateLogDedicated.ts	a39e8e127ef3524d3d6dac5ed98df8eaaacd9748	superset	已恢复上游定制应用专属历史更新日志；剩余差异为本地保留 funide-oa-rd-archive-merge-module-r01 记录，属本地超集
 riveredge-frontend/src/pages/system/departments/components/DepartmentFormModal.tsx	4699a50adda3187724f4a1a35afefbed9276f827	superset	复核ok
 riveredge-frontend/src/pages/system/onboarding-wizard/index.tsx	11c10aefb169c42c15f223a6418bfb98cbabff9e	superset	复核ok
 riveredge-frontend/src/routes/SystemRoutes.tsx	4bac3d9406d9ff413d5747b6bdda918dc66a7b31	superset	复核ok
