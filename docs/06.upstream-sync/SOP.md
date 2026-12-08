@@ -71,6 +71,12 @@ python scripts/sync_upstream_audit.py record --to <tip> --verdict <v> [--note ".
 2. **迁移号避让**：上游迁移不得直接续接连续序号；需要落地的迁移统一重映射为本地 **14 位时间戳**（须大于 `kuaigeyun-mes/riveredge-backend/migrations/models/` 已有最大时间戳），绝不修改已在库 `aerich` 表记录过的文件名。
 3. **只读预审可并行**：文件级超集/适配判定属纯只读比对，可派只读子代理按文件包并行预审（要求逐文件给出 verdict + 证据行号），主线程统一做落地与写操作。
 4. **临时工作区**：同步预审 diff 包、三方合并中间文件与一次性分析脚本一律只落外层 `.tmp/`（如 `.tmp/sync-review/`、`.tmp/merge/`），本轮收口后清空。
+5. **大规模冲突解决方法论**（多冲突块文件逐函数三方合并时必守）：
+   - **`git merge-file` 用前必验 base**：当上游增量在水位基点已存在时（theirs==base），三向合并会把本地缺失误判为「刻意删除」，**零冲突、零告警地丢弃上游内容**（R16 `_create_requisition_in_tx` 整组字段贯穿即此丢法）。用前必须核对 base 版本是否已含该增量；已含则函数级三方合并对该函数**无效**，改按 tip 全量比对手工手术。
+   - **deferred 文件再入 scope 一律对上游 tip 全量比对**：历史 deferred 分叉文件的上游存量增量（水位前已落地、本地从未移植的部分）不在本轮窗口 diff 内，任何「仅窗口增量」的合并都会静默漏掉它们。
+   - **splice 回写后必查四损伤**：① 类方法被降级为模块级函数（缩进错乱）；② 孤儿冲突标记残留；③ 重复 kwargs / 重复定义；④ 多行语句被截断（签名、调用、import 块中间被插入）。逐函数合并后必须 `ast.parse` + pyflakes 双验（见 §6）。
+   - **推送门禁**：冲突密集批次（单文件 ≥5 冲突块或多文件服务层冲突）在 pyflakes undefined-name 扫描与上游相关测试通过前**不得推送 origin**；若用户要求中途推送保护现场，必须在交付说明中明确标注「仓储/对应路径未闭环、不可部署」。
+   - **降维路径**：冲突块超 10 块的文件，先按函数归属分诊（HEAD==base 取 tip / tip==base 取 HEAD / 双边改才三方合并），模式分组批量裁决，禁止逐冲突块临场拍脑袋。
 
 ---
 
@@ -117,6 +123,8 @@ python scripts/pro_reverse_radar.py --from <上轮水位> --to gitee/develop --a
 ## 6. 分层验证与收口
 
 1. **每批验证**：每批摘取后跑相关域验证（语法检查 + 相关 `pytest` + 触及文件 `tsc`/转译 + 契约扫描）。
+   - **pyflakes undefined-name 扫描为冲突批次必跑门禁**：`ast.parse`/`py_compile` 通过不代表无损伤——行持久化丢失、循环头变量缺失、模块常量被吞都是**编译查不出的运行期 NameError**（R16 单次扫描出 40+ 处）。凡经三方合并/splice 的后端文件，收口前必须跑 pyflakes 确认 undefined-name 相比合并基线为零新增。已知误报勿动：星号 import 的 re-export shim 文件（`unable to detect undefined names`）、引号类型注解（如 `"User"` 仅出现于注解）。
+   - **上游新增/变更测试是第一-class 损伤检测器，尽早跑**：窗口内上游带来的测试覆盖的是上游自己验证过的行为契约，本地跑它们能暴露 compile/tsc 永远查不出的语义缺失（R16：22失败/253通过一次性暴露全部移植缺口）。应在冲突解决后**第一时间**跑，而不是收尾时才跑；失败按「真移植缺失 vs 本地刻意硬化 vs 测试环境差异」三分诊（适配口径见 reference.md 测试适配 taxonomy）。
 2. **批收尾里程碑**：全量 `pytest` / `tsc` / `npm run build` 降为批收尾里程碑一次；`riveredge-frontend/dist/` 不入库，无需提交 dist。
 3. **台账瘦身、归档与治理自检（保持长期有界）**：
    - 更新 [台账.md](台账.md)（当前清零水位表 + 本轮收口摘要，新批次插在最上方）；`台账.md` **只保留最近 5 轮记录**（≤ ~250 行），更早批次按月滚入 `archive/台账-YYYY-MM.md`；

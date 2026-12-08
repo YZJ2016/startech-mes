@@ -101,6 +101,7 @@ disable-model-invocation: false
 - **每批**：`python -m py_compile` / esbuild transpile（环境噪声只看目标文件）/ 聚焦 pytest `-x -q` / 触及文件 `npx tsc --noEmit`（既有基线错误可忽略但要核对非本批新增）/ 契约扫描按域（`scan_timezone_contract.py`、`scan_permission_bypass.py`、`scan_unitable_row_cache.py`、`scan_purchase_amount_contract.py`、`scan_manifest_frontend_parity.py`，`--fail-on high`）。
 - **批收尾里程碑**：全量 `cd kuaigeyun-mes/riveredge-backend && uv run pytest` + `cd kuaigeyun-mes/riveredge-frontend && npm run build` 一次；dist 不入库。
 - **上游测试缺陷**：上游单测可能自带 fixture/mock 缺陷，按本地惯例补 `in_transaction` noop mock，不改其断言语义。
+- **合并批次加验**（凡经三方合并/splice 的后端文件，细则 SOP §4.5/§6）：pyflakes undefined-name 扫描须零新增（编译查不出运行期 NameError）；窗口内上游新增/变更测试**尽早跑**——它们是第一-class 损伤检测器，失败按「真移植缺失 / 本地刻意硬化 / 测试环境差异」三分诊，适配口径见 reference.md §8。
 
 ## 收口协议（防假清零，顺序固定）
 

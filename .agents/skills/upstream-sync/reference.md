@@ -11,7 +11,7 @@
 | L1/L2/L3 可复刻性分级与「先清单后动手」 | SOP §5.2 |
 | 三区分类处置（绿/黄/红）与多选项交用户 | SOP §2 |
 | TSV 判定口径与 4 条防漏红线 | SOP §3 |
-| 落地顺序、迁移号避让、只读预审并行、临时工作区 | SOP §4 |
+| 落地顺序、迁移号避让、只读预审并行、临时工作区、大规模冲突方法论（merge-file 陷阱/推送门禁） | SOP §4 |
 | 分层验证、台账瘦身归档、双仓提交原子顺序 | SOP §6 |
 
 ## 2. AUTO_DOMAIN_OUT 规则（真源=脚本，勿在此维护清单）
@@ -96,3 +96,30 @@ python3 scripts/check_governance_consistency.py
 ## 7. 批次记录要素（写 `台账.md` 新批次时自检）
 
 区间 `from..to`；提交数/路径数；verdict 计数；按簇列落地内容与保留的本地硬化；deferred 剩余项与依赖；domain-out 理由；实际跑过的验证命令与结果；用户决策项；已知边界/遗留。瘦身与归档节奏（近 5 轮、月滚 archive）见 SOP §6。
+
+## 8. 上游测试本地化适配 taxonomy（R16 沉淀）
+
+上游测试随 cherry-pick 落地后失败，按「真移植缺失 / 本地刻意硬化 / 测试环境差异」三分诊。属后两类时**适配测试、不动产品代码**，常见模式：
+
+| 模式 | 判别 | 适配手法 |
+|---|---|---|
+| `create=True` 规则 | `patch.object(mod, "X")` 报 AttributeError 且 mod 从不引用 X | patch 加 `create=True`；但**必须先验证模块真实引用该符号**——投机打桩本身会制造失败（R16：早前自动插桩 24 处反噬） |
+| `stock_document_guard` | 报 `DB configuration not initialised` 且 Traceback 经守卫 | 本地并发硬化（上游零引用），测试中旁路打桩 |
+| `import_pro_attr` vs kuaicaiwu 直引 | 测试 patch `import_pro_attr`/optional-PRO 目标但本地无此机制 | 本地财务是 `apps.kuaicaiwu` **直引**，测试改 patch 直引目标（如 `allocate_payment_code`/`PaymentPullService`），保持命名空间口径一致 |
+| 财务钩子打桩 | `InventoryCostService.on_*_confirmed` / `record_finance_accounting_event` 走入真实 ORM | AsyncMock 旁路（该测试验证过账而非财务事件时） |
+| 夹具残缺 | 本地硬化路径要求真实 ORM 行必有字段（`operation_id`、行 `id`、入库头） | 补夹具字段走既有短路分支，最小扰动；幂等键含 `item.id` 的夹具必须给 id |
+| 断言口径 | 本地硬化改 keyword-only（如 `_resolve_line_location_pair` 库位校验） | 断言从位置参数改 kwargs 口径 |
+
+## 9. 杂交损伤排查启发式（merge/splice 后）
+
+三方合并或 splice 回写过的文件，按此清单排查（pyflakes + 上游测试双验，细则 SOP §4.5/§6）：
+
+1. `bulk_create`/行持久化整段丢失（循环构造了 rows 却从不落库——测试表现为查询为空）；
+2. 循环头变量缺失（`for x in xs:` 被吞，体内引用 x 即 NameError）；
+3. 类方法被降级为模块级函数或反之（缩进错乱，编译可过）；
+4. 孤儿冲突标记 `<<<<<<<`/`>>>>>>>` 残留在字符串或注释区；
+5. 重复 kwargs / 同名函数重复定义（后者静默遮蔽前者，pyflakes 报 redefinition）；
+6. 多行语句（签名/调用/import 块）中间被插入新代码导致截断；
+7. 模块级常量/import 被吞（`Material`、`DocumentStatus`、幂等键 idx 等）。
+
+schema 半移植另有专项：上游 schema 字段 vs 本地 schema AST 对比，按「本地模型是否有对应列」分诊——有列未暴露 = 半移植必须补；无列 = 特性未移植，入 deferred 不盲补。
