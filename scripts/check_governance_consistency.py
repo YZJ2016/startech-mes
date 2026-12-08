@@ -403,6 +403,7 @@ def check_upstream_sync_ssot(rep: Reporter) -> None:
     if ledger_tsv.is_file():
         bad_rows = 0
         data_row_cnt = 0
+        tracked_cnt = 0
         sha40_re = re.compile(r"^[0-9a-f]{40}$")
         for lineno, line in enumerate(read_text(ledger_tsv).splitlines(), start=1):
             if not line or line.startswith("#"):
@@ -412,6 +413,8 @@ def check_upstream_sync_ssot(rep: Reporter) -> None:
             path_col = parts[0] if len(parts) > 0 else ""
             sha_col = parts[1] if len(parts) > 1 else ""
             verdict_col = parts[2] if len(parts) > 2 else ""
+            if verdict_col == "tracked":
+                tracked_cnt += 1
             reason = None
             if len(parts) < 3 or not path_col.strip():
                 reason = "列数不足或路径为空"
@@ -429,6 +432,11 @@ def check_upstream_sync_ssot(rep: Reporter) -> None:
                     rep.err(sec, f"文件级台账.tsv 第 {lineno} 行非法（{reason}）: {line[:120]}")
         if bad_rows > 8:
             rep.err(sec, f"文件级台账.tsv 共发现 {bad_rows} 行非法记录")
+        if tracked_cnt > 0:
+            rep.warn(
+                sec,
+                f"文件级台账.tsv 仍含 {tracked_cnt} 条未闭环 tracked 占坑行（tracked 不得作为终态遗留，请评估改判后再收口）",
+            )
         if data_row_cnt > 1500:
             rep.warn(sec, f"文件级台账.tsv 当前 {data_row_cnt} 行（>1500），推进清零水位后请运行 `python scripts/sync_upstream_audit.py compact --at <水位>` 压缩")
 

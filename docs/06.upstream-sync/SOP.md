@@ -52,7 +52,7 @@ python scripts/sync_upstream_audit.py record --to <tip> --verdict <v> [--note ".
 
 必须遵守以下 4 条防漏红线：
 
-1. **唯一待办入口**：每轮必须以 `audit --from <上轮清零水位> --to gitee/develop` 输出的 `NEW` / `REEVAL` / `DELETED` 为清单（`SKIP` 且 sha 未变沿用既有判定不复评）。**禁止直接按 TSV 存量行逐行扫**（TSV 只是去重缓存，看不见上游新增文件，也看不见已标 `applied` 文件的二次变更）。
+1. **唯一待办入口**：每轮必须以 `audit --from <上轮清零水位> --to gitee/develop` 输出的 `NEW` / `REEVAL` / `DELETED` / `TRACKED`（`tracked` 占坑行计入 `需评估`，不归 `SKIP`）为清单（`SKIP` 且 sha 未变沿用既有终态判定不复评）。**禁止直接按 TSV 存量行逐行扫**（TSV 只是去重缓存，看不见上游新增文件，也看不见已标 `applied` 文件的二次变更）。
 2. **禁止手刷 `sha_at_eval`**：sha 刷新必须经 `audit` 重建文件清单；每轮第一步先跑 `NEW` 差集，输出非空即先登记再判定（避免上游新增路径在 TSV 无行而永久漏评）。
 3. **清零才推水位、不插队跳摘**：仅当 `audit` 输出 `需评估 0` 时才推进 [台账.md](台账.md) 水位；未清零区间内不插队跳摘（紧急热摘不得提前把未完整比对文件的 TSV sha 推到更高 tip）。
 4. **判定口径严守**：
@@ -124,11 +124,11 @@ python scripts/pro_reverse_radar.py --from <上轮水位> --to gitee/develop --a
 
 1. **每批验证**：每批摘取后跑相关域验证（语法检查 + 相关 `pytest` + 触及文件 `tsc`/转译 + 契约扫描）。
    - **pyflakes undefined-name 扫描为冲突批次必跑门禁**：`ast.parse`/`py_compile` 通过不代表无损伤——行持久化丢失、循环头变量缺失、模块常量被吞都是**编译查不出的运行期 NameError**（R16 单次扫描出 40+ 处）。凡经三方合并/splice 的后端文件，收口前必须跑 pyflakes 确认 undefined-name 相比合并基线为零新增。已知误报勿动：星号 import 的 re-export shim 文件（`unable to detect undefined names`）、引号类型注解（如 `"User"` 仅出现于注解）。
-   - **上游新增/变更测试是第一-class 损伤检测器，尽早跑**：窗口内上游带来的测试覆盖的是上游自己验证过的行为契约，本地跑它们能暴露 compile/tsc 永远查不出的语义缺失（R16：22失败/253通过一次性暴露全部移植缺口）。应在冲突解决后**第一时间**跑，而不是收尾时才跑；失败按「真移植缺失 vs 本地刻意硬化 vs 测试环境差异」三分诊（适配口径见 reference.md 测试适配 taxonomy）。
+   - **上游新增/变更测试是一等损伤检测器，尽早跑**：窗口内上游带来的测试覆盖的是上游自己验证过的行为契约，本地跑它们能暴露 compile/tsc 永远查不出的语义缺失（R16：22失败/253通过一次性暴露全部移植缺口）。应在冲突解决后**第一时间**跑，而不是收尾时才跑；失败按「真移植缺失 vs 本地刻意硬化 vs 测试环境差异」三分诊（适配口径见 reference.md 测试适配 taxonomy）。
 2. **批收尾里程碑**：全量 `pytest` / `tsc` / `npm run build` 降为批收尾里程碑一次；`riveredge-frontend/dist/` 不入库，无需提交 dist。
 3. **台账瘦身、归档与治理自检（保持长期有界）**：
    - 更新 [台账.md](台账.md)（当前清零水位表 + 本轮收口摘要，新批次插在最上方）；`台账.md` **只保留最近 5 轮记录**（≤ ~250 行），更早批次按月滚入 `archive/台账-YYYY-MM.md`；
-   - 区间达到 `需评估 0` 并推进水位后，运行压缩命令保持 [文件级台账.tsv](文件级台账.tsv) 长期有界（自动清除已删死行、已落水位的 `applied` 断点与规则化纯域外路径，保留全部存活的 `deferred`/`superset`/`ported`/特例 `domain-out`）：
+   - 区间达到 `需评估 0`（含 `tracked=0`）并先将新水位写入 `台账.md` 后，运行压缩命令保持 [文件级台账.tsv](文件级台账.tsv) 长期有界（自动清除已删死行、已落水位的 `applied` 断点与规则化纯域外路径，保留全部存活的 `deferred`/`superset`/`ported`/特例 `domain-out`；若仍残留 `tracked` 或 `台账.md` 水位未对齐，实跑直接拒绝写盘）：
      ```bash
      python scripts/sync_upstream_audit.py compact --at <本轮清零水位>
      ```

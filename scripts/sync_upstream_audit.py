@@ -15,10 +15,10 @@ verdict 约定：
   domain-out  真域外（客户专属 haoligo/chenao/lianzhi、fast-deploy 等），不摘；严禁将异位移植财务或通用 core/infra 混标
 
 命令：
-  audit   --from <sha> --to <sha>            输出区间内文件四分类：NEW / REEVAL / DELETED / SKIP
+  audit   --from <sha> --to <sha>            输出区间内文件分类：NEW / REEVAL / DELETED / TRACKED / SKIP（tracked 占坑计入需评估）
   seed    --to <sha> <commit> [<commit>...]  把指定提交触及的文件按 --to 处 blob sha 登记为 tracked
   record  --to <sha> --verdict <v> [--note s] <path>...   记录/更新单文件判定
-  compact --at <清零水位> [--dry-run]         推进清零水位后压缩台账（清理已删死行、已落水位 applied 断点与规则化 domain-out）
+  compact --at <清零水位> [--dry-run]         推进清零水位后压缩台账（实跑遇残留 tracked 或台账.md 水位未对齐直接拒绝写盘）
 
 典型一轮（在外层根仓执行）：
   python scripts/sync_upstream_audit.py audit --from <上轮tip> --to gitee/develop
@@ -40,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MES_REPO = ROOT / "kuaigeyun-mes"
 LEDGER = ROOT / "docs" / "06.upstream-sync" / "文件级台账.tsv"
+LEDGER_MD = ROOT / "docs" / "06.upstream-sync" / "台账.md"
 
 VERDICTS = ("tracked", "applied", "ported", "superset", "deferred", "domain-out")
 
@@ -204,7 +205,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
         )
     rows = load_ledger()
     buckets: dict[str, list[tuple[str, str]]] = {
-        "NEW": [], "REEVAL": [], "DELETED": [], "SKIP": [],
+        "NEW": [], "REEVAL": [], "DELETED": [], "TRACKED": [], "SKIP": [],
     }
     items = changed_paths(args.frm, args.to)
     live = [p for s, p in items if s != "D" and p in rows and not is_auto_domain_out(p)]
@@ -215,7 +216,10 @@ def cmd_audit(args: argparse.Namespace) -> int:
             continue
         if status == "D":
             if path in rows and rows[path][0] == "DELETED":
-                buckets["SKIP"].append((path, rows[path][1]))
+                if rows[path][1] == "tracked":
+                    buckets["TRACKED"].append((path, rows[path][1]))
+                else:
+                    buckets["SKIP"].append((path, rows[path][1]))
             else:
                 buckets["DELETED"].append((path, rows.get(path, ["", "?", ""])[1]))
             continue
@@ -225,14 +229,20 @@ def cmd_audit(args: argparse.Namespace) -> int:
         sha = shas.get(path)
         if sha is None:
             if rows[path][0] == "DELETED":
-                buckets["SKIP"].append((path, rows[path][1]))
+                if rows[path][1] == "tracked":
+                    buckets["TRACKED"].append((path, rows[path][1]))
+                else:
+                    buckets["SKIP"].append((path, rows[path][1]))
             else:
                 buckets["DELETED"].append((path, rows[path][1]))
         elif sha == rows[path][0]:
-            buckets["SKIP"].append((path, rows[path][1]))
+            if rows[path][1] == "tracked":
+                buckets["TRACKED"].append((path, rows[path][1]))
+            else:
+                buckets["SKIP"].append((path, rows[path][1]))
         else:
             buckets["REEVAL"].append((path, rows[path][1]))
-    for name in ("NEW", "REEVAL", "DELETED", "SKIP"):
+    for name in ("NEW", "REEVAL", "DELETED", "TRACKED", "SKIP"):
         bucket_items = buckets[name]
         breakdown = ""
         if name in ("REEVAL", "SKIP") and bucket_items:
@@ -241,14 +251,24 @@ def cmd_audit(args: argparse.Namespace) -> int:
         print(f"\n== {name} ({len(bucket_items)}){breakdown} ==")
         for path, verdict in bucket_items:
             print(f"  {verdict:>10}  {path}")
-    need = len(buckets["NEW"]) + len(buckets["REEVAL"]) + len(buckets["DELETED"])
-    print(f"\n需评估 {need}；可跳 {len(buckets['SKIP'])}")
-    skip_open = Counter(v for _, v in buckets["SKIP"] if v in ("deferred", "tracked"))
-    if skip_open:
-        detail = ", ".join(f"{k}={skip_open[k]}" for k in sorted(skip_open))
+    tracked_in_range = len(buckets["TRACKED"])
+    need = len(buckets["NEW"]) + len(buckets["REEVAL"]) + len(buckets["DELETED"]) + tracked_in_range
+    tracked_note = f"（含 tracked 占坑 {tracked_in_range}）" if tracked_in_range else ""
+    print(f"\n需评估 {need}{tracked_note}；可跳 {len(buckets['SKIP'])}")
+    in_range_tracked_paths = {p for p, _ in buckets["TRACKED"]}
+    outside_tracked = sum(
+        1 for p, v in rows.items() if v[1] == "tracked" and p not in in_range_tracked_paths
+    )
+    if outside_tracked:
         print(
-            f"[WARN] SKIP 中仍含 {sum(skip_open.values())} 条未闭环行（{detail}），"
-            "请核对是否需收口，切勿视同已完成忽略",
+            f"[WARN] TSV 全局还存在 {outside_tracked} 条区间外 tracked 占坑行（tracked 不得作为终态遗留），请一并改判清零",
+            file=sys.stderr,
+        )
+    skip_deferred = sum(1 for _, v in buckets["SKIP"] if v == "deferred")
+    if skip_deferred:
+        print(
+            f"[WARN] SKIP 中仍含 {skip_deferred} 条未闭环 deferred 行，"
+            "请核对本轮是否收口或继续延留，切勿视同已完成忽略",
             file=sys.stderr,
         )
     return 0
@@ -290,6 +310,14 @@ def cmd_record(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
             return 2
+        if args.note is None:
+            reused = [p for p in cleaned_paths if rows.get(p, ["", "", ""])[2].strip()]
+            if reused:
+                print(
+                    f"[WARN] {len(reused)} 条 deferred 记录未传 --note，将沿用旧 note；"
+                    "若剩余项已变化请显式传入新 --note",
+                    file=sys.stderr,
+                )
     for path in cleaned_paths:
         if args.verdict == "domain-out":
             warn = _warn_domain_out_risk(path)
@@ -313,16 +341,45 @@ def cmd_compact(args: argparse.Namespace) -> int:
     """按已清零水位压缩 TSV，保持台账长期有界。
 
     规则：
-    1. 清理在 --at 水位已不存在的上游路径（历史 DELETED 僵尸行）；
-    2. 清理命中确定性 AUTO_DOMAIN_OUT 规则的非 deferred 行（audit 自动跳过）；
+    1. 清理在 --at 水位已不存在的上游路径（历史 DELETED 僵尸行；deferred / tracked 不自动清理）；
+    2. 清理命中确定性 AUTO_DOMAIN_OUT 规则的非 deferred / 非 tracked 行（audit 自动跳过）；
     3. 折叠已与 --at 水位 blob SHA 完全一致的 applied 行（水位已吞并，仅轮次内作断点缓存）；
        若某 applied 行的 sha 与 --at 不一致（未结清或过期），保留并告警，防止误删；
-    4. 永久保留所有存活的 deferred / superset / ported / 特例 domain-out / tracked 行。
+    4. 永久保留所有存活的 deferred / superset / ported / 特例 domain-out 行；
+    5. 硬门禁（fail-closed）：实跑遇残留 tracked > 0、台账.md 缺失/无有效水位、或台账.md 水位与 --at 不一致，直接拒绝写盘（exit 2）。
     """
     ver = git("rev-parse", "--verify", "--quiet", f"{args.at}^{{commit}}", check=False)
     if ver.returncode != 0:
         print(f"[ERROR] 无效水位 commit: {args.at}", file=sys.stderr)
         return 2
+    at_full_sha = ver.stdout.strip()
+
+    blockers: list[str] = []
+    ledger_md_label = (
+        LEDGER_MD.relative_to(ROOT).as_posix() if LEDGER_MD.is_relative_to(ROOT) else str(LEDGER_MD)
+    )
+    if not LEDGER_MD.is_file():
+        blockers.append(
+            f"缺失 {ledger_md_label}，无法核验当前清零水位，禁止实跑 compact"
+        )
+    else:
+        wm_match = re.search(
+            r"当前清零水位\*\*\s*\|\s*`([0-9a-f]{7,40})`",
+            LEDGER_MD.read_text(encoding="utf-8"),
+        )
+        if not wm_match:
+            blockers.append(
+                f"{ledger_md_label} 未找到合法的 `当前清零水位` 条目，无法核验水位对齐"
+            )
+        else:
+            wm_sha = wm_match.group(1)
+            wm_ver = git("rev-parse", "--verify", "--quiet", f"{wm_sha}^{{commit}}", check=False)
+            wm_full_sha = wm_ver.stdout.strip() if wm_ver.returncode == 0 else wm_sha
+            if wm_full_sha != at_full_sha:
+                blockers.append(
+                    f"台账.md 当前清零水位 ({wm_sha}) 与 --at ({args.at[:10]}) 不一致！"
+                    "请先将新水位写入 docs/06.upstream-sync/台账.md 后再实跑 compact，防止假清零"
+                )
 
     out = git("ls-tree", "-r", "--format=%(objectname) %(path)", args.at).stdout
     live_tree: dict[str, str] = {}
@@ -340,12 +397,12 @@ def cmd_compact(args: argparse.Namespace) -> int:
     for path, val in rows.items():
         sha, verdict, note = val
         if path not in live_tree:
-            if verdict == "deferred":
+            if verdict in ("deferred", "tracked"):
                 kept[path] = val
             else:
                 dropped_dead += 1
             continue
-        if is_auto_domain_out(path) and verdict != "deferred":
+        if is_auto_domain_out(path) and verdict not in ("deferred", "tracked"):
             dropped_rule += 1
             continue
         if verdict == "applied":
@@ -367,12 +424,25 @@ def cmd_compact(args: argparse.Namespace) -> int:
             print(f"  {p}", file=sys.stderr)
 
     kept_counts = Counter(v[1] for v in kept.values())
+    tracked_left = kept_counts.get("tracked", 0)
+    if tracked_left:
+        blockers.append(
+            f"TSV 仍含 {tracked_left} 条未闭环 tracked 占坑行（tracked 不得作为终态遗留），"
+            "请先完成评估改判再推进水位收口"
+        )
     mode = "[DRY-RUN] " if args.dry_run else ""
     print(
         f"{mode}compact @{args.at[:10]}: {len(rows)} -> {len(kept)} 行 "
         f"(移除死行 {dropped_dead} / 规则域外 {dropped_rule} / 已落水位 applied {dropped_applied})"
     )
     print("保留构成:", dict(sorted(kept_counts.items())))
+    if blockers:
+        tag = "WARN" if args.dry_run else "ERROR"
+        for msg in blockers:
+            print(f"[{tag}] {msg}", file=sys.stderr)
+        if not args.dry_run:
+            print("[ERROR] 命中硬门禁，已拒绝写入文件级台账.tsv（请先清零 tracked 并同步台账.md 水位）", file=sys.stderr)
+            return 2
     if not args.dry_run:
         save_ledger(kept)
     return 0
@@ -382,7 +452,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("audit", help="区间内变更文件四分类")
+    p = sub.add_parser("audit", help="区间内变更文件五分类（NEW/REEVAL/DELETED/TRACKED/SKIP）")
     p.add_argument("--from", dest="frm", required=True)
     p.add_argument("--to", required=True)
     p.set_defaults(fn=cmd_audit)
