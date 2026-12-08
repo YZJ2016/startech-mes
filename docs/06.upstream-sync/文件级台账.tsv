@@ -285,7 +285,7 @@ riveredge-backend/src/apps/kuaizhizao/schemas/mold_ops.py	ad8c6173f0211316b42ff5
 riveredge-backend/src/apps/kuaizhizao/schemas/other_expense_application.py	69ebf0332cc5654ec6a60b78c4aed806a4a23be8	ported	ported→apps/kuaicaiwu/schemas/other_expense_application.py（Spec225）
 riveredge-backend/src/apps/kuaizhizao/schemas/other_voucher.py	a7803a56ae22dcc282cd01fa7700c0b7143fe914	ported	ported→apps/kuaicaiwu/schemas/other_voucher.py（Spec225）
 riveredge-backend/src/apps/kuaizhizao/schemas/quality.py	29d3857ae8d4a44996b3638a87be338987be209a	superset	复核ok
-riveredge-backend/src/apps/kuaizhizao/schemas/receipt_notice.py	5ee189f39a2c770072e51fc2b8977b5f540aa87f	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-backend/src/apps/kuaizhizao/schemas/receipt_notice.py	5ee189f39a2c770072e51fc2b8977b5f540aa87f	superset	复评收口：字段集合已覆盖上游；剩余差异为字段排序及本地响应显式 review_status Optional 兼容声明
 riveredge-backend/src/apps/kuaizhizao/schemas/station.py	c2db0545d34cbfec034841248334a5f3328dc6fc	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/schemas/warehouse.py	039f03f77cca564938ca512805ebe635430fa1c2	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
 riveredge-backend/src/apps/kuaizhizao/schemas/work_order.py	2de4736d7e0ad596c3e97cfef86a8a8256f5ec22	deferred	字段贯穿增量已落地（WorkOrderBase/Update/ListResponse）；剩余：bom_lines 响应字段与 allow_operation_jump 工序跳转特性未摘
@@ -373,7 +373,7 @@ riveredge-backend/src/apps/master_data/api/_performance_route_access.py	4edfcdcf
 riveredge-backend/src/apps/master_data/api/router.py	470bac8b547409c55db858622e61ec12d01c4e28	superset	复核ok
 riveredge-backend/src/apps/master_data/manifest.json	40a455d410c4bbb8bbb2dd234b7486bb3ff3b156	superset	复核ok
 riveredge-backend/src/apps/master_data/models/factory.py	81dd169224727e463803ce6bafcfdb72d0c2a69d	superset	复核ok
-riveredge-backend/src/apps/master_data/reference_display/setup.py	593747f218f62a11b118fb3aaf96bd3ef0632fcc	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
+riveredge-backend/src/apps/master_data/reference_display/setup.py	593747f218f62a11b118fb3aaf96bd3ef0632fcc	ported	已补客商默认现付/承兑比例引用字段，当前与上游 tip 一致
 riveredge-backend/src/apps/master_data/services/bom_change_service.py	bed0136556a4a8fdda91b315e48b53dac7522723	superset	复核ok
 riveredge-backend/src/apps/master_data/services/drawing_change_service.py	50196de2136da9e516623138f19a3d4cc05e9bdf	superset	复核ok
 riveredge-backend/src/apps/master_data/services/engineering_bom_sync_service.py	d1be9d61bf18178a77ffb74f29aa2e053bde83f0	superset	复核ok
@@ -408,7 +408,7 @@ riveredge-backend/src/core/api/deps/custom_field_access.py	e38eb8531c98df631a1c1
 riveredge-backend/src/core/api/deps/reference_display_access.py	b609fbe212bc5f2f44a2c0f3e86d08ab37f76d50	superset	复核ok
 riveredge-backend/src/core/api/files/public.py	ac28dc747eed360ce3fad3874817f1d2c2716898	superset	复核ok
 riveredge-backend/src/core/api/user_messages/user_messages.py	ec49300d882f8aace4e9b070c8366e94b9e0e1ac	superset	复核ok
-riveredge-backend/src/core/config/api_library_contract.py	b73bd9474ee7f47f4c739cbcb4c152f2ebf0f07b	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
+riveredge-backend/src/core/config/api_library_contract.py	b73bd9474ee7f47f4c739cbcb4c152f2ebf0f07b	ported	已补 other_outbound_asset 关联单据与金蝶资产出库预设映射，当前与上游 tip 一致
 riveredge-backend/src/core/config/app_code_renames.py	c264c84f4cd51c36997d1afafe90007d35373bcb	superset	用户决策：本地保持spoke-wheel免费行业应用口径，不取上游ind-spoke-wheel改名（涉manifest/包名/权限码/前端路由/license语义与迁移1053，永久分叉）
 riveredge-backend/src/core/config/application_center_permissions.py	597ab5a462dddfc495f160de7bcccc5fc1e3b287	superset	复核ok
 riveredge-backend/src/core/config/audit_editable_fields.py	760e1ae76a23f0cac41f3024d5a3e4494ce22bdb	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
@@ -701,9 +701,9 @@ riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/co
 riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/index.tsx	bb4479844e56ded5f671a92bea2a62b4ffcf48a0	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/components/PurchaseOrderAiCreateDrawer.tsx	2009a6f8980e5e683b3c40956edcb83015091c92	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/components/PurchaseOrderDetailDrawer.tsx	40e330b6d40a426d8275b37b001df467be889eb4	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
-riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/index.tsx	245503d3839bc00f55fd823e1b02e9a7f590d466	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/index.tsx	245503d3839bc00f55fd823e1b02e9a7f590d466	ported	复评收口：与上游差异仅为财务能力异位移植至 apps.kuaicaiwu 的 import 适配
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/receipt-notices/index.tsx	bd7b1fa87531242af82593aeaf52221bbc30105e	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
-riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/shared/PurchaseSupplierContactFormFields.tsx	ca65939851d06269613006c5983f19dd282ea31f	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/shared/PurchaseSupplierContactFormFields.tsx	ca65939851d06269613006c5983f19dd282ea31f	ported	已对齐上游：单个联系人时也使用联系人选择器带入电话，当前与上游 tip 一致
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/shared/partnerSupplierFormSnapshot.ts	3ad7dede4ea5a81386bf9910621094d26f365708	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/pages/quality-management/components/qualityRevokeConduct.ts	bfbd4a49e3d94a96d89a88ff66c5277286de2efd	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/quality-management/components/qualityTableColumns.tsx	4fe5fe4df1c8da2db9da1edf3114d607c1556c56	superset	复核ok
@@ -719,7 +719,7 @@ riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/batching-cente
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/batching-center/index.tsx	d743c7002004964dd7e2c648c8b71db7f2c2b2e3	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/batching-center/materialCenterDetail.tsx	a804144ba0032e5aa28a780f01616dafaa8ad494	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/OtherInboundEditModal.tsx	a5858bdd87d3d3e0123343ac85c864700ff0a21f	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
-riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/PurchaseReceiptCreateModal.tsx	83dccb147a261f662e0387238fb282852c7ff723	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/PurchaseReceiptCreateModal.tsx	83dccb147a261f662e0387238fb282852c7ff723	ported	已补采购入库行备注承接与行备注列 import，当前与上游 tip 一致
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/components/InboundDetailDrawer.tsx	f0c774cac0daa865f8b7bfd017ccd62a33cd5c77	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/inboundPoReceiptEntryUtils.ts	9f5d10fbb5405438e94e7d61ef8181837b4a9108	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/other-inbound/index.tsx	240a695886b15cd2c2ddcf4c9bc357a48e9b1bb3	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
@@ -870,7 +870,7 @@ riveredge-frontend/src/routes/index.tsx	6180838945838a6304f73b22854b1b1b3181805c
 riveredge-frontend/src/services/dataDictionary.ts	a4afe6033a801f15c78952a55cb7565da52deba5	superset	复核ok
 riveredge-frontend/src/services/deepseekChat.ts	595e7dab5021046991cf53d955f6fceb592770c0	superset	复核ok
 riveredge-frontend/src/services/displayContract.ts	806f48d9b36a87467f72fc0e6970b41eb43517e5	superset	复核ok
-riveredge-frontend/src/services/integrationConfig.ts	0db8c188e216825199e91d666568092faacea786	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
+riveredge-frontend/src/services/integrationConfig.ts	0db8c188e216825199e91d666568092faacea786	superset	已补连接测试 180s 超时与网关错误提示；剩余差异仅为本地额外 mqtt IoT 类型
 riveredge-frontend/src/services/publicAuth.ts	6454275f78d4549e3e656d618bd6231d8c2632fc	superset	复核ok
 riveredge-frontend/src/services/userMessage.ts	5ade0da8906fa8cade0950f6ac513a88edf3cc40	superset	复核ok
 riveredge-frontend/src/styles/first-paint.css	495b926e77af3535586f0615863fd21bf58db993	superset	复核ok
