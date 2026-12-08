@@ -700,7 +700,7 @@ riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/co
 riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/components/WorkOrderReadinessPopover.tsx	c2b8a0822d0efdbd372cbc7c98d4ce07e211b489	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/index.tsx	bb4479844e56ded5f671a92bea2a62b4ffcf48a0	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/components/PurchaseOrderAiCreateDrawer.tsx	2009a6f8980e5e683b3c40956edcb83015091c92	superset	复核ok
-riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/components/PurchaseOrderDetailDrawer.tsx	40e330b6d40a426d8275b37b001df467be889eb4	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/components/PurchaseOrderDetailDrawer.tsx	40e330b6d40a426d8275b37b001df467be889eb4	superset	已补上游副数量详情列并恢复表格宽度；剩余差异为本地预付款补齐状态提示与空值类型兼容超集
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/index.tsx	245503d3839bc00f55fd823e1b02e9a7f590d466	ported	复评收口：与上游差异仅为财务能力异位移植至 apps.kuaicaiwu 的 import 适配
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/receipt-notices/index.tsx	bd7b1fa87531242af82593aeaf52221bbc30105e	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/shared/PurchaseSupplierContactFormFields.tsx	ca65939851d06269613006c5983f19dd282ea31f	ported	已对齐上游：单个联系人时也使用联系人选择器带入电话，当前与上游 tip 一致
@@ -722,8 +722,8 @@ riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/OtherI
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/PurchaseReceiptCreateModal.tsx	83dccb147a261f662e0387238fb282852c7ff723	ported	已补采购入库行备注承接与行备注列 import，当前与上游 tip 一致
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/components/InboundDetailDrawer.tsx	f0c774cac0daa865f8b7bfd017ccd62a33cd5c77	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/inbound/inboundPoReceiptEntryUtils.ts	9f5d10fbb5405438e94e7d61ef8181837b4a9108	superset	已统一规格型号解析到共享 documentLineMaterialSpecModel 真源；剩余差异为本地库位 storageAreaId 兼容字符串引用展示，属安全超集
-riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/other-inbound/index.tsx	240a695886b15cd2c2ddcf4c9bc357a48e9b1bb3	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
-riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/other-outbound/index.tsx	29df5c633e1dcb350bcbeb8ac009762c23fb881e	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/other-inbound/index.tsx	240a695886b15cd2c2ddcf4c9bc357a48e9b1bb3	superset	已补上游规格型号列、行备注承接与动态库位必填判断；剩余差异为本地 Material 类型兼容与显式类型断言适配
+riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/other-outbound/index.tsx	29df5c633e1dcb350bcbeb8ac009762c23fb881e	superset	复评收口：本地已包含人员搜索竞态/卸载保护与 AntD6 medium 尺寸适配，较上游为稳定性超集
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/outbound/OutboundWorkOrderPullEntryPage.tsx	5cda1e34dfaaa70d1157b9b3f2b6d2ae0b9bb79b	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/outbound/components/OutboundDetailDrawer.tsx	b10eaf68764cf885bfd6a171d38f92f879a460bd	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/outbound/outboundHubTypes.ts	077679d00b8ad366bba932b6311c784daed2c8a8	superset	已补明细规格型号预览与提交/审核链 capabilities 类型；剩余差异为本地两段式审核保留 sales_delivery 待审核可编辑回退
