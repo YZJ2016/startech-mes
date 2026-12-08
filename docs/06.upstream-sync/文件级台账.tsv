@@ -712,7 +712,7 @@ riveredge-frontend/src/apps/kuaizhizao/pages/quality-management/qc-sop/index.tsx
 riveredge-frontend/src/apps/kuaizhizao/pages/quality-management/supplier-evaluations/index.tsx	9826eb9a12b60b814c55dcad62c758cefd6d52ae	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/sales-management/sales-order-changes/index.tsx	aa4b347fa27b24301a0f23db8c33c4389bb9d7ae	ported	复评收口：与上游差异仅为 import 排序，功能代码一致
 riveredge-frontend/src/apps/kuaizhizao/pages/sales-management/sales-orders/components/SalesOrderAiCreateDrawer.tsx	644da54a964cb266b38212857700ce9dff80008c	superset	复核ok
-riveredge-frontend/src/apps/kuaizhizao/pages/sales-management/shared/documentFieldAlignment.ts	f048929fbe4b69cc9dfe5ab5508ce602c31f4244	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-frontend/src/apps/kuaizhizao/pages/sales-management/shared/documentFieldAlignment.ts	f048929fbe4b69cc9dfe5ab5508ce602c31f4244	superset	复评收口：剩余上游差异为客户专属海尔物联字段排序及重复 order_type 无效键；按通用产品边界不回流，通用字段已覆盖
 riveredge-frontend/src/apps/kuaizhizao/pages/sales-management/shared/salesPriceType.ts	2cd6ebba03815829dc8203f78d6ea7d6b73bbae7	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/batching-center/BatchingTaskQueue.tsx	36d53a6b491d827e67d7a03db328a437cfee97c9	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/batching-center/batchingCenterTabs.ts	d375bb9a0624ead2e8dcc4dab8958eeb23d15dd7	superset	复核ok
@@ -726,11 +726,11 @@ riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/other-inbound/
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/other-outbound/index.tsx	29df5c633e1dcb350bcbeb8ac009762c23fb881e	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/outbound/OutboundWorkOrderPullEntryPage.tsx	5cda1e34dfaaa70d1157b9b3f2b6d2ae0b9bb79b	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/outbound/components/OutboundDetailDrawer.tsx	b10eaf68764cf885bfd6a171d38f92f879a460bd	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
-riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/outbound/outboundHubTypes.ts	077679d00b8ad366bba932b6311c784daed2c8a8	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/outbound/outboundHubTypes.ts	077679d00b8ad366bba932b6311c784daed2c8a8	superset	已补明细规格型号预览与提交/审核链 capabilities 类型；剩余差异为本地两段式审核保留 sales_delivery 待审核可编辑回退
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/shared/assemblyDisassemblyOrdersPage.tsx	48b505ff05d87602828ea3a819e67d2d3562e278	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/shared/prefetchInboundConfirmBatchNumbers.ts	32247d0e8fce8d9fa7f10390f27af278ff7acb11	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/shared/warehouseDepartmentOptions.ts	97b4b106d1eefa21dd3a6886d1370ceb194eeb0a	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
-riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/shared/warehouseLineDetailColumns.tsx	b78cb5279b2d5c998640d4b1e61c5ffa509fef4e	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-frontend/src/apps/kuaizhizao/pages/warehouse-management/shared/warehouseLineDetailColumns.tsx	b78cb5279b2d5c998640d4b1e61c5ffa509fef4e	superset	已补采购入库/生产领料/销售出库等副数量详情列；剩余差异为本地导出采购入库财务列供详情抽屉复用
 riveredge-frontend/src/apps/kuaizhizao/services/delivery-project.ts	aff9292dfa96d4c0f143237744d2e1487bbb9f30	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/services/finance/bank-account.ts	ea551f50c65396e07aa56ae85d70f6ce674c2c5d	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
 riveredge-frontend/src/apps/kuaizhizao/services/finance/document-reconciliation.ts	22fdf1181880a6c96dca155430e49387aff55e7f	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
@@ -756,7 +756,7 @@ riveredge-frontend/src/apps/kuaizhizao/services/finance/receivable.ts	018a89db64
 riveredge-frontend/src/apps/kuaizhizao/services/finance/sales-invoice.ts	019bcdb446648c78ae3bc1f78314539123ae7d4b	ported	R10：财务域异位移植至 apps/kuaicaiwu 权威命名空间
 riveredge-frontend/src/apps/kuaizhizao/services/finance/settlement.ts	7fab2b4219c6d6e0e1ecb2cb48f0026992959292	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/services/index.ts	1c04b229bbad5530e69e9bdb09e5de73d2675002	superset	复核ok
-riveredge-frontend/src/apps/kuaizhizao/services/purchase.ts	805044ede15110485a5d9c847831b4f971667ff0	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-frontend/src/apps/kuaizhizao/services/purchase.ts	805044ede15110485a5d9c847831b4f971667ff0	superset	已补上游预付款/供应商/审核链类型字段；剩余差异为本地物料型号、仓库与预付款补齐状态超集字段
 riveredge-frontend/src/apps/kuaizhizao/services/receipt-notice.ts	dc0958d7aa7dc4a23827aefa9e141a67b1c43c4b	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
 riveredge-frontend/src/apps/kuaizhizao/services/statistics/aging.ts	34a379d802260260e312e90fd46e6a202200a416	domain-out	tracked审计：域外（kuaizhizao.finance/other_expense/e2e等）
 riveredge-frontend/src/apps/kuaizhizao/services/warehouse-execution.ts	4a2ea71c2a4bcaaf9e1ee05f89ed70eaaa7537b7	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
@@ -808,7 +808,7 @@ riveredge-frontend/src/apps/master-data/pages/supply-chain/partner-price-books/P
 riveredge-frontend/src/apps/master-data/types/process.ts	271ae05b6da125678a28c37645a2626712ff9f30	superset	复核ok
 riveredge-frontend/src/apps/master-data/utils/materialImportResolve.ts	84ea620e1a47578529634b6502060f5b9843e4bf	superset	复核ok
 riveredge-frontend/src/apps/master-data/utils/plmDeepLinks.ts	ed8bd10d5c11ad85dc7d22d2906f00aa72cf30fc	superset	复核ok
-riveredge-frontend/src/apps/master-data/utils/resolve-partner-material-price.ts	1939144a27a0b32208ebfa72bb517297af58ad3b	deferred	剩余仅 2 处语义差异：fromPartnerPriceBook 由 priceSource 推导（本地现硬编 true）、preserveSpecOnReprice 触发口径（quantity|partner vs !=material）；客商价目 resolution 大特性已随 R10 清理，剩量极小
+riveredge-frontend/src/apps/master-data/utils/resolve-partner-material-price.ts	1939144a27a0b32208ebfa72bb517297af58ad3b	ported	已对齐上游 priceSource 推导 fromPartnerPriceBook，并将采购规格保留限定为 quantity/partner 触发，当前与上游 tip 一致
 riveredge-frontend/src/apps/menu-entry-shell/index.tsx	55e3e8871f9e31b5e8cbf90143384f0fef41201a	superset	复核ok
 riveredge-frontend/src/components/QuickActions/index.tsx	92a3350331448c65c6fa2754af53fe82abce49ef	superset	复核ok
 riveredge-frontend/src/components/ai-assistant/index.tsx	e0bcf0745bc131e5ad3e8b992a34d4a146f88cff	superset	复核ok
