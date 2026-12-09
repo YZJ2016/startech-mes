@@ -288,7 +288,7 @@ riveredge-backend/src/apps/kuaizhizao/schemas/quality.py	29d3857ae8d4a44996b3638
 riveredge-backend/src/apps/kuaizhizao/schemas/receipt_notice.py	5ee189f39a2c770072e51fc2b8977b5f540aa87f	superset	复评收口：字段集合已覆盖上游；剩余差异为字段排序及本地响应显式 review_status Optional 兼容声明
 riveredge-backend/src/apps/kuaizhizao/schemas/station.py	c2db0545d34cbfec034841248334a5f3328dc6fc	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/schemas/warehouse.py	039f03f77cca564938ca512805ebe635430fa1c2	superset	96c8确认双数量与OtherOutbound.pick_date已对齐；剩余为字段排序、文案粒度及本地序列号/领用部门/服务采购增强
-riveredge-backend/src/apps/kuaizhizao/schemas/work_order.py	2de4736d7e0ad596c3e97cfef86a8a8256f5ec22	deferred	字段贯穿增量已落地（WorkOrderBase/Update/ListResponse）；剩余：bom_lines 响应字段与 allow_operation_jump 工序跳转特性未摘
+riveredge-backend/src/apps/kuaizhizao/schemas/work_order.py	2de4736d7e0ad596c3e97cfef86a8a8256f5ec22	deferred	bom_lines响应字段与allow_operation_jump唯一真源/行镜像契约已摘；剩余为序列号拆分字段等本地大型三向差异，需专项复评
 riveredge-backend/src/apps/kuaizhizao/services/contract_milestone_billing_service.py	75772026f951e0e91eee25f4e0d496b777ca4675	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/cost_report_service.py	1be787608d8a9cc0888e7ef3546f3fc2e5e11133	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/customer_material_registration_service.py	497bf02bf9db9a02012639db2c3ee8d2269489d0	superset	复评收口：本地已包含库存单据并发护栏、行级幂等键与撤回序列号回冲等上游后续硬化，较上游 tip 为安全超集
@@ -359,7 +359,7 @@ riveredge-backend/src/apps/kuaizhizao/services/scheduling_ai_service.py	49fbcabc
 riveredge-backend/src/apps/kuaizhizao/services/semi_finished_goods_receipt_service.py	10393026a47b0ba82fa090cf18fa1301698bde05	ported	R16水位前剩余差量已摘：撤回确认加serialize_stock_document、preview单位走_canonical_material_unit、work_order_id=0规范化、库位校验使用解析后loc；本地字段快照与过账硬化保留
 riveredge-backend/src/apps/kuaizhizao/services/traceability/report_service.py	786937b2c386dfee4047f90a7fdb122058fddf39	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/services/warehouse_service.py	3c36ed2b66d8580b9a07757266c50e1d82905f31	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
-riveredge-backend/src/apps/kuaizhizao/services/work_order_service.py	72af5d3c5bfbfce6fe4af6d998383ffbb4dd3c21	deferred	字段贯穿增量已落地；剩余：bom_lines 特性单元（建单BOM子件明细）未摘，属特性级 deferred
+riveredge-backend/src/apps/kuaizhizao/services/work_order_service.py	72af5d3c5bfbfce6fe4af6d998383ffbb4dd3c21	deferred	bom_lines建单/编辑/详情链路、手工子件免BOM校验、工序跳转行镜像与头超报同步已摘；剩余为序列号拆分、派工资源等本地大型三向差异，需专项复评
 riveredge-backend/src/apps/kuaizhizao/services/work_order_sync_service.py	3d91631c613e6d1c87eec14f5f797bb2734e7ec9	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/utils/bom_helper.py	e8cd29b50f57bb1dad200609c75413c3171bd07f	superset	复核ok
 riveredge-backend/src/apps/kuaizhizao/utils/document_line_material_snapshot.py	a6c13f9ff693ef021694e31034cdf3684eaf4975	superset	复评收口：本地保留无物料行不被清空规格型号、别名确定性排序及行快照兜底解析，较上游为防数据丢失超集
@@ -698,7 +698,7 @@ riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/quality-except
 riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/reporting/kiosk.tsx	ad649922c999bd833be54aaebcf4affa144846c2	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/components/EquipmentDispatchPreviewModal.tsx	498e3c90dbe540e96b8774eb98663d54a39fbfad	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/components/WorkOrderReadinessPopover.tsx	c2b8a0822d0efdbd372cbc7c98d4ce07e211b489	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
-riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/index.tsx	bb4479844e56ded5f671a92bea2a62b4ffcf48a0	deferred	f70b部分已随71b6186683落地；96c8快照簇等待摘后继续复评
+riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/index.tsx	bb4479844e56ded5f671a92bea2a62b4ffcf48a0	deferred	bom_lines编辑/复制/提交块经复核已与上游同构，后端详情已供数；剩余为序列号拆分UI与本地大型页面增强三向差异，需专项复评
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/components/PurchaseOrderAiCreateDrawer.tsx	2009a6f8980e5e683b3c40956edcb83015091c92	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/components/PurchaseOrderDetailDrawer.tsx	40e330b6d40a426d8275b37b001df467be889eb4	superset	已补上游副数量详情列并恢复表格宽度；剩余差异为本地预付款补齐状态提示与空值类型兼容超集
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/index.tsx	245503d3839bc00f55fd823e1b02e9a7f590d466	ported	复评收口：与上游差异仅为财务能力异位移植至 apps.kuaicaiwu 的 import 适配
