@@ -434,7 +434,7 @@ riveredge-backend/src/core/schemas/reference_display.py	5f150099d3fff342d5ab6eb2
 riveredge-backend/src/core/schemas/scheduled_task.py	ace6f0c2d09e5f0533518c5a95c575b8efde660e	superset	复核ok
 riveredge-backend/src/core/schemas/user_message.py	641e6e949722b8ecf01d3ee7b51c9a920d1c0df1	superset	复核ok
 riveredge-backend/src/core/security/write_path_policy.py	7cc9472868b2cd1ec253831429386701c18b46b5	superset	复核ok
-riveredge-backend/src/core/services/application/api_service.py	59802c0de90db20df02fa423ad47fa6c67df4590	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
+riveredge-backend/src/core/services/application/api_service.py	59802c0de90db20df02fa423ad47fa6c67df4590	deferred	金蝶预置簇已收口(224b307c61)；本文件剩余为测试调用分派重构：call_path/call_method解析链、QUERY_GROUP_INFO_PATH、goods_class/warelocareference/measureunits分派、deepcopy调用体等62行上游独有逻辑与68行本地逻辑交错，需专项三向核对
 riveredge-backend/src/core/services/application/application_dedicated_binding_service.py	548e97527533c20da8ef947360ebc54ad3552e39	superset	复核ok
 riveredge-backend/src/core/services/approval/approval_timeout_service.py	c7087f5b95ee77521bfba0c86c6d2e84ef221758	superset	复核ok
 riveredge-backend/src/core/services/business/business_notification_service.py	438622d971cbc547c98d2bebb6d78e3a42b69e93	superset	复核ok
@@ -450,7 +450,7 @@ riveredge-backend/src/core/services/integration/document_push_mapping.py	dd7d2ec
 riveredge-backend/src/core/services/integration/document_push_readiness.py	df2e15352d7a9ba679eb6fe0bde09457ed3a76dd	superset	复核ok
 riveredge-backend/src/core/services/integration/feishu_integration.py	613150492cfa0c61cb849c99d529afd8fde74312	superset	复核ok
 riveredge-backend/src/core/services/integration/feishu_oauth_service.py	cc67accffff535c56cddd39495ec99297ded52bb	superset	复核ok
-riveredge-backend/src/core/services/integration/kingdee_cosmic_api_presets.py	c81ef2da91a333e141e44d1d833a7dd54e3f25c4	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/UniTable裁剪/连接器/有序多选等），本单元未摘
+riveredge-backend/src/core/services/integration/kingdee_cosmic_api_presets.py	c81ef2da91a333e141e44d1d833a7dd54e3f25c4	ported	已摘取上游批量预置簇：盘盈盘亏/资产出库/采购入库批量操作、matinfo、供应商规范化、库存org注入、batchUnSubmit大小写对齐；保留本地goods_class/purchase_order超集
 riveredge-backend/src/core/services/integration/kingdee_cosmic_response_status.py	d3af59b6f8536113033669f80a9750a87d0f7007	superset	复核ok
 riveredge-backend/src/core/services/integration/kingdee_warehouse_document_push_config.py	8587c85a5f39b8b40aa66d746a284a23f058a1c1	ported	复评收口：已补 warehouse_save_sample_has_real_codes 别名，当前与上游 tip 一致
 riveredge-backend/src/core/services/integration/kingdee_warehouse_push_routing.py	b14f68fef0120817eb241eb3627e6654f52b8dc2	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
@@ -550,7 +550,7 @@ riveredge-backend/tests/apps/kuaizhizao/utils/test_mrp_bom_snapshot.py	6ad9a487b
 riveredge-backend/tests/apps/master_data/services/test_partner_material_price_defaults.py	f40bd626b0c7e0fae93f548c42421ad7ea2dcb51	ported	上游物料默认价与订单行成交价归一化测试已按 tip 补齐并通过
 riveredge-backend/tests/apps/master_data/services/test_partner_price_resolution_config.py	04593eb690b3fd3ae2815fd0f560d52e924110ab	ported	上游配置归一化单测已按 tip 补齐并通过 14 项测试
 riveredge-backend/tests/core/config/test_app_code_renames.py	dbec30df5b6d5d2538063f01ddd1dc0d222b5788	domain-out	用户决策：本地保持spoke-wheel免费行业应用口径，不取上游ind-spoke-wheel改名（涉manifest/包名/权限码/前端路由/license语义与迁移1053，永久分叉）
-riveredge-backend/tests/core/services/application/test_api_library_catalog.py	5975328ccbbaded3092981b2c5e16e276148456c	deferred	Spec224同提交内其它特性（客商价目/联系人预填/规格型号列/连接器/有序多选等）或刻意分歧，本单元未摘
+riveredge-backend/tests/core/services/application/test_api_library_catalog.py	5975328ccbbaded3092981b2c5e16e276148456c	ported	测试对齐上游断言；两处上游断言与函数语义矛盾按真实语义修正并注释
 riveredge-backend/tests/core/services/approval/test_audit_flow_four_scenarios.py	a280910df6d6c7f152f622eca69e06ab256a0883	superset	复核ok
 riveredge-backend/tests/core/services/approval/test_finance_completion_handlers.py	43b0a3514e904928284430e99de1ffea19921a29	domain-out	决策:上游finance并入pro包(finance包+finance-management页+对账pull链)，本地kuaicaiwu权威不摘，随架构决策整体排除
 riveredge-backend/tests/core/services/data/test_data_dictionary_label.py	477805fdefe3c2f75e74edcb9de067700705261d	superset	复核ok
