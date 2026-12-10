@@ -698,7 +698,7 @@ riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/quality-except
 riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/reporting/kiosk.tsx	ad649922c999bd833be54aaebcf4affa144846c2	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/components/EquipmentDispatchPreviewModal.tsx	498e3c90dbe540e96b8774eb98663d54a39fbfad	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/components/WorkOrderReadinessPopover.tsx	c2b8a0822d0efdbd372cbc7c98d4ce07e211b489	ported	复评收口：当前文件与上游清零水位tip逐字一致，原登记的剩余差量已不存在
-riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/index.tsx	bb4479844e56ded5f671a92bea2a62b4ffcf48a0	deferred	序列号拆分UI已恢复(f536dc8f0d)；剩余：页面大型三向差残差（派工多设备UI细节/其它增强对照）
+riveredge-frontend/src/apps/kuaizhizao/pages/production-execution/work-orders/index.tsx	bb4479844e56ded5f671a92bea2a62b4ffcf48a0	superset	三向差全量复核终态:序列号拆分UI/超报缓存写穿/批量领料/FQC数量态/工序展开缓存同步均已在本地存在;批量领料本地为WorkOrderBatchPickingModal审查流(超集于上游一键直推);剩余185行上游独有均为import重排与实现形态差异噪声,本地另有WorkOrderPushToKingdeeModal/SyncFromSourceModal/kiosk等上游没有的增强组件
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/components/PurchaseOrderAiCreateDrawer.tsx	2009a6f8980e5e683b3c40956edcb83015091c92	superset	复核ok
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/components/PurchaseOrderDetailDrawer.tsx	40e330b6d40a426d8275b37b001df467be889eb4	superset	已补上游副数量详情列并恢复表格宽度；剩余差异为本地预付款补齐状态提示与空值类型兼容超集
 riveredge-frontend/src/apps/kuaizhizao/pages/purchase-management/purchase-orders/index.tsx	245503d3839bc00f55fd823e1b02e9a7f590d466	ported	复评收口：与上游差异仅为财务能力异位移植至 apps.kuaicaiwu 的 import 适配
