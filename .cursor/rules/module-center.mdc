@@ -1,0 +1,7 @@
+---
+description: 模块中心、工作台、事项瀑布流契约入口
+globs: kuaigeyun-mes/riveredge-frontend/src/**
+alwaysApply: false
+---
+
+涉及模块中心、工作台、事项瀑布流或快捷入口时，读[模块中心契约](../../docs/03.design/contracts/pc-ui/module-center.md)。

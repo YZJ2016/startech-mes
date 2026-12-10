@@ -22,12 +22,12 @@ disable-model-invocation: false
 
 | 主题 | Skill / 真源 |
 |------|----------------|
-| 列表列宽 / 徽章 / expandable | [unitable-list](../unitable-list/SKILL.md) |
-| 列表字段补全与审计叠列 | [document-fields](../document-fields/SKILL.md) |
+| 列表列宽 / 徽章 / expandable | [UniTable 列表](../../../docs/03.design/contracts/pc-ui/unitable-list.md) |
+| 列表字段补全与审计叠列 | [单据字段](../../../docs/03.design/contracts/pc-ui/document-fields.md) |
 | 列序 | `GLOBAL_DOC_LIST_FIELD_RANK` + `alignProColumns`（`documentFieldAlignment.ts`） |
-| 详情抽屉 | [detail-drawer](../detail-drawer/SKILL.md) |
-| FormModal + 栅格提示框 / 明细表 | [form-modal](../form-modal/SKILL.md)（规则：`form-modal-detail-table-contract.mdc`） |
-| 权限 | `.cursor/rules/permission-contract.mdc` |
+| 详情抽屉 | [业务单据抽屉](../../../docs/03.design/contracts/pc-ui/document-detail-drawer.md) |
+| FormModal + 栅格提示框 / 明细表 | [FormModal 契约](../../../docs/03.design/contracts/pc-ui/form-modal.md) |
+| 权限 | [权限契约](../../../docs/03.design/contracts/core/permission-contract.md)和[职责分工](../../../docs/03.design/contracts/core/permission-responsibility.md) |
 | 时区 | `.cursor/rules/timezone-contract.mdc` |
 | 行缓存 | `.cursor/rules/unitable-row-cache.mdc` |
 | 审计人名 | `apps/common/audit_actor.py`（`apply_create_audit` / `apply_update_audit` / `_audit_update_kwargs`） |

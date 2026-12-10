@@ -12,11 +12,11 @@ alwaysApply: true
 1. **项目总纲与导航**：
    - 外层 `AGENTS.md`（红线、多选项交用户决策、迁移号、上游同步规程）
    - 外层 `docs/00.doc-map.md`（外层 `02.requirements` / `03.design` / `04.specs` / `05.manuals` 与主仓文档的映射）
-   - 本仓 `AGENTS.md`（私有 Fork 边界 + AOCI 接入合同）
+   - AOCI 接入见外层 [文档地图](../../docs/00.doc-map.md#aoci-接入)，运行合同以已绑定主仓的 AOCI 工具为准。
 2. **代码结构与历史做法**：
    - 代码检索优先使用 CodeGraph / 源码定位
    - 同类功能标准入口：查 `kuaigeyun-mes/.cursor/memory/README.md` 关键词路由 → 打开命中的 1～3 篇 `features/*.md` 或 `principles/*.md`
-   - 核心架构契约：查 `kuaigeyun-mes/docs/core/` 与 `riveredge-backend/docs/`
+   - 核心架构契约：按[规则路由](../../docs/00.rules-index.md)读取外层契约，未迁主题按兼容索引查找。
 3. **涉及上游同步时**：
    - 唯一现行台账：外层 `docs/06.upstream-sync/台账.md` 与 `docs/06.upstream-sync/文件级台账.tsv`（`archive/` 仅回溯），审计脚本：`scripts/sync_upstream_audit.py`
    - 对照参考：外层只读仓 `kuaigeyun-aoci/`（对照上游 AOCI 与 Skills）与 `kuaigeyun-dist/`
@@ -26,7 +26,7 @@ alwaysApply: true
 
 - 后端测试统一放 `riveredge-backend/tests/`（随仓库 git 管理，禁止放仓库外目录）
 - 推送与分流：`.cursor/rules/git-push-sop.mdc`、`.cursor/rules/build-push-aoci.mdc`
-- 新建 PC 业务页硬门禁：`kuaigeyun-mes/.cursor/memory/principles/new-pc-page-hard-gate.md`（参考根仓 Skill `.agents/skills/new-document-page/SKILL.md`）
+- 新建 PC 业务页硬门禁：[外层契约](../../docs/03.design/contracts/pc-ui/new-document-page.md)，实际开发步骤见根仓 Skill `.agents/skills/new-document-page/SKILL.md`。
 
 ## 任务结束
 

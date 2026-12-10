@@ -13,7 +13,7 @@ disable-model-invocation: false
 # 快研发实验类单据（lab-request 试点）
 
 做 **实验委托 / 待检看板 / 编制报告**，或 **funide-oa 下一页（L31+）** 时先读本 Skill。  
-列表/抽屉/FormModal 总契约仍走：[unitable-list](../unitable-list/SKILL.md)、[detail-drawer](../detail-drawer/SKILL.md)、[form-modal](../form-modal/SKILL.md)、[new-document-page](../new-document-page/SKILL.md)。本 Skill 只沉淀 **L30 联调血泪**，禁止与总契约打架。
+列表和抽屉从[规则路由](../../../docs/00.rules-index.md)进入，同时读取 [FormModal 契约](../../../docs/03.design/contracts/pc-ui/form-modal.md)与[新单据流程](../new-document-page/SKILL.md)。本 Skill 记录实验单据联调要点。
 
 **样板页**：`apps/kuaiplm/pages/lab-requests/index.tsx`  
 **使用说明样板**：`.custom/funide-oa/8.使用说明/01-研发电子/L30-研发委托实验.md`

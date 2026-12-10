@@ -9,7 +9,7 @@ disable-model-invocation: false
 
 # 轻办公 (kuaioa) 页面建设
 
-做**新轻办公页**或收口不规范列表时，**先读本 Skill**。列表布局细则另见 [unitable-list](../unitable-list/SKILL.md)；业务单据抽屉见 [detail-drawer](../detail-drawer/SKILL.md)；台账见 [master-data-detail-drawer](../master-data-detail-drawer/SKILL.md)。
+新建轻办公页或治理列表时，按场景读取 [UniTable 列表](../../../docs/03.design/contracts/pc-ui/unitable-list.md)、[业务单据抽屉](../../../docs/03.design/contracts/pc-ui/document-detail-drawer.md)或[基础资料抽屉](../../../docs/03.design/contracts/pc-ui/master-data-detail-drawer.md)。
 
 **样板**：`apps/kuaioa/pages/approval/form-requests`（审批 lifecycle）、`apps/kuaioa/components/KuaioaCrudListPage.tsx`（唯一列表壳）。
 
@@ -38,7 +38,7 @@ disable-model-invocation: false
 | 详情审批 | 壳 `auditWorkflow` 时抽屉 `extra` 挂 `UniWorkflowActions` | 只能列表行审批 |
 | 深链详情 | URL `?id=` → 壳自动开详情抽屉 | 独立详情路由 |
 | 二次操作 | `extraActions.deferSuccess` + 业务 Modal（如资产领用） | `window.prompt` |
-| 办公中心 | [module-center](../module-center/SKILL.md) | `ListPageTemplate` + 裸 Statistic/Card |
+| 办公中心 | [模块中心契约](../../../docs/03.design/contracts/pc-ui/module-center.md) | `ListPageTemplate` + 裸 Statistic/Card |
 
 ---
 
@@ -153,7 +153,7 @@ Phase 1 已交付的才进 `manifest.json` 菜单；**未规划短期做的模�
 
 | 项 | 说明 | 状态 |
 |----|------|------|
-| 工作台布局 | 指标卡 + 快捷入口 + 事项瀑布流，走 [module-center](../module-center/SKILL.md) | 已做 |
+| 工作台布局 | 指标卡 + 快捷入口 + 事项瀑布流，走[模块中心契约](../../../docs/03.design/contracts/pc-ui/module-center.md) | 已做 |
 | 工作台证照到期 | 聚合 `licenses/expiring` + `work-licenses/expiring` | 已做 |
 | 工作台待办跳转 | 待审总数 → `/personal/tasks`；我提交的 → 实体列表 | 已做 |
 | 证照列表到期筛选 | 列表页 `expiringListFn` + `?scope=expiring` | 已做 |

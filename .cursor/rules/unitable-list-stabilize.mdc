@@ -17,5 +17,5 @@ alwaysApply: false
 | 收工 | 用户说「不要做一个问一个 / 减少确认 / 继续完善」时按菜单序**连续逐页改**，禁止每页停问；否则改完点名下一页即可 |
 | 稀疏列宽 | 列少时 KeepWidth 适当加宽；估宽同时看**表头**与表身；**稀疏页业务列不堆叠** |
 
-布局三桶与徽章契约见根仓 `.agents/skills/unitable-list/SKILL.md`。
+布局三桶与徽章见[外层 UniTable 契约](../../docs/03.design/contracts/pc-ui/unitable-list.md)。
 逐页清单与收工话术见根仓 `.agents/skills/unitable-list-stabilize/SKILL.md`（「继续」时必读）。

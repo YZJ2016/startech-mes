@@ -2,7 +2,9 @@
 
 改代码或配置前先读本文件。**整个项目必须从本根仓打开，禁止直接以 `kuaigeyun-mes/` 等子仓作为工作区打开**。外层根仓（本文所在 Git，`main`）统一管理项目约束、`.cursor/rules/*.mdc`（业务契约规则，按 `kuaigeyun-mes/...` 路径触发）、`.agents/skills/`（开放标准业务 Skills，Cursor / Antigravity / Codex 原生发现）、工程文档与上游同步台账/脚本；长期开发的业务主仓是独立 Git 仓库 `kuaigeyun-mes/`（父仓 `.gitignore` 排除，禁止把子仓文件提交进父仓）。细则以对应设计/缺口/规则为准，不要在本文件展开决策表。
 
-> **多工具兼容协议（Cursor / Antigravity / Codex / Devin）**：Cursor 会原生按 `globs` 自动加载 `.cursor/rules/*.mdc`；使用 **Antigravity / Codex / Devin** 修改 `kuaigeyun-mes/` 代码前，须先查阅自动生成的规则路由表 [docs/00.rules-index.md](docs/00.rules-index.md)，按目标改动目录读取命中的 `.cursor/rules/*.mdc` 原文后再动手。
+> **多工具兼容协议**：修改 `kuaigeyun-mes/` 代码前先查阅[规则路由](docs/00.rules-index.md)，按路径和场景读取命中的 Markdown 正文；尚未迁移的主题继续按兼容索引读取对应规则。Cursor 的自动触发入口位于 `.cursor/rules/`。
+
+本文件是项目唯一的 `AGENTS.md` 入口。AOCI 的仓库根仍绑定 `kuaigeyun-mes/`，按 [文档地图的 AOCI 接入说明](docs/00.doc-map.md#aoci-接入) 运行。
 
 ## 红线
 

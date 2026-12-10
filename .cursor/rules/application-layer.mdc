@@ -1,0 +1,7 @@
+---
+description: 应用注册、分类、改码、扩展、菜单契约入口
+globs: kuaigeyun-mes/**/manifest.json, kuaigeyun-mes/riveredge-frontend/src/pages/system/applications/**, kuaigeyun-mes/riveredge-backend/src/core/services/application/**
+alwaysApply: false
+---
+
+修改应用分类、manifest、改码、扩展或菜单前读[应用分层契约](../../docs/03.design/contracts/core/application-layer-contract.md)。

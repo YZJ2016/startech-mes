@@ -12,7 +12,7 @@ disable-model-invocation: false
 
 # UniTable 列表逐页稳定改造
 
-布局数字与三桶真源见 [unitable-list](../unitable-list/SKILL.md)。**本 Skill 只锁流程与禁区**，防止「一次改多页 / 猜菜单序 / 叠补丁」把契约改脏。
+布局与三桶规则见 [UniTable 列表契约](../../../docs/03.design/contracts/pc-ui/unitable-list.md)。逐页范围及验证记录写入对应 spec。
 
 ## 硬禁（零容忍）
 
@@ -54,7 +54,7 @@ disable-model-invocation: false
 - [ ] bump columnPersistenceId（改宽/改序/改叠都要 bump）
 ```
 
-单据类（订单/工单等）叠列规则仍跟 [unitable-list](../unitable-list/SKILL.md)；**不要**把「稀疏不叠」套到字段很多的业务单据主标识上除非用户点名。
+单据类叠列规则见 [UniTable 列表](../../../docs/03.design/contracts/pc-ui/unitable-list.md)。稀疏列表的原则适用于对应页面类型。
 
 ## Rank 改动纪律
 
@@ -85,7 +85,7 @@ disable-model-invocation: false
 | 轻财务 | `apps/kuaicaiwu/pages/` | kuaicaiwu `manifest.json` 整棵 navigation | 财务中心看板；总账设置表单；期初录入表；账簿/结账/出纳非列表壳；三大报表 |
 
 
-样板与字段细节：[unitable-list/reference.md](../unitable-list/reference.md)。
+样板与字段细节见[列表参考](../../../docs/03.design/contracts/pc-ui/unitable-list-reference.md)。
 
 ## 与「继续」对话的配合
 

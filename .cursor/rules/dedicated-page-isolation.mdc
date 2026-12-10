@@ -1,0 +1,7 @@
+---
+description: 定制应用页面、菜单及宿主依赖契约入口
+globs: kuaigeyun-mes/riveredge-frontend/src/apps/**
+alwaysApply: false
+---
+
+涉及定制应用页面、菜单、深链或宿主依赖时，读[定制隔离](../../docs/03.design/contracts/core/dedicated-page-isolation.md)及[应用分层契约](../../docs/03.design/contracts/core/application-layer-contract.md)。

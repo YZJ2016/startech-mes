@@ -1,0 +1,7 @@
+---
+description: 取单、材料批量选择与跨页选择契约入口
+globs: kuaigeyun-mes/riveredge-frontend/src/**
+alwaysApply: false
+---
+
+涉及取单窗口、选择来源、材料批量选择或跨页选择时，读[取单窗口契约](../../docs/03.design/contracts/pc-ui/uni-pull-query.md)。

@@ -1,0 +1,7 @@
+---
+description: PC 业务单据、主数据及设置类新列表开发入口
+globs: kuaigeyun-mes/riveredge-frontend/src/apps/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+新建或大幅补全业务单据、主数据或设置类列表前，读[PC 开工门禁](../../docs/03.design/contracts/pc-ui/new-document-page.md)。

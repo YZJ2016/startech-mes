@@ -13,7 +13,7 @@ disable-model-invocation: false
 
 改 **KuaizhizaoReport / UniReport / `pages/**/reports/`** 时先读本 Skill。已完成：**销售 11 张**、**计划 3 张**、**采购 5 张**、**生产执行 9 张**、**质量管理 6 张**、**设备运维 15 张**、**仓储 6 张**、**绩效 2 张**。物流 / 售后无报表菜单，不建。
 
-业务单据列表（报价单/销售订单 UniTable）**不是**报表，复制图标与 StatusTag 仍走 [unitable-list](../unitable-list/SKILL.md)。
+报价单和销售订单等业务单据列表的复制图标与状态展示遵循 [UniTable 列表契约](../../../docs/03.design/contracts/pc-ui/unitable-list.md)。
 
 ## 唯一真源
 

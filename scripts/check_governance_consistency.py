@@ -35,6 +35,9 @@ ALLOWED_ROOT_DOC_DIRS = {
     "06.upstream-sync",
     "superpowers",
 }
+LEGACY_ROUTE_MARKER = "<!-- BEGIN GENERATED LEGACY ROUTES -->"
+ROUTE_HEADER = "| 标识 | 适用路径 | 场景 | 必读正文 |"
+DOC_LINK = re.compile(r"\[[^\]]+\]\(([^()#]+\.md)(?:#[^()]*)?\)")
 
 FORBIDDEN_RULE_PATTERNS = [
     (r"D:\\kuaigeyun-pro", "上游本机绝对路径 D:\\kuaigeyun-pro"),
@@ -170,7 +173,65 @@ def render_rules_index() -> str:
     for folder, desc in skills:
         out.append(f"| `{folder}` | [`.agents/skills/{folder}/SKILL.md`](../.agents/skills/{folder}/SKILL.md) | {desc} |")
     out.append("")
+    index = ROOT / "docs" / "00.rules-index.md"
+    if index.is_file():
+        existing = read_text(index)
+        if LEGACY_ROUTE_MARKER in existing:
+            prefix = existing.split(LEGACY_ROUTE_MARKER, 1)[0]
+            return prefix + LEGACY_ROUTE_MARKER + "\n\n" + "\n".join(out)
     return "\n".join(out)
+
+
+def check_markdown_routes(rep: Reporter, root: Path, text: str) -> None:
+    """核对已切换到普通 Markdown 的正式路由及 Cursor 适配器。"""
+    sec = "markdown-routes"
+    route_text = text.split(LEGACY_ROUTE_MARKER, 1)[0]
+    if ROUTE_HEADER not in route_text:
+        rep.err(sec, "缺少 Markdown 路由表")
+        return
+    rows = route_text.split(ROUTE_HEADER, 1)[1].lstrip("\n").splitlines()[1:]
+    seen: set[str] = set()
+    for row in rows:
+        if not row.startswith("|"):
+            break
+        fields = [field.strip() for field in row.strip("|").split("|")]
+        if len(fields) != 4 or not all(fields):
+            rep.err(sec, f"路由必须包含四列: {row}")
+            continue
+        key, scope, _, required = fields
+        if not re.fullmatch(r"[a-z0-9-]+", key):
+            rep.err(sec, f"无效路由标识: {key}")
+            continue
+        if key in seen:
+            rep.err(sec, f"重复路由标识: {key}")
+        seen.add(key)
+        if scope != "全局":
+            for pattern in re.split(r",(?=[^{}]*(?:\{|$))", scope):
+                prefix = re.split(r"[*?\[\{]", pattern.strip(), maxsplit=1)[0].rstrip("/")
+                if not prefix or not (root / prefix).resolve().is_relative_to(root) or not (root / prefix).exists():
+                    rep.err(sec, f"{key} 路由范围不存在: {pattern}")
+        targets = {(root / "docs" / link).resolve() for link in DOC_LINK.findall(required)}
+        if not targets or any(not path.is_relative_to(root / "docs") or not path.is_file() for path in targets):
+            rep.err(sec, f"{key} 必读正文不存在或不在外层 docs: {required}")
+        adapter = root / ".cursor" / "rules" / f"{key}.mdc"
+        if not adapter.is_file():
+            continue
+        adapter_text = read_text(adapter)
+        fm = re.match(r"^---\n(.*?)\n---\n", adapter_text, re.DOTALL)
+        if not fm:
+            rep.err(sec, f"{key} Cursor 适配器缺少 frontmatter")
+            continue
+        adapter_scope = (
+            "全局" if _extract_frontmatter_field(fm[1], "alwaysApply") == "true"
+            else _extract_frontmatter_field(fm[1], "globs")
+        )
+        if scope != adapter_scope:
+            rep.err(sec, f"{key} Cursor 适配范围不一致")
+        links = {(adapter.parent / link).resolve() for link in DOC_LINK.findall(adapter_text[fm.end():])}
+        if links != targets:
+            rep.err(sec, f"{key} Cursor 适配正文不一致")
+    if not seen:
+        rep.err(sec, "Markdown 路由表没有有效条目")
 
 
 def check_entrypoints(rep: Reporter) -> None:
@@ -181,14 +242,13 @@ def check_entrypoints(rep: Reporter) -> None:
         ROOT / "GEMINI.MD",
         ROOT / "docs" / "00.doc-map.md",
         ROOT / "docs" / "00.rules-index.md",
-        KM / "AGENTS.md",
     ]
     for p in required:
         if not p.is_file():
             rep.err(sec, f"缺失必需入口文件: {p.relative_to(ROOT)}")
 
-    # Project must always be opened from root; forbid redundant CLAUDE.md / GEMINI.md in kuaigeyun-mes
-    for redundant in ("CLAUDE.md", "GEMINI.md"):
+    # Project instructions are loaded from the outer workspace root.
+    for redundant in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"):
         if (KM / redundant).exists():
             rep.err(sec, f"主仓不应保留冗余入口 kuaigeyun-mes/{redundant}（项目统一从外层根仓打开）")
 
@@ -218,16 +278,6 @@ def check_entrypoints(rep: Reporter) -> None:
             rep.err(sec, "外层 AGENTS.md 未指向外层同步脚本 scripts/sync_upstream_audit.py")
         if "`.tmp/`" not in txt:
             rep.err(sec, "外层 AGENTS.md 未声明唯一临时工作目录 `.tmp/` 规范")
-
-    km_agents = KM / "AGENTS.md"
-    if km_agents.is_file():
-        txt = read_text(km_agents)
-        if "../AGENTS.md" not in txt:
-            rep.err(sec, "主仓 kuaigeyun-mes/AGENTS.md 缺少指向外层 ../AGENTS.md 的反指声明")
-        if "../docs/00.doc-map.md" not in txt:
-            rep.err(sec, "主仓 kuaigeyun-mes/AGENTS.md 缺少指向外层 ../docs/00.doc-map.md 的索引指针")
-        if "<!-- aoci:begin -->" not in txt or "<!-- aoci:end -->" not in txt:
-            rep.err(sec, "主仓 kuaigeyun-mes/AGENTS.md 缺少完整 AOCI 标记块")
 
 
 def check_cursor_rules(rep: Reporter) -> None:
@@ -289,6 +339,7 @@ def check_cursor_rules(rep: Reporter) -> None:
     if rules_index.is_file():
         expected = render_rules_index()
         actual = read_text(rules_index).replace("\r\n", "\n")
+        check_markdown_routes(rep, ROOT, actual)
         if actual != expected:
             rep.err(
                 sec,
