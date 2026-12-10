@@ -3,22 +3,4 @@ description: 用户可见修复/功能完成后必须计入工作台更新日志
 alwaysApply: true
 ---
 
-# 平台更新日志（必做）
-
-完成一项**用户可见**的修复、优化或功能后，须同步计入工作台更新日志，禁止漏记或攒到会话结束才写。
-
-## 唯一路径
-
-| 步骤 | 真源 |
-| --- | --- |
-| 通用记录 | `kuaigeyun-mes/riveredge-frontend/src/pages/system/dashboard/platformUpdateLog.ts` 的 `PLATFORM_UPDATE_LOG_GENERAL` **头部**追加 |
-| 文案 | 仅 `riveredge-frontend/src/locales/zh-CN.ts`：`pages.dashboard.updateLog.entries.{id}.title` / `.description` |
-| type | `fix` / `improvement` / `feature` / `major` / `security`（与改动性质一致） |
-
-## 禁止
-
-- 只改代码不写日志（针对用户可见功能/修复）
-- 默认顺带改其它 locale（见 `i18n-zh-cn-only.mdc`）
-- 把客户公司名、定制客户专属变动或无用户感知的内部重构写入通用更新日志（见 `generic-product-no-customer-brand.mdc`）
-
-同一会话连续多项修复：**每项做完即追加一条**，勿合并成含糊总述（除非用户明确要求合并为一条 major）。
+完成用户可见的修复或功能后读[开发与交付](../../docs/05.manuals/08.development-delivery.md)。

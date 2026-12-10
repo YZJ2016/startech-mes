@@ -1,15 +1,6 @@
----
-name: kuaioa
-description: >-
-  RiverEdge PC 轻办公 (kuaioa) 页面建设契约：列表壳、审批单据、审计人名、工作台。
-  Use when creating or editing kuaioa pages, fixing 更新时间人名-/审批按钮/ComingSoon,
-  or scaffolding 请假/公告/用章/制造协同/办公中心.
-disable-model-invocation: false
----
-
 # 轻办公 (kuaioa) 页面建设
 
-新建轻办公页或治理列表时，按场景读取 [UniTable 列表](../../../docs/03.design/contracts/pc-ui/unitable-list.md)、[业务单据抽屉](../../../docs/03.design/contracts/pc-ui/document-detail-drawer.md)或[基础资料抽屉](../../../docs/03.design/contracts/pc-ui/master-data-detail-drawer.md)。
+新建轻办公页或治理列表时，按场景读取 [UniTable 列表](../../pc-ui/unitable-list.md)、[业务单据抽屉](../../pc-ui/document-detail-drawer.md)或[基础资料抽屉](../../pc-ui/master-data-detail-drawer.md)。
 
 **样板**：`apps/kuaioa/pages/approval/form-requests`（审批 lifecycle）、`apps/kuaioa/components/KuaioaCrudListPage.tsx`（唯一列表壳）。
 
@@ -38,7 +29,7 @@ disable-model-invocation: false
 | 详情审批 | 壳 `auditWorkflow` 时抽屉 `extra` 挂 `UniWorkflowActions` | 只能列表行审批 |
 | 深链详情 | URL `?id=` → 壳自动开详情抽屉 | 独立详情路由 |
 | 二次操作 | `extraActions.deferSuccess` + 业务 Modal（如资产领用） | `window.prompt` |
-| 办公中心 | [模块中心契约](../../../docs/03.design/contracts/pc-ui/module-center.md) | `ListPageTemplate` + 裸 Statistic/Card |
+| 办公中心 | [模块中心契约](../../pc-ui/module-center.md) | `ListPageTemplate` + 裸 Statistic/Card |
 
 ---
 
@@ -140,7 +131,6 @@ Phase 1 已交付的才进 `manifest.json` 菜单；**未规划短期做的模�
 | 状态 | 模块 |
 |------|------|
 | 已交付 | 办公中心、审批模板/自定义申请、制造协同三单、请假/公告/用章、**费用报销单**、人事培训/上岗证、证照、固定资产、**员工档案/入离职明细**、**月度考勤（含导出与入离职提示）**、**生活费预支/奖励/工资结算（含导入/产线分摊/最低工资提示）/生活费发放表**、**节日福利/年度统计/个人工资明细**、**岗位补贴/最低工资**、**技能管理、车间计薪**（自快制造迁入） |
-| 分期中 | 权限码彻底收口（`kuaioa:payroll:export` 等待角色同步） |
 | 暂缓/不做 | 会议管理、车辆管理、手机工作台 |
 
 **与快制造边界**：假期/班次/班次排班/工作日历留在快制造「排班管理」；技能与计薪菜单只在轻办公人事挂入口。旧 URL `/apps/kuaizhizao/performance/{skills|…}` 重定向到 `/apps/kuaioa/hr/…`。
@@ -153,16 +143,17 @@ Phase 1 已交付的才进 `manifest.json` 菜单；**未规划短期做的模�
 
 | 项 | 说明 | 状态 |
 |----|------|------|
-| 工作台布局 | 指标卡 + 快捷入口 + 事项瀑布流，走[模块中心契约](../../../docs/03.design/contracts/pc-ui/module-center.md) | 已做 |
+| 工作台布局 | 指标卡 + 快捷入口 + 事项瀑布流，走[模块中心契约](../../pc-ui/module-center.md) | 已做 |
 | 工作台证照到期 | 聚合 `licenses/expiring` + `work-licenses/expiring` | 已做 |
 | 工作台待办跳转 | 待审总数 → `/personal/tasks`；我提交的 → 实体列表 | 已做 |
 | 证照列表到期筛选 | 列表页 `expiringListFn` + `?scope=expiring` | 已做 |
 | 审批待办深链 | 工作台点单条 → `buildKuaioaDocListUrl` + `?id=` 开抽屉 | 已做 |
-| 制造协同来源单号链 | source_doc_no 跳转快制造单据 | 待做 |
 
 ---
 
-## 一期建设清单（Phase 1）
+## 新模块交页清单
+
+上表已交付模块不再用本清单表示缺口。新建轻办公模块时按下列步骤交页。
 
 ```
 - [ ] 后端：models + 迁移含审计四字段 + orm_models 注册

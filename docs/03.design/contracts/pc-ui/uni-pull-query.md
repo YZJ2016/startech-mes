@@ -101,7 +101,7 @@
 
 | 文案 | 真源 | 禁止 |
 |------|------|------|
-| 壳（搜索/范围/已选/跨页/清除） | `components.uniPullQuery.*` 进 `zh-CN`（遵循 `i18n-zh-cn-only.mdc`） | 页面硬编码中文 |
+| 壳（搜索/范围/已选/跨页/清除） | `components.uniPullQuery.*` 进 `zh-CN`（遵循[产品语言](../../core/product-language.md)） | 页面硬编码中文 |
 | 防重提示 / 可取单原因 | `*CapabilityReasonMessage(reason, t)` | 直接渲染 `capabilities.*.reason` |
 | 单据/审核状态 | `renderPullQueryDocStatus` / `renderPullQueryReviewStatus`（内部走 `globalLifecycleI18n`） | 裸 `status` 列；`PULL_STATUS_I18N` 等页面 map |
 | 后端 reason 码 | `CAPABILITY_REASON_MESSAGES` → 同步 `useDocumentCapabilities` 对应 map + `zh-CN` `app.kuaizhizao.*.capability.{code}` | map 漏码导致界面露出 `quotation.convert_sales_review.linked_contract` 这类裸码 |
@@ -115,7 +115,7 @@
 - 状态/审核状态列走 `renderPullQueryDocStatus` / `renderPullQueryReviewStatus`；无裸 `CONFIRMED`/`CLOSED` 英文码。
 - 「选择产品」同样有预览条与仅本页/跨页；BOM/来源是徽章，无强制横滚。
 - 可取单列走 `renderPullCapabilityTag`；壳默认 `PULL_QUERY_WIDTH`，不要再写死 `scroll.x`（报工取工序除外）。
-- 新文案已进 `zh-CN` 的 `components.uniPullQuery.*`（遵循 `.cursor/rules/i18n-zh-cn-only.mdc`）。
+- 新文案已进 `zh-CN` 的 `components.uniPullQuery.*`（遵循[产品语言](../../core/product-language.md)）。
 - 防重提示列：后端新增 reason 已进对应 `*CAPABILITY_REASON_MESSAGES` 与 `zh-CN` `*.capability.*`；页面没有直接渲染 `capabilities.*.reason`。
 - 可加载列表：`pagePullCandidates(rows, scope, page, pageSize, isSelectable)` + `isRowDisabled: !isSelectable`；不要再传 `pullable_only` 当第二套筛选。
 - 来源筛选项 / 仓库：`loadPullSourceReferenceOptions` / `loadPullWarehouseReferenceOptions`；候选 API `require_read_or_display`；无直调来源 list 逼开「查看」。

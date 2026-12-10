@@ -140,7 +140,7 @@
 
 研发（kuaiplm）样板：`apps/kuaiplm/pages/rd-projects` + `utils/plmListPresentation.tsx`（研发项目编号名称叠列 + 阶段进度色条，对齐交付项目；变更/Phase2 业务列不叠、StatusTag + `key: lifecycle`；项目用 UniLifecycle；见 reference「快研发列表」）。
 
-办公（kuaioa）样板：`apps/kuaioa/components/KuaioaCrudListPage` + `utils/oaListPresentation.tsx` + Skill `.agents/skills/kuaioa/SKILL.md`（壳统一 align/徽章/审计叠列/UniWorkflowActions；审批 lifecycle；台账 MarkerTag）。
+办公（kuaioa）样板：`apps/kuaioa/components/KuaioaCrudListPage` + `utils/oaListPresentation.tsx` + [轻办公契约](../apps/kuaioa/office-contract.md)（壳统一 align/徽章/审计叠列/UniWorkflowActions；审批 lifecycle；台账 MarkerTag）。
 
 报表（kuaireport）样板：`apps/kuaireport/pages/ReportCenter` + `utils/reportListPresentation.tsx`（发布态 StatusTag + lifecycle；分类 MarkerTag；全链路壳 align；见 reference「快报表列表」）。
 
@@ -155,3 +155,48 @@ AI（kuaiai）样板：`apps/kuaiai/pages/knowledge` + `utils/aiListPresentation
 - persistence id 已 bump，避免旧列宽缓存掩盖修复。
 - 未改布局引擎「余量无上限灌首列」；未对单页抬 `uniTablePrimaryFlexMaxWidth` 当补丁。
 - 改过操作列：有实测数据支撑（不是估的），且页面没留 `directMax` / 手写图标文案 / `data-action-priority`。
+
+## 行缓存
+
+报错「所选记录不在当前列表」的根因几乎总是：**在 `request` 里写入行缓存，被 `prefetchNextPage` 用下一页数据覆盖**。
+
+## 唯一路径
+
+| 用途 | 真源 | 禁止 |
+|---|---|---|
+| 当前展示页行数据（下推/批量/选中解析） | `onTableDataChange` | 在 `request` 内写 `tableRowsRef` / `listRowsRef` / `setTableRows` |
+| 列表网络取数 | `request`（可被 prefetch 调用） | 用 prefetch 结果覆盖「当前页」缓存 |
+| 预取意图 | `request(..., meta)` 且 `meta.purpose === 'prefetch'` | 把 prefetch 当展示页副作用入口 |
+
+`enableRowSelection={viewType !== 'detailTable'}` 的单据列表：订单视图下 `onTableDataChange` 写入头表行即可；明细视图通常无勾选。
+
+## 正确示例
+
+```tsx
+// request：只返回 data，不写行缓存
+request={async (params, sort, filter, search) => {
+  const res = await api.list(...)
+  return { data: res.items, success: true, total: res.total }
+}}
+onTableDataChange={(rows) => {
+  tableRowsRef.current = rows
+}}
+```
+
+## 错误示例
+
+```tsx
+request={async (...) => {
+  const items = ...
+  tableRowsRef.current = items // ❌ prefetch 下一页会冲掉当前页
+  return { data: items, success: true, total }
+}}
+```
+
+## 自检
+
+改 UniTable 列表的下推/批量前：搜索该页是否还有 `tableRowsRef.current =` / `listRowsRef.current =` 出现在 `request` 回调内。
+
+```bash
+cd riveredge-frontend && python scripts/scan_unitable_row_cache.py --fail-on high
+```

@@ -1,15 +1,3 @@
----
-name: dashboard-visual
-description: >-
-  MES 制造业大屏（kuaireport）装饰物料的视觉设计标准。定义 5 套工业风外观
-  （切角 / 角标 / 导轨 / 模块 / 斜切）及其在标题条、线框按钮、指标卡框、
-  图表边框、表格边框上的成套表现，并规定模数、允许斜率、墨阶、构图与动效。
-  Use when creating or editing any SVG material, decoration, appearance set,
-  theme token or CSS under apps/kuaireport/materials/ and
-  apps/kuaireport/components/widgets/.
-disable-model-invocation: false
----
-
 # MES 大屏视觉规范
 
 服务对象是**制造业车间大屏**：产线看板、设备状态、质量与产能。风格取**工业风 / 科技风**，参照设备面板、机架铭牌、机加工件、仪表取景框，而不是游戏 UI。
@@ -288,6 +276,5 @@ B 端严肃命名：**组件名 = 用途，变体名 = 母题形态**。不用�
 
 ## 相关规范
 
-- 禁止兜底补丁：`.cursor/rules/no-fallback-patches.mdc`
-- 禁止投机取巧：`.cursor/rules/no-speculative-shortcuts.mdc`
-- 禁止间隔号：`.cursor/rules/no-middle-dot-separator.mdc`
+- 禁止兜底补丁和投机取巧：[开发与交付](../../../../05.manuals/08.development-delivery.md)
+- 禁止间隔号：[产品语言](../../core/product-language.md)

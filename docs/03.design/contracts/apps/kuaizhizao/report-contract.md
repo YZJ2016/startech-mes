@@ -1,19 +1,8 @@
----
-name: kuaizhizao-report
-description: >-
-  RiverEdge PC 快制造系统自带报表（KuaizhizaoReport / UniReport）规范化契约：
-  中国式严肃账表、筛选进功能区、禁止颜色徽章与报表复制按钮、明细一行一物料、
-  菜单用语跟项目、i18n（默认 zh-CN）。Use when creating or editing kuaizhizao reports /
-  销售报表 / 订单明细表 / UniReport / KuaizhizaoReport, or fixing 报表彩标 /
-  职员销汇总 / 筛选占高 / 报表复制图标.
-disable-model-invocation: false
----
-
 # 快制造系统自带报表
 
-改 **KuaizhizaoReport / UniReport / `pages/**/reports/`** 时先读本 Skill。已完成：**销售 11 张**、**计划 3 张**、**采购 5 张**、**生产执行 9 张**、**质量管理 6 张**、**设备运维 15 张**、**仓储 6 张**、**绩效 2 张**。物流 / 售后无报表菜单，不建。
+改 **KuaizhizaoReport / UniReport / `pages/**/reports/`** 时先读本文。已完成：**销售 11 张**、**计划 3 张**、**采购 5 张**、**生产执行 9 张**、**质量管理 6 张**、**设备运维 15 张**、**仓储 6 张**、**绩效 2 张**。物流 / 售后无报表菜单，不建。
 
-报价单和销售订单等业务单据列表的复制图标与状态展示遵循 [UniTable 列表契约](../../../docs/03.design/contracts/pc-ui/unitable-list.md)。
+报价单和销售订单等业务单据列表的复制图标与状态展示遵循 [UniTable 列表契约](../../pc-ui/unitable-list.md)。
 
 ## 唯一真源
 
@@ -37,7 +26,7 @@ disable-model-invocation: false
 | 内部 id | 不展示、不导出给人看 | 已选芯片 / 列值回退 `id` |
 | 菜单名 | 项目用语 + i18n `app.kuaizhizao.menu.reports.*`（默认只补 `zh-CN`） | 「职员」「销汇总」缩写；间隔号 |
 | 人列 | 「销售人员」 | 职员 / 销售人 |
-| 列文案 | `app.kuaizhizao.reports.*` 进 `zh-CN`（遵循 `i18n-zh-cn-only.mdc`） | 只写 `defaultValue` |
+| 列文案 | `app.kuaizhizao.reports.*` 进 `zh-CN`（遵循 [产品语言](../../core/product-language.md)） | 只写 `defaultValue` |
 
 ## 表体限高（唯一源）
 
@@ -172,7 +161,7 @@ disable-model-invocation: false
 - [ ] 2. 明细？→ 后端 join 行项目；禁止只出头表当「明细表」
 - [ ] 3. 列：无 Tag/Progress/copyable/copyableCodeColumn；状态无 valueEnum.status。单号靠 UniReport `skipLinkedDocumentLink`，页面不设 copyable 不够
 - [ ] 4. 后端 .values / 聚合与 dataIndex 对齐；导出同一查询
-- [ ] 5. 新 key 进 `zh-CN`（遵循 `.cursor/rules/i18n-zh-cn-only.mdc`，仅用户明确要求时同步其余语种）
+- [ ] 5. 新 key 进 `zh-CN`（遵循 [产品语言](../../core/product-language.md)，仅用户明确要求时同步其余语种）
 - [ ] 6. bump columnPersistenceId
 ```
 

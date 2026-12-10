@@ -117,9 +117,25 @@ def render_rules_index() -> str:
         else:
             groups["other"].append(item)
 
+    tracked_skills: set[str] = set()
+    try:
+        listed = subprocess.run(
+            ["git", "ls-files", "-z", "--", ".agents/skills"],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+        )
+        for rel in listed.stdout.decode("utf-8", errors="replace").split("\0"):
+            if rel.replace("\\", "/").endswith("/SKILL.md"):
+                tracked_skills.add(rel.replace("\\", "/"))
+    except OSError:
+        tracked_skills = set()
+
     skills: list[tuple[str, str]] = []
     if skills_dir.is_dir():
         for sk in sorted(skills_dir.glob("*/SKILL.md")):
+            if sk.relative_to(ROOT).as_posix() not in tracked_skills:
+                continue
             txt = read_text(sk)
             m = re.match(r"^---\r?\n(.*?)\r?\n---", txt, re.DOTALL)
             fm = m.group(1) if m else ""
@@ -135,7 +151,7 @@ def render_rules_index() -> str:
     out: list[str] = [
         "# 跨工具规则与 Skills 路由索引（自动生成）",
         "",
-        "> **AUTO-GENERATED — 禁止手改**：由 `python scripts/check_governance_consistency.py --sync-rules-index` 从 `.cursor/rules/*.mdc` 与 `.agents/skills/*/SKILL.md` 自动生成。",
+        "> **AUTO-GENERATED — 禁止手改**：由 `python scripts/check_governance_consistency.py --sync-rules-index` 从 `.cursor/rules/*.mdc` 与已跟踪的 `.agents/skills/*/SKILL.md` 自动生成。未跟踪的本地副本不进入本索引。",
         "> **多工具使用方式**：",
         "> - **Cursor**：自动按 `globs` / `alwaysApply` 加载 `.cursor/rules/*.mdc`，并原生自动发现 `.agents/skills/`。",
         "> - **Antigravity / Codex**：原生自动发现 `.agents/skills/`；修改 `kuaigeyun-mes/` 代码前，请按下方分组读取命中改动目录的 `.cursor/rules/*.mdc` 原文。",
@@ -207,8 +223,18 @@ def check_markdown_routes(rep: Reporter, root: Path, text: str) -> None:
         seen.add(key)
         if scope != "全局":
             for pattern in re.split(r",(?=[^{}]*(?:\{|$))", scope):
-                prefix = re.split(r"[*?\[\{]", pattern.strip(), maxsplit=1)[0].rstrip("/")
-                if not prefix or not (root / prefix).resolve().is_relative_to(root) or not (root / prefix).exists():
+                head = re.split(r"[*?\[\{]", pattern.strip(), maxsplit=1)[0]
+                prefix = head.rstrip("/")
+                if not prefix:
+                    rep.err(sec, f"{key} 路由范围不存在: {pattern}")
+                    continue
+                if head.endswith("/"):
+                    candidate = root / prefix
+                elif re.search(r"[*?\[\{]", pattern):
+                    candidate = (root / prefix).parent
+                else:
+                    candidate = root / prefix
+                if not candidate.resolve().is_relative_to(root) or not candidate.exists():
                     rep.err(sec, f"{key} 路由范围不存在: {pattern}")
         targets = {(root / "docs" / link).resolve() for link in DOC_LINK.findall(required)}
         if not targets or any(not path.is_relative_to(root / "docs") or not path.is_file() for path in targets):

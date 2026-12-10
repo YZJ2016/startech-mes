@@ -28,7 +28,7 @@ disable-model-invocation: false
 | **merge-file 盲合 / 冲突未验强推** | `git merge-file` 用前必验 base（`theirs==base` 会静默丢上游增量）；历史 `deferred` 再入 scope 必对 `gitee/develop` tip **全量比对**；冲突密集批次（单文件 ≥5 冲突块或多文件服务层冲突）在 `pyflakes` + 上游测试通过前**禁止推送 origin**（SOP §4.5） |
 | **迁移续连续号** | 上游迁移落地统一重映射 **14 位时间戳**首段且大于 `migrations/models/` 已有最大时间戳；已在库 `aerich` 记录过的文件名永不改 |
 | **对照仓越界** | `kuaigeyun-aoci/`、`kuaigeyun-dist/` 只读评估：禁止 cherry-pick 进 `kuaigeyun-mes/`、禁止覆盖本地 `.aoci/`、禁止用上游 dist 替代本机构建；`riveredge-frontend/dist/` 不入库 |
-| **批量 codemod / 五禁** | 禁脚本批量摘取、禁补丁/兼容/映射/兜底/猜测（`.cursor/rules/no-batch-codemod.mdc`、`no-fallback-patches.mdc`）；整取/移植必须保留本地硬化 |
+| **批量 codemod / 五禁** | 禁脚本批量摘取、禁补丁/兼容/映射/兜底/猜测（[开发与交付](../../../docs/05.manuals/08.development-delivery.md)）；整取/移植必须保留本地硬化 |
 | **临时产物乱落** | 预审 diff 包、三方合并中间文件、一次性脚本只落外层 `.tmp/`；禁止散建 `.sync*`/`.review*`，禁止把一次性脚本提交进 `scripts/` |
 | **假清零提交序 / 越权推送** | 禁止先提交根仓台账再改/回滚主仓代码；禁止先 `compact` 再忘推 `台账.md` 水位；远端推送仅在用户明确要求时执行 |
 

@@ -1,22 +1,9 @@
----
-name: kuaiplm-lab-document
-description: >-
-  RiverEdge 快研发实验委托（lab-request）联调优化注意点与下一页清单：表单字段分组、
-  字典下拉不闪码、交付开关位序、报告草稿可空文件、行操作/徽章/撤销回草稿、
-  funide-oa 使用说明结构。Use when editing kuaiplm lab-requests / lab-board /
-  编制报告 / 实验委托, or scaffolding the next funide-oa L3x page after L30,
-  or when user mentions 委托类型闪英文、保存草稿要上传、开关字段顺序、
-  委托人默认当前用户、MarkerTag 全灰.
-disable-model-invocation: false
----
-
 # 快研发实验类单据（lab-request 试点）
 
-做 **实验委托 / 待检看板 / 编制报告**，或 **funide-oa 下一页（L31+）** 时先读本 Skill。  
-列表和抽屉从[规则路由](../../../docs/00.rules-index.md)进入，同时读取 [FormModal 契约](../../../docs/03.design/contracts/pc-ui/form-modal.md)与[新单据流程](../new-document-page/SKILL.md)。本 Skill 记录实验单据联调要点。
+做 **实验委托 / 待检看板 / 编制报告** 时先读本文。  
+列表和抽屉从[规则路由](../../../../00.rules-index.md)进入，同时读取 [FormModal 契约](../../pc-ui/form-modal.md)与[新单据流程](../../../../../.agents/skills/new-document-page/SKILL.md)。本文记录实验单据联调要点。客户实施说明留在客户目录，不写入本契约。
 
-**样板页**：`apps/kuaiplm/pages/lab-requests/index.tsx`  
-**使用说明样板**：`.custom/funide-oa/8.使用说明/01-研发电子/L30-研发委托实验.md`
+**样板页**：`apps/kuaiplm/pages/lab-requests/index.tsx`
 
 ---
 
@@ -35,7 +22,6 @@ disable-model-invocation: false
 - [ ] 10. 非状态徽章 MarkerTag filled + 有区分色；流程态 StatusTag solid 右固定
 - [ ] 11. 行操作序与文案走 uni-action 目录；报告类：编制 → 提交 → 批准…
 - [ ] 12. 用户可见改动写 platformUpdateLog + 仅 zh-CN
-- [ ] 13. funide 项收工写 8.使用说明（需求原文 / 模板原文 / 操作步骤 / 用户反馈）
 ```
 
 ---
@@ -122,37 +108,23 @@ disable-model-invocation: false
 
 ---
 
-## funide-oa 使用说明（收工必写）
-
-路径：`.custom/funide-oa/8.使用说明/{部门}/L{行}-{短名}.md`  
-复制 `_模板/单功能使用说明模板.md`，并保证用户要的四块齐全：
-
-1. **需求原文**（second_edition / 3.1 / 部门 PRD 摘录，可表格式）  
-2. **模板原文**（客户资料路径 + 原文照录；缺样张写明）  
-3. **当前项目操作步骤**（菜单路径 + 角色分节）  
-4. **用户反馈**（确认勾选 + 反馈表 + 自由补充）  
-
-禁止标题用间隔号「·」。建设计划「确认」列真源见 `7.开发计划/26.9.1-四部门逐行建设计划-v1.0.md`。
-
----
-
 ## 平台更新日志
 
 每项用户可见改动：`platformUpdateLog.ts` 头部一条 + 仅 `zh-CN` `pages.dashboard.updateLog.entries.{id}.*`。  
-禁止把 HaoliGO / DocToolkit 写入本日志。
+禁止把客户公司名或客户代号写入本日志。
 
 ---
 
 ## 与总契约的边界
 
-| 已有 Skill | 本 Skill 不重复 |
-|------------|----------------|
-| unitable-list | 三桶列宽、scroll.x、操作列实测 |
-| form-modal | grid/Alert/明细裁切、备注启用竖序总规则 |
-| new-document-page | 审计人名、工具栏「新建XXX」、选中开抽屉 |
-| no-fallback-patches | 读侧补丁 / alias / 双路径 |
+| 已有正文 | 本文不重复 |
+|------------|------------|
+| [UniTable 列表](../../pc-ui/unitable-list.md) | 三桶列宽、scroll.x、操作列实测 |
+| [FormModal](../../pc-ui/form-modal.md) | grid/Alert/明细裁切、备注启用竖序总规则 |
+| [新单据流程](../../../../../.agents/skills/new-document-page/SKILL.md) | 审计人名、工具栏「新建XXX」、选中开抽屉 |
+| [开发与交付](../../../../05.manuals/08.development-delivery.md) | 读侧补丁、alias、双路径 |
 
-本 Skill **只补**：字典首帧、报告草稿策略、开关分组、funide 说明书、实验委托样板路径。
+本文只补：字典首帧、报告草稿策略、开关分组、实验委托样板路径。
 
 ---
 
@@ -167,4 +139,4 @@ disable-model-invocation: false
 | 原因用浏览器 prompt | Modal |
 | 徽章全灰 | 类型/优先级分色 MarkerTag |
 | 说明字段改 ProFormText | `TextArea` `rows:1` |
-| 只改代码不写使用说明 | Lxx md 四段结构 |
+| 只改代码不写更新日志 | 用户可见改动写入平台更新日志 |

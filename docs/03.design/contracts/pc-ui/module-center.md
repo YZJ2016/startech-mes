@@ -97,7 +97,7 @@
 - [ ] 1. 壳：ModuleCenterLayout（kpiRow + shortcutRow + actionRow）
 - [ ] 2. 指标：ModuleKpiRow；快捷：ModuleShortcutGrid（权限能进的入口）
 - [ ] 3. 事项：按 cards.md 目录选卡并一律挂载；ModuleActionMasonry 声明序
-- [ ] 4. i18n 默认只补 `zh-CN`（见 `.cursor/rules/i18n-zh-cn-only.mdc`）；禁止间隔号；菜单称「中心」不称「看板」
+- [ ] 4. i18n 默认只补 `zh-CN`（见[产品语言](../../core/product-language.md)）；禁止间隔号；菜单称「中心」不称「看板」
 - [ ] 5. 不写角色 home_path
 - [ ] 6. 新卡只吃页面已有数据或现有列表 API；无接口只写 cards.md 不写假卡
 ```

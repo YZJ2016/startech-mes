@@ -14,7 +14,7 @@
 | 审计叠列 | `.../pages/shared/documentAuditColumns.tsx` |
 | 行操作目录 | `riveredge-frontend/src/components/uni-action/`（`actionCatalog.ts` 文案+排序 / `actionText.ts` kind+profile / `normalize.tsx` 图标 / `overflow.tsx` 直出折叠） |
 | E2E 会话 | `riveredge-frontend/e2e/helpers/session.ts`（`STORAGE_STATE_PATH`；dev 8100 + 后端 8200） |
-| 行缓存契约 | `.cursor/rules/unitable-row-cache.mdc` |
+| 行缓存契约 | [UniTable 列表](unitable-list.md)「行缓存」 |
 
 ## 物流管理列表
 
@@ -99,7 +99,7 @@
 
 路径：`apps/kuaioa/pages/{approval,hr,compliance,assets,collaboration}/**`（均经 `components/KuaioaCrudListPage`）
 
-细则 Skill：`.agents/skills/kuaioa/SKILL.md`
+细则：[轻办公契约](../apps/kuaioa/office-contract.md)
 
 - 共享展示：`utils/oaListPresentation.tsx`；壳内 `buildDocumentAuditColumns` + `onTableDataChange`
 - **特判**：业务列不堆叠；`statusPresentation`：`lifecycle`（审批单 → StatusTag 右固）| `marker`（台账 → MarkerTag）

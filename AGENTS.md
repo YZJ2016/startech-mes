@@ -1,6 +1,6 @@
 # AGENTS.md
 
-改代码或配置前先读本文件。**整个项目必须从本根仓打开，禁止直接以 `kuaigeyun-mes/` 等子仓作为工作区打开**。外层根仓（本文所在 Git，`main`）统一管理项目约束、`.cursor/rules/*.mdc`（业务契约规则，按 `kuaigeyun-mes/...` 路径触发）、`.agents/skills/`（开放标准业务 Skills，Cursor / Antigravity / Codex 原生发现）、工程文档与上游同步台账/脚本；长期开发的业务主仓是独立 Git 仓库 `kuaigeyun-mes/`（父仓 `.gitignore` 排除，禁止把子仓文件提交进父仓）。细则以对应设计/缺口/规则为准，不要在本文件展开决策表。
+改代码或配置前先读本文件。**整个项目必须从本根仓打开，禁止直接以 `kuaigeyun-mes/` 等子仓作为工作区打开**。外层根仓（本文所在 Git，`main`）统一管理项目约束、现行契约、`.cursor/rules/*.mdc`（按路径触发并指向契约）、确有独立流程的 `.agents/skills/`、工程文档与上游同步台账/脚本；长期开发的业务主仓是独立 Git 仓库 `kuaigeyun-mes/`（父仓 `.gitignore` 排除，禁止把子仓文件提交进父仓）。细则以对应设计/缺口/规则为准，不要在本文件展开决策表。
 
 > **多工具兼容协议**：修改 `kuaigeyun-mes/` 代码前先查阅[规则路由](docs/00.rules-index.md)，按路径和场景读取命中的 Markdown 正文；尚未迁移的主题继续按兼容索引读取对应规则。Cursor 的自动触发入口位于 `.cursor/rules/`。
 
@@ -58,7 +58,7 @@
 | 目录 / 文件 | 用途 | 不能写什么 |
 | --- | --- | --- |
 | `docs/00.doc-map.md` | 跨仓约束与文档总索引（连接外层、主仓与对照仓） | 不写长篇正文或流水台账 |
-| `docs/00.rules-index.md` | 跨工具规则与 Skills 自动路由表（供 Antigravity / Codex / Devin 检索 `.cursor/rules/*.mdc` 与 `.agents/skills/`） | 禁止手改；增删改规则或 Skill 后由 `check_governance_consistency.py --sync-rules-index` 生成 |
+| `docs/00.rules-index.md` | 跨工具阅读路由。前半是正式四列表，后半兼容尚未迁移的规则 | 正式表与契约一起改；兼容段由 `--sync-rules-index` 生成 |
 | `docs/01.temlplates/` | 模板 | 不在模板里填某个需求的正文 |
 | `docs/02.requirements/` | 需求与缺口清单 | 不写实现步骤、验证记录 |
 | `docs/03.design/` | 调研与设计 | 不写可执行 task 清单 |
@@ -91,6 +91,10 @@ cd riveredge-backend && uv run pytest
 cd riveredge-frontend && npm run build
 ```
 
+## 编码纪律与产品边界
+
+改代码时遵守[开发与交付](docs/05.manuals/08.development-delivery.md)。先定位根因，禁止补丁、兼容、映射、兜底和猜测，禁止脚本批量改多文件，禁止用延时或重建掩盖生命周期问题。能力按通用产品交付，客户公司名不进入产品代码、权限码、菜单和更新日志。
+
 ## 交付
 
-改动聚焦，遵循 `.cursor/rules/karpathy-guidelines.mdc`。不夹带重构或依赖升级。未经授权不用 `git reset --hard` / `git checkout --` / 批量删除。交付列出修改文件、影响端、实际跑过的命令与结果、未验证项。日志、API、SSE、toast 不得暴露凭据、cipher 或内部路径。
+改动聚焦，不夹带重构或依赖升级。未经授权不用 `git reset --hard` / `git checkout --` / 批量删除。交付列出修改文件、影响端、实际跑过的命令与结果、未验证项。日志、API、SSE、toast 不得暴露凭据、cipher 或内部路径。用户可见改动按开发与交付手册写入更新日志。

@@ -28,8 +28,8 @@ disable-model-invocation: false
 | 详情抽屉 | [业务单据抽屉](../../../docs/03.design/contracts/pc-ui/document-detail-drawer.md) |
 | FormModal + 栅格提示框 / 明细表 | [FormModal 契约](../../../docs/03.design/contracts/pc-ui/form-modal.md) |
 | 权限 | [权限契约](../../../docs/03.design/contracts/core/permission-contract.md)和[职责分工](../../../docs/03.design/contracts/core/permission-responsibility.md) |
-| 时区 | `.cursor/rules/timezone-contract.mdc` |
-| 行缓存 | `.cursor/rules/unitable-row-cache.mdc` |
+| 时区 | [时区契约](../../../docs/03.design/contracts/core/timezone-contract.md) |
+| 行缓存 | [UniTable 列表](../../../docs/03.design/contracts/pc-ui/unitable-list.md)「行缓存」 |
 | 审计人名 | `apps/common/audit_actor.py`（`apply_create_audit` / `apply_update_audit` / `_audit_update_kwargs`） |
 
 样板优先抄：**报价单** `sales-management/quotations`、**销售合同** `sales-contracts`（工具栏/下推/批量/导出/打印）。  
