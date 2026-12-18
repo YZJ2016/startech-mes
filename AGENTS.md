@@ -45,7 +45,7 @@
 
 ## 上游同步（网站更新日志）
 
-执行 [upstream-sync](.agents/skills/upstream-sync/SKILL.md) 前完整阅读 [docs/06.upstream-sync/SOP.md](docs/06.upstream-sync/SOP.md)。上游开源仓已关闭；从快格云工作台右下角更新日志按日期取证，在外层 `docs/02.requirements/` 逐项对照本地覆盖，按用户要求在业务仓独立实现。先评估后动手，不得劣化现有功能，财务唯一落点 `kuaicaiwu`。
+通过 [upstream-sync](.agents/skills/upstream-sync/SKILL.md) 从快格云工作台右下角更新日志按日期采集并写入外层 `docs/02.requirements/`；仅在明确要求时按 [docs/06.upstream-sync/SOP.md](docs/06.upstream-sync/SOP.md) 核查本地覆盖。后续如需落地实现，按本文常规开发规范在业务仓独立实现，财务唯一落点 `kuaicaiwu`。
 
 原 Git 同步流程停用。[历史台账](docs/06.upstream-sync/台账.md)、文件级 TSV 与旧审计脚本只供回溯，不再落账或推进水位。
 
