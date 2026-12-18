@@ -4,7 +4,7 @@
 检查外层根仓（startech-mes）与业务主仓（kuaigeyun-mes）之间的：
 1. 跨仓入口指针与 AOCI 边界完整性
 2. 主仓 .cursor/rules/*.mdc 上游硬编码防回流、死 glob、断链 skill 引用与 frontmatter 规范
-3. 上游同步唯一真源（docs/upstream-sync/）与文件级台账 TSV 格式/verdict 合法性
+3. 网站更新日志同步规程与历史台账完整性
 4. 外层 docs/ 目录白名单、spec/manual 编号唯一性与 .gitignore 覆盖
 5. 主仓重复 skills 目录与异常残留文件
 
@@ -299,9 +299,9 @@ def check_entrypoints(rep: Reporter) -> None:
         if "docs/06.upstream-sync/SOP.md" not in txt:
             rep.err(sec, "外层 AGENTS.md 未指向同步规程 docs/06.upstream-sync/SOP.md")
         if "docs/06.upstream-sync/台账.md" not in txt:
-            rep.err(sec, "外层 AGENTS.md 未指向新同步真源 docs/06.upstream-sync/台账.md")
-        if "scripts/sync_upstream_audit.py" not in txt:
-            rep.err(sec, "外层 AGENTS.md 未指向外层同步脚本 scripts/sync_upstream_audit.py")
+            rep.err(sec, "外层 AGENTS.md 未指向历史同步台账")
+        if ".agents/skills/upstream-sync/SKILL.md" not in txt or not (ROOT / ".agents/skills/upstream-sync/SKILL.md").is_file():
+            rep.err(sec, "缺失网站同步技能或 AGENTS.md 入口")
         if "`.tmp/`" not in txt:
             rep.err(sec, "外层 AGENTS.md 未声明唯一临时工作目录 `.tmp/` 规范")
 
@@ -420,12 +420,15 @@ def check_upstream_sync_ssot(rep: Reporter) -> None:
         rep.err(sec, "缺失上游同步规程 docs/06.upstream-sync/SOP.md")
     else:
         sop_txt = read_text(sop_md)
-        if "上游私仓 PRO 应用逆向推理" not in sop_txt:
-            rep.err(sec, "docs/06.upstream-sync/SOP.md 缺少「上游私仓 PRO 应用逆向推理与本地复刻规范」章节")
+        if "https://kuaigeyun.com/system/dashboard/workplace" not in sop_txt or "更新日志" not in sop_txt:
+            rep.err(sec, "同步 SOP 缺少工作台更新日志来源")
+        for status in ("已包含", "部分包含", "完全未包含"):
+            if f"| {status} |" not in sop_txt:
+                rep.err(sec, f"同步 SOP 缺少本地覆盖判定：{status}")
     if not ledger_md.is_file():
-        rep.err(sec, "缺失唯一现行提交级台账 docs/06.upstream-sync/台账.md")
+        rep.err(sec, "缺失历史提交级台账 docs/06.upstream-sync/台账.md")
     if not ledger_tsv.is_file():
-        rep.err(sec, "缺失唯一现行文件级台账 docs/06.upstream-sync/文件级台账.tsv")
+        rep.err(sec, "缺失历史文件级台账 docs/06.upstream-sync/文件级台账.tsv")
 
     # No unexpected active files beside SOP.md, 台账.md and 文件级台账.tsv
     if sync_dir.is_dir():
@@ -434,37 +437,17 @@ def check_upstream_sync_ssot(rep: Reporter) -> None:
         if unexpected:
             rep.err(sec, f"docs/06.upstream-sync/ 根目录只允许 SOP.md、台账.md 与 文件级台账.tsv，发现多余文件: {unexpected}")
 
-    # Root scripts/sync_upstream_audit.py points to root LEDGER and kuaigeyun-mes MES_REPO
-    audit_script = ROOT / "scripts" / "sync_upstream_audit.py"
-    if audit_script.is_file():
-        txt = read_text(audit_script)
-        if 'ROOT / "docs" / "06.upstream-sync" / "文件级台账.tsv"' not in txt:
-            rep.err(sec, "scripts/sync_upstream_audit.py 的 LEDGER 路径未指向 docs/06.upstream-sync/文件级台账.tsv")
-        if 'MES_REPO = ROOT / "kuaigeyun-mes"' not in txt:
-            rep.err(sec, "scripts/sync_upstream_audit.py 未将 MES_REPO 绑定到 kuaigeyun-mes")
-        if "def cmd_compact(" not in txt:
-            rep.err(sec, "scripts/sync_upstream_audit.py 缺少 compact 压缩子命令")
-    else:
-        rep.err(sec, "缺失外层同步脚本 scripts/sync_upstream_audit.py")
-
-    # Validate 台账.md watermark existence, bounded size, and forbid stale refs
     if ledger_md.is_file():
         md_txt = read_text(ledger_md)
-        md_line_cnt = len(md_txt.splitlines())
-        if md_line_cnt > 250:
-            rep.warn(sec, f"docs/06.upstream-sync/台账.md 当前 {md_line_cnt} 行（>250），请将更早批次滚入 archive/台账-YYYY-MM.md")
-        md_header = md_txt.split("## 近轮收口记录", 1)[0]
         for bad_ref, reason in (
             ("AGENTS.md`「上游同步」第 8 条", "旧章节号已迁入 SOP.md"),
             ("docs/上游同步-", "旧同步文档路径已迁入 archive/"),
         ):
             if bad_ref in md_txt:
                 rep.err(sec, f"docs/06.upstream-sync/台账.md 含失效/冲突引用 `{bad_ref}`（{reason}）")
-        if "git cherry -v" in md_header:
-            rep.err(sec, "docs/06.upstream-sync/台账.md 头部仍含旧 `git cherry -v` 工作流（已由 scripts/sync_upstream_audit.py 取代）")
-        wm = re.search(r"当前清零水位\*\*\s*\|\s*`([0-9a-f]{7,40})`", md_txt)
+        wm = re.search(r"冻结水位\*\*\s*\|\s*`([0-9a-f]{7,40})`", md_txt)
         if not wm:
-            rep.err(sec, "docs/06.upstream-sync/台账.md 缺少 `当前清零水位` 表格条目")
+            rep.err(sec, "docs/06.upstream-sync/台账.md 缺少 `冻结水位` 表格条目")
         else:
             wm_sha = wm.group(1)
             r = subprocess.run(
@@ -474,7 +457,7 @@ def check_upstream_sync_ssot(rep: Reporter) -> None:
                 text=True,
             )
             if r.returncode != 0:
-                rep.err(sec, f"台账.md 声明的当前清零水位 `{wm_sha}` 在 kuaigeyun-mes git 对象库中不存在")
+                rep.err(sec, f"台账.md 声明的冻结水位 `{wm_sha}` 在 kuaigeyun-mes git 对象库中不存在")
 
     # Validate TSV rows (strict 40-hex blob SHA or DELETED, no quoted/escaped paths, valid verdict)
     if ledger_tsv.is_file():
@@ -515,7 +498,7 @@ def check_upstream_sync_ssot(rep: Reporter) -> None:
                 f"文件级台账.tsv 仍含 {tracked_cnt} 条未闭环 tracked 占坑行（tracked 不得作为终态遗留，请评估改判后再收口）",
             )
         if data_row_cnt > 1500:
-            rep.warn(sec, f"文件级台账.tsv 当前 {data_row_cnt} 行（>1500），推进清零水位后请运行 `python scripts/sync_upstream_audit.py compact --at <水位>` 压缩")
+            rep.warn(sec, f"历史文件级台账.tsv 当前 {data_row_cnt} 行（>1500），请核查是否误写冻结台账")
 
 
 def check_root_docs_and_gitignore(rep: Reporter) -> None:

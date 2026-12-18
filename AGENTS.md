@@ -43,13 +43,11 @@
 
 改 `kuaigeyun-mes/riveredge-backend` 的 aerich 迁移时：文件仍放 `migrations/models/`；排序键是文件名第一个 `_` 之前的整数，不是中间时间戳。**禁止**接开源仓现有最大序号（如 793、794）续编——用户私有仓可能占用同一段连续序号。新迁移第一段须为 14 位时间戳，且大于本目录已有迁移文件名里出现过的最大时间戳（例：`20260924130000_kuaiai_chat_tables.py`）。不要另起 `001_` 重编；本仓只有一个 Tortoise app `models`，不能靠新目录得到第二套序号。已在库 `aerich` 表记录过的文件名不要改；未执行过的才可以改名。
 
-## 上游同步（kuaigeyun-mes 私有 fork）
+## 上游同步（网站更新日志）
 
-执行上游同步走 Skill [.agents/skills/upstream-sync/SKILL.md](.agents/skills/upstream-sync/SKILL.md) 的固定流程，并**必先完整阅读** [docs/06.upstream-sync/SOP.md](docs/06.upstream-sync/SOP.md)（分区处置、TSV 防漏硬约束、迁移避让、PRO 六源复刻、分层验证等细则均收口于该手册，为判定口径与红线的**唯一维护点**，不在本文件展开）。核心红线一句话：先评估后动手，不得删除/破坏/劣化现有功能。
+执行 [upstream-sync](.agents/skills/upstream-sync/SKILL.md) 前完整阅读 [docs/06.upstream-sync/SOP.md](docs/06.upstream-sync/SOP.md)。上游开源仓已关闭；从快格云工作台右下角更新日志按日期取证，在外层 `docs/02.requirements/` 逐项对照本地覆盖，按用户要求在业务仓独立实现。先评估后动手，不得劣化现有功能，财务唯一落点 `kuaicaiwu`。
 
-- **源与对照仓**：源码权威为 `gitee/develop`（`git@gitee.com:kuaigeyun/kuaigeyun.git`；`upstream` GitHub 镜像为重写链勿用）；外层只读克隆 `kuaigeyun-aoci/`、`kuaigeyun-dist/` 仅作评估参考，用法与禁令见 SOP §1。
-- **唯一真源与脚本**：水位与台账统一维护在外层 `docs/06.upstream-sync/`（[台账.md](docs/06.upstream-sync/台账.md) + `文件级台账.tsv` + `archive/`），审计脚本统一放外层 `scripts/`；主仓不维护并行同步目录或脚本。
-- **上游私仓 PRO**：9 个 PRO 应用（自 `63c99d66b0` 迁出开源主仓）与 5 个行业包均在本仓维护（4 PRO `kuaireport`/`kuaiiot`/`kuaivision`/`kuaiai` + 5 免费 base `kuaiplm`/`kuaipd`/`kuaioa`/`kuaicaiwu`/`kuaiconnect`）；私仓不可见源码的更新按 SOP §5 六源证据链逆向复刻，财务唯一落点 `kuaicaiwu`。
+原 Git 同步流程停用。[历史台账](docs/06.upstream-sync/台账.md)、文件级 TSV 与旧审计脚本只供回溯，不再落账或推进水位。
 
 ## 文档
 
@@ -64,9 +62,9 @@
 | `docs/03.design/` | 调研与设计 | 不写可执行 task 清单 |
 | `docs/04.specs/` | 实现单元（spec / plan / task）**唯一**落点 | 不写到 `docs/superpowers/` 或其他技能默认路径 |
 | `docs/05.manuals/` | 运维与验证手册 | 不写实现计划 |
-| `docs/06.upstream-sync/` | 上游同步规程与唯一现行真源（`SOP.md`、`台账.md`、`文件级台账.tsv`、`archive/`） | 不在主仓或外层其他目录另建同步总账 |
+| `docs/06.upstream-sync/` | 网站同步规程 SOP.md 与冻结的 Git 台账、TSV、archive/ | 逐日需求写入 `docs/02.requirements/` |
 
-新 spec 从模板复制五章，文件名 `NN.kebab-case-topic.md`。开写前看 `docs/04.specs/` 目录，序号接该目录已有最大 `NN`（两位）。**同一序号只许一个文件**（禁止 `74.foo.md` 与 `74.bar.md` 并存）。`docs/05.manuals/` 同样按目录最大号顺延，禁止同号。spec 开放缺口须能追溯到 `02.requirements/`，不要只散落在各 spec。`docs/superpowers/` 视为历史归档，不再当契约、也不再往里写；上游同步台账统一落外层 `docs/06.upstream-sync/`、同步与治理脚本统一落外层 `scripts/`（`scripts/sync_upstream_audit.py`、`scripts/check_governance_consistency.py`），不在主仓 `kuaigeyun-mes/` 内另建并行同步目录或脚本。
+新 spec 从模板复制五章，文件名 `NN.kebab-case-topic.md`。开写前看 `docs/04.specs/` 目录，序号接该目录已有最大 `NN`（两位）。**同一序号只许一个文件**（禁止 `74.foo.md` 与 `74.bar.md` 并存）。`docs/05.manuals/` 同样按目录最大号顺延，禁止同号。spec 开放缺口须能追溯到 `02.requirements/`，不要只散落在各 spec。`docs/superpowers/` 视为历史归档，不再当契约、也不再往里写。治理脚本统一放外层 `scripts/`，不在业务仓另建同步目录或脚本。
 
 **临时工作目录与一次性脚本**：所有会话级临时产物（同步预审 diff 包、三方合并中间文件、临时基线、一次性分析/批处理脚本）**一律只落外层 `.tmp/`**（如 `.tmp/sync-review/`、`.tmp/merge/`、`.tmp/scripts/`，已在 `.gitignore` 与 `.cursorignore` 双排除），并在本轮任务收口后清空；**禁止**在根仓或 `kuaigeyun-mes/` 下散建 `.sync*`、`.review*` 目录，也**禁止**把一次性脚本提交进 `scripts/` 或 `kuaigeyun-mes/riveredge-*/scripts/`（主仓既有上游历史脚本冻结不动，只卡增量）。
 
