@@ -456,8 +456,10 @@ def check_upstream_sync_ssot(rep: Reporter) -> None:
                 capture_output=True,
                 text=True,
             )
-            if r.returncode != 0:
-                rep.err(sec, f"台账.md 声明的冻结水位 `{wm_sha}` 在 kuaigeyun-mes git 对象库中不存在")
+            if r.returncode == 1:
+                rep.warn(sec, f"历史冻结水位 `{wm_sha}` 在本地不可解析，仅影响旧 Git 台账回溯")
+            elif r.returncode != 0:
+                rep.err(sec, "无法执行历史冻结水位校验，请检查业务仓 Git 状态")
 
     # Validate TSV rows (strict 40-hex blob SHA or DELETED, no quoted/escaped paths, valid verdict)
     if ledger_tsv.is_file():

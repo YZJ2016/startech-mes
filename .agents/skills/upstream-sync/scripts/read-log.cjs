@@ -1,47 +1,71 @@
-const { execFileSync } = require('node:child_process');
-const { chromium } = require('../../../../kuaigeyun-mes/riveredge-frontend/node_modules/playwright');
+const origin = 'https://kuaigeyun.com';
+const days = process.argv.slice(2);
+let stage = '检查日期参数';
 
-async function readLog(date) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('请指定 YYYY-MM-DD');
-  const origin = 'https://kuaigeyun.com';
-  const browser = await chromium.launch({ channel: 'msedge' });
+async function readGroups(page, requestedDays) {
+  const panel = page.getByRole('tabpanel', { name: '全部', exact: true });
+  const groups = [];
+  for (const day of requestedDays) {
+    stage = day + ' 日期组缺失、重复或边界不明，请在「全部」核对';
+    const heading = panel.getByText(day, { exact: true }).filter({ visible: true });
+    await heading.first().waitFor();
+    const texts = await heading.evaluateAll(nodes => nodes
+      .filter(node => !node.closest('nav,button,[role="navigation"]'))
+      .map(node => node.parentElement.innerText));
+    if (texts.length !== 1 || !texts[0].startsWith(day + '\n') ||
+        /\n\d{4}-\d{2}-\d{2}(?:\n|$)/.test(texts[0])) throw new Error();
+    groups.push(texts[0]);
+  }
+  return groups;
+}
+
+async function main() {
+  if (!days.length || new Set(days).size !== days.length ||
+      days.some(day => !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
+        new Date(day).toISOString().slice(0, 10) !== day)) throw new Error();
+  stage = '独立采集需要 Node 18+，请指定新版 Node 或使用浏览器导入';
+  if (Number(process.versions.node.split('.')[0]) < 18) throw new Error();
+  stage = '请检查 riveredge-frontend 的 Playwright 依赖';
+  const { chromium } = require('../../../../kuaigeyun-mes/riveredge-frontend/node_modules/playwright');
+  const { KUAIGEYUN_USERNAME: username, KUAIGEYUN_PASSWORD: password, ...env } = process.env;
+  stage = '请同时配置账号和密码环境变量，或全部移除后手动登录';
+  if (!!username !== !!password) throw new Error();
+  stage = '无法启动 Chromium，请检查 Playwright 浏览器安装及图形会话';
+  const browser = await chromium.launch({ channel: 'chromium', headless: !!username, env });
   try {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, locale: 'zh-CN' });
-    page.setDefaultTimeout(60000);
+    page.setDefaultTimeout(30000);
+    stage = '无法打开工作台，请检查网络';
     await page.goto(origin + '/system/dashboard/workplace', { waitUntil: 'domcontentloaded' });
-    await page.waitForURL(url => url.origin === origin && url.pathname === '/login');
-    const user = page.getByPlaceholder('请输入用户名');
-    await user.waitFor();
-    const credentials = JSON.parse(execFileSync('pwsh.exe', ['-NoProfile', '-NonInteractive', '-Command',
-      "$ErrorActionPreference='Stop'; Get-Content -Raw -LiteralPath (Join-Path $env:LOCALAPPDATA 'StartechMES/upstream-sync.dpapi') | ConvertTo-SecureString | ConvertFrom-SecureString -AsPlainText"
-    ], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }));
-    const login = new URL(page.url());
-    if (login.origin !== origin || login.pathname !== '/login') throw new Error('登录地址不符');
-    await user.fill(credentials.username);
-    await page.getByPlaceholder('请输入密码').fill(credentials.password);
-    await page.getByRole('button', { name: /^登\s*录$/ }).click();
-    const log = page.getByRole('button', { name: /更新日志/ }).or(page.getByText('更新日志', { exact: true })).first();
-    try {
-      await log.click({ timeout: 90000 });
-    } catch {
-      console.error(new URL(page.url()).pathname === '/login' ? '仍在登录页' : '已离开登录页，未找到更新日志');
-      throw new Error('无法打开日志');
+    if (username) {
+      stage = '登录页地址或表单不符，已停止填写';
+      const isLogin = url => url.origin === origin && url.pathname === '/login';
+      await page.waitForURL(isLogin);
+      const user = page.getByPlaceholder('请输入用户名');
+      await user.waitFor();
+      if (!isLogin(new URL(page.url()))) throw new Error();
+      await user.fill(username);
+      if (!isLogin(new URL(page.url()))) throw new Error();
+      await page.getByPlaceholder('请输入密码').fill(password);
+      await page.getByRole('button', { name: /^登\s*录$/ }).click();
+    } else {
+      console.error('请在打开的 Chromium 中完成登录（5 分钟内），无需在终端输入密码。');
     }
-    const panel = page.getByRole('tabpanel', { name: '全部', exact: true });
-    const heading = panel.getByText(date, { exact: true }).filter({ visible: true });
-    await heading.first().waitFor();
-    const groups = await heading.evaluateAll(nodes => nodes.filter(node => !node.closest('nav,button,[role="navigation"]')).map(node => node.parentElement.innerText));
-    if (groups.length !== 1 || !groups[0].startsWith(date + '\n') || /\n\d{4}-\d{2}-\d{2}\n/.test(groups[0])) {
-      throw new Error('日期组缺失或边界不明确，请在工作台人工核对');
-    }
-    console.log(groups[0]);
+    stage = '未进入工作台，请检查登录状态、验证提示或更新日志入口';
+    const log = page.getByRole('button', { name: /更新日志/ });
+    await log.waitFor({ timeout: username ? 60000 : 300000 });
+    if (new URL(page.url()).origin !== origin) throw new Error();
+    await log.click();
+    await page.getByRole('tab', { name: '全部', exact: true }).click();
+    console.log(JSON.stringify(await readGroups(page, days)));
   } finally {
     await browser.close();
   }
 }
 
-readLog(process.argv[2]).catch(error => {
-  console.error(error.name, error.stack?.match(/read-log\.cjs:\d+/)?.[0]);
-  console.error(error.message.startsWith('日期组') ? error.message : '未取得日志。请检查日期、浏览器、网站登录状态及本机凭据。');
+module.exports = { readGroups };
+
+if (require.main === module) main().catch(() => {
+  console.error(stage);
   process.exitCode = 1;
 });
