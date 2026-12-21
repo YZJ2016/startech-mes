@@ -7,7 +7,6 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parents[4]
 TYPES = ('新功能', '优化', '修复', '安全')
@@ -126,17 +125,13 @@ def archive(folder, days, groups, dry_run=False):
 
     for path, previous, content, summary in plans:
         if not dry_run and previous != content:
-            tmp = ROOT / '.tmp'
-            tmp.mkdir(exist_ok=True)
-            with tempfile.TemporaryDirectory(dir=tmp) as work:
-                staged = Path(work) / path.name
-                staged.write_text(content, encoding='utf8', newline='\n')
-                if previous is None:
-                    path.hardlink_to(staged)
-                else:
-                    if path.read_text(encoding='utf8') != previous:
-                        raise ValueError('文件已被其他任务更改，请重新核对')
-                    staged.replace(path)
+            if previous is None:
+                with path.open('x', encoding='utf8', newline='\n') as fh:
+                    fh.write(content)
+            else:
+                if path.read_text(encoding='utf8') != previous:
+                    raise ValueError('文件已被其他任务更改，请重新核对')
+                path.write_text(content, encoding='utf8', newline='\n')
         print('预检' if dry_run else '归档', path.name, summary)
 
 
